@@ -8,7 +8,7 @@
 https://github.com/Tomi-Beep/llm-kg-macedonian-media-eval
 
 Извештај:
-https://github.com/Tomi-Beep/llm-kg-macedonian-media-eval/blob/main/reports/project-report-mk.pdf
+https://github.com/Tomi-Beep/llm-kg-macedonian-media-eval/blob/main/results/research-update.md
 
 Моментално графот содржи 19.061 ентитет и 35.100 врски, а множеството содржи 2.000 автоматски изведени прашања, со различни нивоа на сложеност. Податоците се засновани на документирани изворни записи, главно од Wikidata и MusicBrainz; одговорите и доказните патеки се добиваат со барања над графот, без рачно анотирање на секое прашање.
 
