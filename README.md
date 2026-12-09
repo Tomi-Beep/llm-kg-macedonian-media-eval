@@ -12,6 +12,9 @@ The scope is film and music with a **documented Macedonian connection**. Related
 | `data/media-questions-expanded.json` | 2,000 automatically derived Macedonian questions: 400 development and 1,600 test. |
 | `data/media-source-snapshots.zip` | Frozen source responses, identity registry, eligibility records and original seed data used to reconstruct the graph. |
 | `data/search-check-questions.json` | Four development questions for a short check using the full graph. |
+| `data/development-iteration.json` | 100 corpus development questions plus the existing missing-credit diagnostic: 101 questions for improving prompts and settings. |
+| `data/development-check.json` | 300 fresh development questions for checking the chosen setup. |
+| `data/evaluation-splits.json` | Exact stage membership, category counts, identity rules and source hashes; points to the unchanged 1,600 test questions. |
 
 The corpus includes film credits, artists, release groups, editions, recordings, musical works, explicit musical roles and festival winners. Wikidata, MusicBrainz and the original documented media sources supply the assertions. The graph preserves source types, multiple types, aliases, original identifiers, qualifications, credit attributes and separate source assertions. A recording and the musical work it records are different nodes.
 
@@ -36,6 +39,34 @@ These commands use the standard library and frozen inputs; they do not access th
 Question counts by category are 400 one-hop, 500 two-hop, 400 three-hop, 400 four-hop, 200 branching and 100 insufficient-evidence questions. Answers and proof paths are computed from graph queries. The generator retains uniquely named starts and queries with at most 20 accepted answers and 500 proof paths. Questions depending on interpreting qualified assertions are excluded.
 
 Starting-entity identity groups are disjoint across development and test. Answer entities, intermediate entities, sources and templates can overlap because both splits query a shared graph. This is not an unseen-knowledge evaluation.
+
+## Development and final evaluation
+
+All stages query the **same full graph**. The question sets define when we may use a question to improve the setup.
+
+| Stage | Questions | Purpose |
+| --- | ---: | --- |
+| Development iteration | 101 | Try prompts and settings, inspect search, start-selection, retrieval and answer mistakes. |
+| Development check | 300 | Check the chosen setup on fresh questions, without tuning during that run. |
+| Held-out test | 1,600 | Run the final benchmark after freezing the prompts, model, budgets, retrieval limits and scoring rules. |
+
+Iteration contains 100 of the original 400 development questions and one existing additional missing-credit diagnostic. The other 300 original development questions form the check set. The original 2,000-question corpus and its 1,600 test questions are unchanged. The diagnostic is not added to the held-out test or counted as a new corpus annotation.
+
+All seven corpus questions used in the recorded Kaggle pilots are in iteration. Questions sharing a starting identity stay together; branching questions also join their starting-identity groups. The rule uses original source IDs, or a single Wikidata ID when available, matching the corpus generator. Each stage contains every question category. Answers, intermediate entities, sources and templates can still overlap because the graph is shared; this is not an unseen-knowledge test.
+
+`python prepare-evaluation.py` rebuilds the four-question check, both development subsets and the membership manifest. The allocation first reserves previously used starting groups for iteration, then selects whole remaining groups in deterministic hash order within category targets. The manifest records the exact resulting membership.
+
+Run the stages **in order**, using the existing runner:
+
+```powershell
+python run-benchmark.py data/development-iteration.json development
+python run-benchmark.py data/development-check.json development
+python run-benchmark.py data/media-questions-expanded.json test
+```
+
+These commands are separate experiments, not a command sequence to launch unattended. Score each saved raw run with `score-results.py`. The new development subsets have been prepared and checked, but have not been run through the model. The Kaggle notebook still defaults to the four-question technical check. Its 30-minute cap and observed runtime do not establish how long these larger stages will take.
+
+If the development check leads to another change, disclose that it informed development; do not describe it afterward as an untouched confirmation. Keep the held-out questions unused until the final setup is fixed.
 
 ## Four methods
 

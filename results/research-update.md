@@ -79,10 +79,43 @@ Repeat with the piano-recordings raw JSON to score that batch. The scorer writes
 - **Think-on-Graph (ICLR 2024)** uses an LLM to iteratively explore reasoning paths through beam search over a knowledge graph. It provides relevant background for adaptive navigation; this project uses a simpler action loop rather than reproducing its beam-search method. [Paper](https://proceedings.iclr.cc/paper_files/paper/2024/hash/10a6bdcabbd5a3d36b760daa295f63c1-Abstract-Conference.html)
 - **Reasoning on Graphs (ICLR 2024)** uses a planning, retrieval and reasoning framework, including training to generate relation paths. It is relevant to the one-plan comparison, while this project's current runner uses prompting without that training procedure. [Paper](https://proceedings.iclr.cc/paper_files/paper/2024/hash/3e2aeb66481dd63a32421bf032b70384-Abstract-Conference.html)
 
+## Prepared evaluation stages
+
+The 400 corpus development questions now have two reproducible subsets. All stages use the same full graph; the 1,600 held-out questions remain unchanged.
+
+| Stage | Questions | Purpose |
+| --- | ---: | --- |
+| [Development iteration](../data/development-iteration.json) | 101 | Compare prompts and settings and inspect errors. |
+| [Development check](../data/development-check.json) | 300 | Check the selected setup on fresh questions. |
+| Held-out test | 1,600 | Run the final benchmark after freezing the setup. |
+
+Iteration contains **100 corpus questions plus the existing additional missing-credit diagnostic** from the full-graph Kaggle check. It includes all seven corpus questions used in the recorded Kaggle pilots. The check contains the other 300 corpus development questions. There are 2,000 original corpus questions plus one supplementary diagnostic, rather than an enlarged held-out benchmark.
+
+| Question category | Iteration | Fresh check | Held-out test |
+| --- | ---: | ---: | ---: |
+| One hop | 20 | 60 | 320 |
+| Two hops | 25 | 75 | 400 |
+| Three hops | 20 | 60 | 320 |
+| Four hops | 20 | 60 | 320 |
+| Branching | 10 | 30 | 160 |
+| Insufficient evidence | 6 | 15 | 80 |
+
+Questions sharing starting identities stay in the same stage. Branching questions connect their start groups, which are kept together. Identity grouping follows the corpus generator: original source identifier, replaced by the single Wikidata identifier when available. This prevents known starting-identity overlap under that rule, while intermediate entities, answers, sources and templates can overlap on the shared graph.
+
+[Exact membership, grouping rules and hashes](../data/evaluation-splits.json) are recorded. `python prepare-evaluation.py` reconstructs the subsets offline. Membership, category balance, inclusion of recorded pilot questions, starting-identity separation and byte-identical regeneration were checked. **This step prepared the data; the new iteration and fresh-check sets still need model runs.** The four-question Kaggle results above remain the only full-graph model runs reported here.
+
 ## Remaining work
 
 Full-graph search removes the requirement to place the entire catalogue in the prompt. Its quality now depends on search wording, candidate selection, relationship choices and evidence limits; the scorer records initial candidate recall separately from start selection and final answers. Exact labels and aliases are preferred, with substring search when no exact matches exist. Fuzzy matching and automatic transliteration are not implemented.
 
 Development/test starting identities are separated, but answers, intermediates, sources and templates can overlap on the shared graph. Current entity and path scores do not independently measure Macedonian fluency or establish publication novelty. Four debugging questions cannot establish a method ranking. The held-out evaluation remains unrun.
+
+The next steps are, in order:
+
+1. Run the **101-question development iteration** set. Compare prompts and settings and inspect candidate search, starting-entity selection, retrieved paths, answers and citations separately.
+2. Evaluate the chosen setup on the **300-question development check**. Keep settings fixed during this check. If its results lead to changes, acknowledge its use for development.
+3. Freeze the model and prompts, budgets 8/16/32, retrieval limits and scoring rules, then run the **1,600 held-out questions**. Report each method and budget separately, including failures, answer correctness, evidence support and cost.
+
+See the [stage commands and runtime caveats](../README.md#development-and-final-evaluation). The short Kaggle check does not establish the runtime or quality of these larger experiments.
 
 The [detailed Macedonian report](../reports/project-report-mk.md) and its [PDF export](../reports/project-report-mk.pdf) describe the earlier catalogue-based stage; this Markdown update and the [README](../README.md) describe the current implementation.
