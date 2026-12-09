@@ -1,7 +1,5 @@
 # Research update
 
-Updated 9 December 2026.
-
 ## Research question
 
 When an LLM answers a Macedonian question using a fixed media knowledge graph, does choosing its next retrieval action after seeing the returned edges improve answer correctness and evidence support compared with predicting one complete plan or repeatedly reviewing fixed evidence?
