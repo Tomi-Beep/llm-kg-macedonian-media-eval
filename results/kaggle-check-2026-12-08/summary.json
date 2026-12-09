@@ -1,0 +1,532 @@
+{
+  "purpose": "Small development integration check; separate eight-question diagnostics and four-question final confirmation, repeated method/budget conditions, not a full-corpus evaluation.",
+  "runs": {
+    "initial": {
+      "kaggle_url": "https://www.kaggle.com/code/tomibogoeski/kg-navigation-check?scriptVersionId=379967654",
+      "environment": {
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "gpus": [
+          [
+            "GPU-bc841afa-0f8b-79be-b49d-b989b18aed27",
+            "Tesla T4"
+          ],
+          [
+            "GPU-ba6cd099-199d-6bae-3a5b-0d02d487b646",
+            "Tesla T4"
+          ]
+        ],
+        "ollama_version": {
+          "version": "0.40.21"
+        },
+        "input_sha256": {
+          "run-benchmark.py": "bfbb2843f1b5cf04565f50598ca6b6db9c7a3d2235c6fc27c0c60650c9f108bf",
+          "score-results.py": "7856862a98f01f519d277a5bf6a9a8d1b555e1ce844ac94f1e8856d5158b7963",
+          "requirements.txt": "ea173d0ff904a010ee58027059653f7844f6dcdb9a7b36d05897bc64e3abcff2",
+          "data/evaluation-batches.json": "2102a3bf90dd8445203b80680c1146b4cfa673a786d033409c89d376ea608765"
+        },
+        "setup_seconds": 176.43535808099998,
+        "max_inference_seconds": 1800,
+        "benchmark_wall_seconds": 882.097014486,
+        "batches": [
+          {
+            "batch": "screen-credits",
+            "timed_out": false,
+            "files": [
+              "navigation-scores-20261208-173845-744115.json",
+              "navigation-20261208-173303-843142.json"
+            ]
+          },
+          {
+            "batch": "piano-recordings",
+            "timed_out": false,
+            "files": [
+              "navigation-scores-20261208-174744-553097.json",
+              "navigation-20261208-173303-843145.json"
+            ]
+          }
+        ]
+      },
+      "trial_count": 64,
+      "stopping_reasons": {
+        "model_finished": 24,
+        "plan_answer": 11,
+        "output_limit": 19,
+        "direct_answer": 8,
+        "invalid_plan": 2
+      },
+      "conditions": {
+        "iterative / 8 / all": {
+          "questions": 8,
+          "correct": 3,
+          "auto_scored": 8,
+          "supported_correct": 0,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 43,
+          "input_tokens": 736820,
+          "output_tokens": 2065,
+          "seconds": 128.35839057000015,
+          "correct_per_attempt": 0.375
+        },
+        "iterative / 16 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 2,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 40,
+          "input_tokens": 717364,
+          "output_tokens": 2092,
+          "seconds": 127.13258620500017,
+          "correct_per_attempt": 0.5
+        },
+        "iterative / 32 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 2,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 42,
+          "input_tokens": 749011,
+          "output_tokens": 2155,
+          "seconds": 132.66257786800003,
+          "correct_per_attempt": 0.5
+        },
+        "one_plan / 0 / all": {
+          "questions": 8,
+          "correct": 1,
+          "auto_scored": 2,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 6,
+          "model_calls": 12,
+          "input_tokens": 187412,
+          "output_tokens": 7024,
+          "seconds": 212.87592082499987,
+          "correct_per_attempt": 0.125
+        },
+        "fixed_evidence_review / 8 / all": {
+          "questions": 8,
+          "correct": 1,
+          "auto_scored": 3,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 5,
+          "model_calls": 24,
+          "input_tokens": 383665,
+          "output_tokens": 7476,
+          "seconds": 224.78601098399997,
+          "correct_per_attempt": 0.125
+        },
+        "fixed_evidence_review / 16 / all": {
+          "questions": 8,
+          "correct": 1,
+          "auto_scored": 4,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 4,
+          "model_calls": 19,
+          "input_tokens": 292917,
+          "output_tokens": 5921,
+          "seconds": 180.0919141980002,
+          "correct_per_attempt": 0.125
+        },
+        "fixed_evidence_review / 32 / all": {
+          "questions": 8,
+          "correct": 1,
+          "auto_scored": 4,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 4,
+          "model_calls": 26,
+          "input_tokens": 423167,
+          "output_tokens": 6555,
+          "seconds": 197.0542165420004,
+          "correct_per_attempt": 0.125
+        },
+        "question_only / 0 / all": {
+          "questions": 8,
+          "correct": 1,
+          "auto_scored": 3,
+          "supported_correct": 0,
+          "answerable_questions": 7,
+          "needs_human_review": 5,
+          "operational_failures": 0,
+          "model_calls": 8,
+          "input_tokens": 2092,
+          "output_tokens": 609,
+          "seconds": 14.31034242900023,
+          "correct_per_attempt": 0.125
+        }
+      },
+      "files_sha256": {
+        "environment.json": "a9c5e6a55bb96d39d34f1909ad90473937fffaf18e34aeb17aef2776723c2157",
+        "inputs.zip": "2af403cd4f2ef437dadd31245d06cfb51c49cdcc94132d3286e42a2347e9c2ad",
+        "piano-recordings/navigation-20261208-173303-843145.json": "9e523159e352c2e8ab521d8c377c431f033959c028d320e2853ff59e5fc35953",
+        "piano-recordings/scores.json": "d3a8baf6a0e161297d8d9f6af6ab76dd60ebfb4df296756396d021aba4e9a1f7",
+        "screen-credits/navigation-20261208-173303-843142.json": "46c5f8df8e5a3c305465321a50356b1001160fe38e93ce260ee982bb41e6f86a",
+        "screen-credits/scores.json": "f5ebd2af7bf5860635f9f288097c481f7b71d082b37ebaa17f51b85c33d21f9b"
+      }
+    },
+    "bounded-64k": {
+      "kaggle_url": "https://www.kaggle.com/code/tomibogoeski/kg-navigation-check?scriptVersionId=380083168",
+      "environment": {
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "gpus": [
+          [
+            "GPU-dfe01e7d-f607-0d9e-175e-01a4ff2848d1",
+            "Tesla T4"
+          ],
+          [
+            "GPU-ddf8c3e2-3638-2e11-2161-1f96e9a9665e",
+            "Tesla T4"
+          ]
+        ],
+        "ollama_version": {
+          "version": "0.40.21"
+        },
+        "input_sha256": {
+          "run-benchmark.py": "2bd6f70bd8d113b0f8ba95a125a4b1bc34e0060d4571e6dfac2bd64ce1dbc9d2",
+          "score-results.py": "7856862a98f01f519d277a5bf6a9a8d1b555e1ce844ac94f1e8856d5158b7963",
+          "requirements.txt": "ea173d0ff904a010ee58027059653f7844f6dcdb9a7b36d05897bc64e3abcff2",
+          "data/evaluation-batches.json": "2102a3bf90dd8445203b80680c1146b4cfa673a786d033409c89d376ea608765"
+        },
+        "setup_seconds": 181.80686387299997,
+        "max_inference_seconds": 1800,
+        "benchmark_wall_seconds": 1263.976007348,
+        "batches": [
+          {
+            "batch": "screen-credits",
+            "timed_out": false,
+            "files": [
+              "navigation-scores-20261209-003400-785258.json",
+              "navigation-20261209-001259-002151.json"
+            ]
+          },
+          {
+            "batch": "piano-recordings",
+            "timed_out": false,
+            "files": [
+              "navigation-scores-20261209-003042-812486.json",
+              "navigation-20261209-001258-998717.json"
+            ]
+          }
+        ]
+      },
+      "trial_count": 64,
+      "stopping_reasons": {
+        "model_finished": 24,
+        "plan_answer": 32,
+        "direct_answer": 8
+      },
+      "conditions": {
+        "iterative / 8 / all": {
+          "questions": 8,
+          "correct": 2,
+          "auto_scored": 8,
+          "supported_correct": 0,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 39,
+          "input_tokens": 678876,
+          "output_tokens": 2076,
+          "seconds": 164.80187466699988,
+          "correct_per_attempt": 0.25
+        },
+        "iterative / 16 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 2,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 38,
+          "input_tokens": 682961,
+          "output_tokens": 2127,
+          "seconds": 170.0114340509998,
+          "correct_per_attempt": 0.5
+        },
+        "iterative / 32 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 2,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 37,
+          "input_tokens": 670681,
+          "output_tokens": 2074,
+          "seconds": 166.749182691,
+          "correct_per_attempt": 0.5
+        },
+        "one_plan / 0 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 16,
+          "input_tokens": 270593,
+          "output_tokens": 4057,
+          "seconds": 150.21321455300006,
+          "correct_per_attempt": 0.5
+        },
+        "fixed_evidence_review / 8 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 39,
+          "input_tokens": 690705,
+          "output_tokens": 16855,
+          "seconds": 569.5053814569994,
+          "correct_per_attempt": 0.5
+        },
+        "fixed_evidence_review / 16 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 38,
+          "input_tokens": 679848,
+          "output_tokens": 16801,
+          "seconds": 563.1081537909994,
+          "correct_per_attempt": 0.5
+        },
+        "fixed_evidence_review / 32 / all": {
+          "questions": 8,
+          "correct": 4,
+          "auto_scored": 8,
+          "supported_correct": 1,
+          "answerable_questions": 7,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 37,
+          "input_tokens": 659330,
+          "output_tokens": 15120,
+          "seconds": 520.5629771449998,
+          "correct_per_attempt": 0.5
+        },
+        "question_only / 0 / all": {
+          "questions": 8,
+          "correct": 1,
+          "auto_scored": 4,
+          "supported_correct": 0,
+          "answerable_questions": 7,
+          "needs_human_review": 4,
+          "operational_failures": 0,
+          "model_calls": 8,
+          "input_tokens": 2572,
+          "output_tokens": 570,
+          "seconds": 14.839344213999766,
+          "correct_per_attempt": 0.125
+        }
+      },
+      "files_sha256": {
+        "environment.json": "e31b1122a7d21014f93583fe806e5dee88ead5721d24956847c645f6d9f15891",
+        "inputs.zip": "2ceb0955d6a54f7a272bf7c4e5b9b01c37c18d225e0119a23549554cd96cda3c",
+        "piano-recordings/navigation-20261209-001258-998717.json": "f99cc32fda13f4f63182a9e88fb0d650661b39b10d7558455d354888819fa669",
+        "piano-recordings/scores.json": "4db3bcf59f1a42a6586a45188cd429eb0b8c0b4baa548177bdcc4b16104c67af",
+        "screen-credits/navigation-20261209-001259-002151.json": "a0d39fb0296fa39ee49712ff800d616cd7a0c98bd839c4fb6410219d302a45eb",
+        "screen-credits/scores.json": "9a587deb5fe44a2e30ad52c8fa54ab9fc01c29eee67a6376ebe20ac875a0da64"
+      }
+    },
+    "corrected": {
+      "kaggle_url": "https://www.kaggle.com/code/tomibogoeski/kg-navigation-check?scriptVersionId=380089160",
+      "environment": {
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "gpus": [
+          [
+            "GPU-0338678f-4cde-efa0-9ef0-7e338116b8a4",
+            "Tesla T4"
+          ],
+          [
+            "GPU-4f84c27c-15b1-e26b-72b9-781127baf92d",
+            "Tesla T4"
+          ]
+        ],
+        "ollama_version": {
+          "version": "0.40.21"
+        },
+        "input_sha256": {
+          "run-benchmark.py": "fba0787d846d545a174dc7eb66a334b94e9c9968b4a58436d7b2bf6f4b9cc162",
+          "score-results.py": "7856862a98f01f519d277a5bf6a9a8d1b555e1ce844ac94f1e8856d5158b7963",
+          "requirements.txt": "ea173d0ff904a010ee58027059653f7844f6dcdb9a7b36d05897bc64e3abcff2",
+          "data/evaluation-batches.json": "5e7add3c890b988b17daa3a34c740a3b6b6f421a1081b6f9ccc34fd8faa9725c"
+        },
+        "setup_seconds": 188.406585976,
+        "max_inference_seconds": 1800,
+        "benchmark_wall_seconds": 284.171722662,
+        "batches": [
+          {
+            "batch": "screen-credits",
+            "timed_out": false,
+            "files": [
+              "navigation-scores-20261209-004215-690525.json",
+              "navigation-20261209-003733-375676.json"
+            ]
+          },
+          {
+            "batch": "piano-recordings",
+            "timed_out": false,
+            "files": [
+              "navigation-20261209-003733-378182.json",
+              "navigation-scores-20261209-004126-682132.json"
+            ]
+          }
+        ]
+      },
+      "trial_count": 32,
+      "stopping_reasons": {
+        "model_finished": 12,
+        "plan_answer": 16,
+        "direct_answer": 4
+      },
+      "conditions": {
+        "iterative / 8 / all": {
+          "questions": 4,
+          "correct": 2,
+          "auto_scored": 4,
+          "supported_correct": 1,
+          "answerable_questions": 3,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 21,
+          "input_tokens": 331684,
+          "output_tokens": 918,
+          "seconds": 59.492387554000004,
+          "correct_per_attempt": 0.5
+        },
+        "iterative / 16 / all": {
+          "questions": 4,
+          "correct": 4,
+          "auto_scored": 4,
+          "supported_correct": 2,
+          "answerable_questions": 3,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 20,
+          "input_tokens": 334731,
+          "output_tokens": 815,
+          "seconds": 54.33569429800002,
+          "correct_per_attempt": 1.0
+        },
+        "iterative / 32 / all": {
+          "questions": 4,
+          "correct": 4,
+          "auto_scored": 4,
+          "supported_correct": 2,
+          "answerable_questions": 3,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 20,
+          "input_tokens": 334731,
+          "output_tokens": 815,
+          "seconds": 54.84694400199987,
+          "correct_per_attempt": 1.0
+        },
+        "one_plan / 0 / all": {
+          "questions": 4,
+          "correct": 3,
+          "auto_scored": 4,
+          "supported_correct": 1,
+          "answerable_questions": 3,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 8,
+          "input_tokens": 130961,
+          "output_tokens": 1415,
+          "seconds": 47.74788869099996,
+          "correct_per_attempt": 0.75
+        },
+        "fixed_evidence_review / 8 / all": {
+          "questions": 4,
+          "correct": 3,
+          "auto_scored": 4,
+          "supported_correct": 1,
+          "answerable_questions": 3,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 21,
+          "input_tokens": 368785,
+          "output_tokens": 3289,
+          "seconds": 99.44439296899981,
+          "correct_per_attempt": 0.75
+        },
+        "fixed_evidence_review / 16 / all": {
+          "questions": 4,
+          "correct": 3,
+          "auto_scored": 4,
+          "supported_correct": 1,
+          "answerable_questions": 3,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 20,
+          "input_tokens": 349801,
+          "output_tokens": 3069,
+          "seconds": 94.37851842999987,
+          "correct_per_attempt": 0.75
+        },
+        "fixed_evidence_review / 32 / all": {
+          "questions": 4,
+          "correct": 3,
+          "auto_scored": 4,
+          "supported_correct": 1,
+          "answerable_questions": 3,
+          "needs_human_review": 0,
+          "operational_failures": 0,
+          "model_calls": 20,
+          "input_tokens": 349801,
+          "output_tokens": 3069,
+          "seconds": 95.06579372100055,
+          "correct_per_attempt": 0.75
+        },
+        "question_only / 0 / all": {
+          "questions": 4,
+          "correct": 1,
+          "auto_scored": 2,
+          "supported_correct": 0,
+          "answerable_questions": 3,
+          "needs_human_review": 2,
+          "operational_failures": 0,
+          "model_calls": 4,
+          "input_tokens": 1295,
+          "output_tokens": 274,
+          "seconds": 7.742010218999894,
+          "correct_per_attempt": 0.25
+        }
+      },
+      "files_sha256": {
+        "environment.json": "de9a6c483ebca728b6d48f8b95c6dcea968004e186abcbbcb2352134e5c72b99",
+        "inputs.zip": "e98d13873a5f54df8808ea6570e68ef2c8fd28e078968ff40425a2e7c16e9759",
+        "piano-recordings/navigation-20261209-003733-378182.json": "f4ae14e9b0faf301617cc43bf0e3846148f2371d2f024ad3ebcc17074f8ff651",
+        "piano-recordings/scores.json": "6ec3228df8cdf87c38d03d673c62f0ef3d1b2f5d813bd6f90e9ea3ccfb35a98c",
+        "screen-credits/navigation-20261209-003733-375676.json": "013a4cd74b25aa95b1e8fd1ab6b560b64a1118602571901b120dcf9b1612a8b6",
+        "screen-credits/scores.json": "910493039d9cd71f72f5e29727cf206336f7ed97e30ae5a64c643a56304f2ec1"
+      }
+    }
+  }
+}

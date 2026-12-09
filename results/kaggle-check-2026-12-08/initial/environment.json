@@ -1,0 +1,44 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "gpus": [
+    [
+      "GPU-bc841afa-0f8b-79be-b49d-b989b18aed27",
+      "Tesla T4"
+    ],
+    [
+      "GPU-ba6cd099-199d-6bae-3a5b-0d02d487b646",
+      "Tesla T4"
+    ]
+  ],
+  "ollama_version": {
+    "version": "0.40.21"
+  },
+  "input_sha256": {
+    "run-benchmark.py": "bfbb2843f1b5cf04565f50598ca6b6db9c7a3d2235c6fc27c0c60650c9f108bf",
+    "score-results.py": "7856862a98f01f519d277a5bf6a9a8d1b555e1ce844ac94f1e8856d5158b7963",
+    "requirements.txt": "ea173d0ff904a010ee58027059653f7844f6dcdb9a7b36d05897bc64e3abcff2",
+    "data/evaluation-batches.json": "2102a3bf90dd8445203b80680c1146b4cfa673a786d033409c89d376ea608765"
+  },
+  "setup_seconds": 176.43535808099998,
+  "max_inference_seconds": 1800,
+  "benchmark_wall_seconds": 882.097014486,
+  "batches": [
+    {
+      "batch": "screen-credits",
+      "timed_out": false,
+      "files": [
+        "navigation-scores-20261208-173845-744115.json",
+        "navigation-20261208-173303-843142.json"
+      ]
+    },
+    {
+      "batch": "piano-recordings",
+      "timed_out": false,
+      "files": [
+        "navigation-scores-20261208-174744-553097.json",
+        "navigation-20261208-173303-843145.json"
+      ]
+    }
+  ]
+}
