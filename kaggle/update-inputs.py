@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-names = ['run-benchmark.py', 'score-results.py', 'requirements.txt', 'data/evaluation-batches.json']
+names = ['run-benchmark.py', 'score-results.py', 'requirements.txt', 'data/search-check-questions.json']
 buffer = io.BytesIO()
 with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as archive:
     for name in names:

@@ -1,0 +1,47 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "gpus": [
+    [
+      "GPU-edd854bc-1cf9-7ffc-bc65-09513758a3b9",
+      "Tesla T4"
+    ],
+    [
+      "GPU-8d7975f9-e8a6-d33c-6c7b-7fd0ee0bc45a",
+      "Tesla T4"
+    ]
+  ],
+  "ollama_version": {
+    "version": "0.40.21"
+  },
+  "input_sha256": {
+    "run-benchmark.py": "0f2719a38aa785a630f77214b70a3292ebe5345bb73a178ad87b59f7a6653f05",
+    "score-results.py": "678f0277254e51a39a2f470d18da02d5adeece51d35d06aa6c4762250bfb0814",
+    "requirements.txt": "ea173d0ff904a010ee58027059653f7844f6dcdb9a7b36d05897bc64e3abcff2",
+    "data/search-check-questions.json": "44ea62a5a497457696558f93b1b9c986842c470af8fd0cc3e7cde727a57c3c8f",
+    "data/media-knowledge-graph-expanded.json": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f"
+  },
+  "setup_seconds": 178.46531887199998,
+  "max_inference_seconds": 1800,
+  "benchmark_wall_seconds": 127.16427477500002,
+  "batches": [
+    {
+      "batch": "screen-questions",
+      "timed_out": false,
+      "executed_questions_sha256": "ecc5d29062ddf1285bb973ad3f9620fa2d3877e104de42b1af5774bf960403b0",
+      "files": [
+        "navigation-scores-20261209-154146-657418.json",
+        "navigation-20261209-153959-739356.json"
+      ]
+    },
+    {
+      "batch": "music-questions",
+      "timed_out": false,
+      "executed_questions_sha256": "331edca5079714d161f5d040df778bd80ad02484bbb615b2db40faac88f8e54f",
+      "files": [
+        "navigation-20261209-153959-739510.json",
+        "navigation-scores-20261209-154204-904154.json"
+      ]
+    }
+  ]
+}

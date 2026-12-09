@@ -1,0 +1,241 @@
+{
+  "initial": {
+    "kaggle_version": 380395852,
+    "protocol_version": "full-graph-search-v1",
+    "graph_sha256": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f",
+    "nodes": 19061,
+    "edges": 35100,
+    "questions": 4,
+    "trials": 32,
+    "completed": true,
+    "setup_seconds": 206.70564544500002,
+    "inference_wall_seconds": 90.94276188499998,
+    "stops": {
+      "model_finished": 12,
+      "invalid_plan": 12,
+      "direct_answer": 4,
+      "plan_answer": 4
+    },
+    "call_errors": {},
+    "initial_candidate_complete": 28,
+    "initial_start_correct": 7,
+    "graph_trials": 28,
+    "max_input_tokens": 7357,
+    "completed_controls_matched": true,
+    "summary": {
+      "iterative / 8 / all": {
+        "questions": 4,
+        "correct": 2,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 4,
+        "model_calls": 20,
+        "seconds": 30.714791113999922
+      },
+      "iterative / 16 / all": {
+        "questions": 4,
+        "correct": 2,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 4,
+        "model_calls": 20,
+        "seconds": 23.876225220999913
+      },
+      "iterative / 32 / all": {
+        "questions": 4,
+        "correct": 2,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 3,
+        "model_calls": 19,
+        "seconds": 23.74254586699999
+      },
+      "one_plan / 0 / all": {
+        "questions": 4,
+        "correct": 0,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 5,
+        "model_calls": 13,
+        "seconds": 14.04098652099998
+      },
+      "fixed_evidence_review / 8 / all": {
+        "questions": 4,
+        "correct": 0,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 5,
+        "model_calls": 13,
+        "seconds": 12.370559487999913
+      },
+      "fixed_evidence_review / 16 / all": {
+        "questions": 4,
+        "correct": 0,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 5,
+        "model_calls": 13,
+        "seconds": 11.811850618000108
+      },
+      "fixed_evidence_review / 32 / all": {
+        "questions": 4,
+        "correct": 0,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 5,
+        "model_calls": 13,
+        "seconds": 11.860223528000006
+      },
+      "question_only / 0 / all": {
+        "questions": 4,
+        "correct": 1,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 1,
+        "invalid_actions": 0,
+        "model_calls": 4,
+        "seconds": 6.782710222999981
+      }
+    },
+    "artifact_sha256": {
+      "music-questions\\navigation-20261209-152640-091631.json": "32912d32c738b0b72d6392756c1275290aa53e21c074044d0224d02ce75676ef",
+      "screen-questions\\navigation-20261209-152640-090338.json": "5700c2031e898c442338b4c6b9a08180c69e108db5b8d91cecad510423546e74",
+      "inputs.zip": "b9b114b88fe887d336383120b32bb7a9cbc037b6f7b83f24ae24a531ffeb6e20",
+      "notebook.ipynb": "41a86676ca156dc858a881937823c6fd83a114810d84fa61c8dea1775ca0ffee",
+      "environment.json": "b967cad9f89aa01de5204d5c46154b45f94648b03c34bc9891ee007fea15c601"
+    },
+    "input_sha256": {
+      "run-benchmark.py": "50ecde845b54e45e8d364147bd5a55aaf38b62ae6bf705e8674a2552eda9fff9",
+      "score-results.py": "c529cac8e1191642eee07496ac3acf60e17ea8d6fdf90aa65d5640f2fd3f44a9",
+      "requirements.txt": "ea173d0ff904a010ee58027059653f7844f6dcdb9a7b36d05897bc64e3abcff2",
+      "data/search-check-questions.json": "44ea62a5a497457696558f93b1b9c986842c470af8fd0cc3e7cde727a57c3c8f",
+      "data/media-knowledge-graph-expanded.json": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f"
+    }
+  },
+  "corrected": {
+    "kaggle_version": 380401320,
+    "protocol_version": "full-graph-search-v1",
+    "graph_sha256": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f",
+    "nodes": 19061,
+    "edges": 35100,
+    "questions": 4,
+    "trials": 32,
+    "completed": true,
+    "setup_seconds": 178.46531887199998,
+    "inference_wall_seconds": 127.16427477500002,
+    "stops": {
+      "model_finished": 12,
+      "plan_answer": 16,
+      "direct_answer": 4
+    },
+    "call_errors": {},
+    "initial_candidate_complete": 28,
+    "initial_start_correct": 28,
+    "graph_trials": 28,
+    "max_input_tokens": 7344,
+    "completed_controls_matched": true,
+    "summary": {
+      "iterative / 8 / all": {
+        "questions": 4,
+        "correct": 1,
+        "supported_correct": 1,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 0,
+        "model_calls": 17,
+        "seconds": 29.141374983999924
+      },
+      "iterative / 16 / all": {
+        "questions": 4,
+        "correct": 1,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 0,
+        "model_calls": 17,
+        "seconds": 23.423750817999974
+      },
+      "iterative / 32 / all": {
+        "questions": 4,
+        "correct": 1,
+        "supported_correct": 1,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 0,
+        "model_calls": 17,
+        "seconds": 23.99254177699987
+      },
+      "one_plan / 0 / all": {
+        "questions": 4,
+        "correct": 1,
+        "supported_correct": 1,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 0,
+        "model_calls": 16,
+        "seconds": 33.398447822000094
+      },
+      "fixed_evidence_review / 8 / all": {
+        "questions": 4,
+        "correct": 2,
+        "supported_correct": 2,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 0,
+        "model_calls": 17,
+        "seconds": 31.835210830999927
+      },
+      "fixed_evidence_review / 16 / all": {
+        "questions": 4,
+        "correct": 2,
+        "supported_correct": 2,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 0,
+        "model_calls": 17,
+        "seconds": 30.177934214999937
+      },
+      "fixed_evidence_review / 32 / all": {
+        "questions": 4,
+        "correct": 2,
+        "supported_correct": 2,
+        "answerable_questions": 3,
+        "needs_human_review": 0,
+        "invalid_actions": 0,
+        "model_calls": 17,
+        "seconds": 29.980372977999878
+      },
+      "question_only / 0 / all": {
+        "questions": 4,
+        "correct": 1,
+        "supported_correct": 0,
+        "answerable_questions": 3,
+        "needs_human_review": 1,
+        "invalid_actions": 0,
+        "model_calls": 4,
+        "seconds": 5.342181603000029
+      }
+    },
+    "artifact_sha256": {
+      "music-questions\\navigation-20261209-153959-739510.json": "2df014539dffb99e92330014a32e6797e0438ea13bf774a885f3068ef902809c",
+      "screen-questions\\navigation-20261209-153959-739356.json": "08cd45a6713f4e0d2ea41a053439187bc8b6e915d21c014614996ed43cf98fc0",
+      "inputs.zip": "15272491087fd7812fddc3c7d3f1de130dddd04375b0c18de4abcc36d599c519",
+      "notebook.ipynb": "cdc059b560e79a73f637ce38a72556d267ecb7679429dbf96533a5c74950fe85",
+      "environment.json": "66f4c0c8434d71108be09a80d1cefea1386463d3b00e00f64b9e060bec0fa364"
+    },
+    "input_sha256": {
+      "run-benchmark.py": "0f2719a38aa785a630f77214b70a3292ebe5345bb73a178ad87b59f7a6653f05",
+      "score-results.py": "678f0277254e51a39a2f470d18da02d5adeece51d35d06aa6c4762250bfb0814",
+      "requirements.txt": "ea173d0ff904a010ee58027059653f7844f6dcdb9a7b36d05897bc64e3abcff2",
+      "data/search-check-questions.json": "44ea62a5a497457696558f93b1b9c986842c470af8fd0cc3e7cde727a57c3c8f",
+      "data/media-knowledge-graph-expanded.json": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f"
+    }
+  }
+}

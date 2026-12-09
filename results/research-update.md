@@ -4,23 +4,52 @@
 
 When an LLM answers a Macedonian question using a fixed media knowledge graph, does choosing its next retrieval action after seeing the returned edges improve answer correctness and evidence support compared with predicting one complete plan or repeatedly reviewing fixed evidence?
 
-Graph methods first receive an entity catalogue and relationship schema, without the graph's edges. The model chooses starting entities itself. Python retrieves the requested relationships, preserving their direction; the model then answers from the returned evidence. Reference starting entities, accepted answers and proof paths are used only for evaluation.
+The full graph stays in Python. The model reads a question, proposes names to search, and selects starting entities from Python's matching labels and aliases. Python then shows the available relationship types at selected entities. The model requests a relationship and direction, sees the returned edges and neighboring entities, and decides what to do next. It can search again or navigate further before answering. Reference starting entities, accepted answers and proof paths enter scoring only.
 
-The four methods are `iterative`, `one_plan`, `fixed_evidence_review` and `question_only`. Iterative navigation uses maximum decision budgets of **8, 16 and 32**, with early stopping and one additional answer-only call after exhaustion. One-plan retrieval predicts up to four paths, eight steps per path and 32 steps overall. Fixed-evidence review predicts a plan once and matches the corresponding iterative trial's total model calls when available. Tokens and time can differ. Question-only receives no catalogue or retrieved evidence.
+The four methods are `iterative`, `one_plan`, `fixed_evidence_review` and `question_only`. Iterative navigation uses maximum decision budgets of **8, 16 and 32**, after two initial calls for search terms and start selection, with early stopping and one additional answer-only call after exhaustion. All calls count toward cost and review-control matching. One-plan retrieval predicts up to four paths, eight steps per path and 32 steps overall. Fixed-evidence review predicts a plan once and matches the corresponding iterative trial's total model calls when available. Tokens and time can differ. Question-only receives no search results or retrieved evidence. Search returns 20 candidates per page, graph lookups return up to 40 edges per page, and each trial retrieves at most 160 edges. Iterative navigation can request subsequent pages; one-plan execution takes the first page and records when retrieval is partial.
 
 The [graph](../data/media-knowledge-graph-expanded.json) contains **19,061 entities, 35,100 edges and 57 relationship types**, covering film and music with documented Macedonian connections. Related foreign collaborators remain eligible through those connections. The [question set](../data/media-questions-expanded.json) contains **2,000 automatically derived questions**: 400 development and 1,600 test, covering one- to four-hop paths, intersections and graph-relative insufficient evidence. Specific source types, musical roles, qualifications and provenance are preserved. These are imported source assertions, without independent verification of every real-world fact.
 
 The graph and questions can be rebuilt offline from the [frozen source archive](../data/media-source-snapshots.zip) using `python build-graph.py` and `python build-questions.py`. Reconstruction was checked in an isolated folder. [Dataset structure and reproduction](../README.md#dataset)
 
-## Benchmark results
+## Full-graph search check
+
+The current check uses the **entire 19,061-node, 35,100-edge graph** with four development questions: a two-hop chain, an intersection, a four-hop chain and graph-relative missing evidence. Two GPU workers split the questions, each loading the same full graph. The full held-out evaluation remains unrun.
+
+The first run completed 32 trials but exposed a prompt problem: 14 initial selections copied the literal placeholder `ID`, and 12 plan trials ended with invalid plans. Search had returned all required starting entities. The selection prompt now asks for actual candidate keys, and its response schema permits only IDs returned by search. This uses no reference answers or gold starts. [Initial run and exact inputs](full-graph-search-check/initial/)
+
+The corrected private Kaggle run used Qwen3 4B Instruct on two T4 GPUs. It completed **all 32 trials with zero invalid actions, rejected plans, API failures, invalid JSON, context-limit failures or output-limit failures**. Setup took **178.5 seconds** and inference **127.2 seconds**, about five minutes combined. Initial search returned all reference starts, and selection chose the correct starts, in **28/28 graph-method trials**. These are repeated conditions on four questions. All 12 completed review controls matched their corresponding iterative trial's total model-call count. The largest observed input was 7,344 tokens with a 65,536-token context limit.
+
+| Method | Budget | Correct / attempted | Supported / answerable | Unresolved names |
+| --- | ---: | ---: | ---: | ---: |
+| iterative | 8 | 1/4 | 1/3 | 0 |
+| iterative | 16 | 1/4 | 0/3 | 0 |
+| iterative | 32 | 1/4 | 1/3 | 0 |
+| one_plan | - | 1/4 | 1/3 | 0 |
+| fixed_evidence_review | 8 | 2/4 | 2/3 | 0 |
+| fixed_evidence_review | 16 | 2/4 | 2/3 | 0 |
+| fixed_evidence_review | 32 | 2/4 | 2/3 | 0 |
+| question_only | - | 1/4 | N/A | 1 |
+
+The counts measure accepted answer entities and complete cited reference paths, not the quality of the free-text Macedonian answer. Every attempted trial stays in the correctness denominator. One question-only response has an unresolved name. Only three questions have positive reference paths, so support is reported out of three. These four targeted debugging questions cannot establish a method ranking.
+
+Semantic mistakes remain in the raw outputs. For example, the model follows `credited_to` and wrongly claims a vocal credit, even though only `vocal_performance_by` would establish that role. It also stops early on longer questions or supplies incomplete or unreceived citations. Larger maximum budgets do not force it to keep searching. These are measured model errors; Python does not replace choices or answers with gold values.
+
+The real run retrieved at most 14 edges per trial and did not exercise pagination or the 160-edge ceiling. Separate **simulated local checks** exercised subsequent pages, the evidence limit, multi-step paths and matched calls; those checks are not real model performance results. The four check questions rebuild byte-identically with `python prepare-evaluation.py`; the master graph and 2,000 questions are unchanged.
+
+[Corrected raw outputs, scores and frozen inputs](full-graph-search-check/corrected/) · [Both run summaries and hashes](full-graph-search-check/summary.json) · [Private Kaggle version](https://www.kaggle.com/code/tomibogoeski/kg-navigation-check?scriptVersionId=380401320)
+
+Each folder preserves its exact input ZIP, notebook, environment metadata, raw responses and locally computed scores. Raw snapshots contain the full graph projection used by navigation, plus the SHA-256 hash of the unchanged master graph, which retains complete provenance. The current scorer also supports the earlier catalogue-based files. The detailed Macedonian report and PDF below describe that earlier stage.
+
+## Historical catalogue-based checks
 
 These are **small development checks**, using Qwen3 4B Instruct (`qwen3:4b-instruct-2507-q4_K_M`) on two Kaggle T4 GPUs. The full 2,000-question benchmark has not been run.
 
 The initial eight-question check completed 64 method/budget trials but exposed 19 truncated outputs. A second eight-question run, with bounded JSON lists and increased context/output limits, completed all 64 trials without API, JSON, context-limit or output-limit failures. It used 181.8 seconds of setup and 1,264.0 seconds of inference. [Initial outputs](kaggle-check-2026-12-08/initial/) and [eight-question correction](kaggle-check-2026-12-08/bounded-64k/) are retained separately.
 
-The final confirmation uses **four targeted questions and 32 trials** on the same two fixed graphs: screen credits (181 nodes, 613 edges) and piano recordings (258 nodes, 686 edges). Graphs were selected before matching questions, and the retained questions preserve their full-graph answer sets. Graph methods share the graph; all four methods share the questions. The final subset covers two-hop and four-hop traversal, an intersection and insufficient evidence. It was selected for debugging and structure coverage, not as a representative random sample.
+The earlier final confirmation used **four targeted questions and 32 trials** on the same two fixed graphs: screen credits (181 nodes, 613 edges) and piano recordings (258 nodes, 686 edges). Graphs were selected before matching questions, and the retained questions preserve their full-graph answer sets. Graph methods share the graph; all four methods share the questions. The final subset covers two-hop and four-hop traversal, an intersection and insufficient evidence. It was selected for debugging and structure coverage, not as a representative random sample.
 
-The table reports the final confirmation only. Each question requests one valid answer; the final response format allows one answer entity and up to eight evidence IDs.
+The table reports that historical small-graph confirmation only; it does not measure the new search protocol. Each question requests one valid answer; the final response format allows one answer entity and up to eight evidence IDs.
 
 | Method | Budget | Correct / attempted | Supported / answerable | Unresolved names |
 | --- | ---: | ---: | ---: | ---: |
@@ -52,6 +81,8 @@ Repeat with the piano-recordings raw JSON to score that batch. The scorer writes
 
 ## Remaining work
 
-The full entity catalogue exceeds the context window used in these checks. A full-corpus study needs a defined larger-input design, such as fixed graph partitions with matching questions or a separately measured entity-search stage. Development/test starting identities are separated, but answers, intermediates, sources and templates can overlap on the shared graph. Current entity and path scores do not independently measure Macedonian fluency or establish publication novelty.
+Full-graph search removes the requirement to place the entire catalogue in the prompt. Its quality now depends on search wording, candidate selection, relationship choices and evidence limits; the scorer records initial candidate recall separately from start selection and final answers. Exact labels and aliases are preferred, with substring search when no exact matches exist. Fuzzy matching and automatic transliteration are not implemented.
 
-The next step is to settle that input design and model selection before running the held-out questions. The [detailed Macedonian report](../reports/project-report-mk.md) and its [PDF export](../reports/project-report-mk.pdf) provide the fuller project description.
+Development/test starting identities are separated, but answers, intermediates, sources and templates can overlap on the shared graph. Current entity and path scores do not independently measure Macedonian fluency or establish publication novelty. Four debugging questions cannot establish a method ranking. The held-out evaluation remains unrun.
+
+The [detailed Macedonian report](../reports/project-report-mk.md) and its [PDF export](../reports/project-report-mk.pdf) describe the earlier catalogue-based stage; this Markdown update and the [README](../README.md) describe the current implementation.

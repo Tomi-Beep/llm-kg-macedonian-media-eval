@@ -1,0 +1,286 @@
+[
+  {
+    "id": "question:6d1b1e871a8a2e52e0b6",
+    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за „Прашина“.",
+    "reference": {
+      "structure": "chain",
+      "fact_count": 2,
+      "starts": [
+        "n1033"
+      ],
+      "relations": [
+        "music_by",
+        "released"
+      ],
+      "directions": [
+        "out",
+        "out"
+      ],
+      "answers": [
+        {
+          "id": "n3",
+          "label": "Dust",
+          "fact_paths": [
+            [
+              "fact:c49cb9cbd03f3bacbb89",
+              "fact:b56bd58c98f20c21b861"
+            ]
+          ]
+        },
+        {
+          "id": "n44",
+          "label": "Homebound",
+          "fact_paths": [
+            [
+              "fact:c49cb9cbd03f3bacbb89",
+              "fact:486678ecd3d6abad5a1d"
+            ]
+          ]
+        },
+        {
+          "id": "n8675",
+          "label": "Religion & Sex",
+          "fact_paths": [
+            [
+              "fact:c49cb9cbd03f3bacbb89",
+              "fact:e001334d84af9ccc356d"
+            ]
+          ]
+        },
+        {
+          "id": "n8681",
+          "label": "Balcancan: Original Motion Picture Soundtrack",
+          "fact_paths": [
+            [
+              "fact:c49cb9cbd03f3bacbb89",
+              "fact:51e649ba69886f51ec98"
+            ]
+          ]
+        },
+        {
+          "id": "n8685",
+          "label": "La Capinera (Music for the Contemporary Ballet)",
+          "fact_paths": [
+            [
+              "fact:c49cb9cbd03f3bacbb89",
+              "fact:b15bbe93c08cf87e9c81"
+            ]
+          ]
+        },
+        {
+          "id": "n8688",
+          "label": "The Great Water",
+          "fact_paths": [
+            [
+              "fact:c49cb9cbd03f3bacbb89",
+              "fact:0ddd212762822838e828"
+            ]
+          ]
+        }
+      ],
+      "answerability": "answerable",
+      "split": "development",
+      "review_status": "automatically_derived",
+      "annotation_method": "complete query answers and supporting paths from the frozen graph",
+      "graph_sha256": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f",
+      "query": {
+        "starts": [
+          "n1033"
+        ],
+        "steps": [
+          [
+            "music_by",
+            "out"
+          ],
+          [
+            "released",
+            "out"
+          ]
+        ],
+        "operator": "chain",
+        "exclude_start": false
+      },
+      "family": "film_composer_album",
+      "category": "2_hop",
+      "difficulty_basis": "Required edges in the specified semantic query, not shortest untyped graph distance."
+    }
+  },
+  {
+    "id": "question:a6d201a8a4e9e5c85545",
+    "question": "Според графот, наведи заеднички режисер за „Прашина“ и „The End of Time“.",
+    "reference": {
+      "structure": "branching",
+      "fact_count": 2,
+      "starts": [
+        "n1033",
+        "n2414"
+      ],
+      "relations": [
+        "directed_by"
+      ],
+      "directions": [
+        "out"
+      ],
+      "answers": [
+        {
+          "id": "n250",
+          "label": "Милчо Манчевски",
+          "fact_paths": [
+            [
+              "fact:e0b7c15ba21e4650d113",
+              "fact:6f6796a55664948768ba"
+            ]
+          ]
+        }
+      ],
+      "answerability": "answerable",
+      "split": "development",
+      "review_status": "automatically_derived",
+      "annotation_method": "complete query answers and supporting paths from the frozen graph",
+      "graph_sha256": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f",
+      "query": {
+        "starts": [
+          "n1033",
+          "n2414"
+        ],
+        "steps": [
+          [
+            "directed_by",
+            "out"
+          ]
+        ],
+        "operator": "intersection",
+        "exclude_start": false
+      },
+      "family": "shared:directed_by",
+      "category": "branching",
+      "difficulty_basis": "Required edges in the specified semantic query, not shortest untyped graph distance."
+    }
+  },
+  {
+    "id": "question:7c8edd1e9284d16ef708",
+    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Sir Andrew Davis“ во својот артистички кредит.",
+    "reference": {
+      "structure": "chain",
+      "fact_count": 4,
+      "starts": [
+        "n11448"
+      ],
+      "relations": [
+        "released",
+        "has_edition",
+        "contains_recording",
+        "instrument_performance_by"
+      ],
+      "directions": [
+        "out",
+        "out",
+        "out",
+        "out"
+      ],
+      "answers": [
+        {
+          "id": "n390",
+          "label": "Симон Трпчески",
+          "fact_paths": [
+            [
+              "fact:0a5e368d04e9243d8566",
+              "fact:120fc2d4b04d8a8b77d0",
+              "fact:28eb788ae812c92e7725",
+              "fact:5f3ea4022f71ea1eceff"
+            ],
+            [
+              "fact:0a5e368d04e9243d8566",
+              "fact:120fc2d4b04d8a8b77d0",
+              "fact:6a0b82103576a9635bfd",
+              "fact:ba9b5740ee614d5b9f4b"
+            ],
+            [
+              "fact:0a5e368d04e9243d8566",
+              "fact:120fc2d4b04d8a8b77d0",
+              "fact:713cb52fd03bc8796a67",
+              "fact:0ee7861913f02fd8ce10"
+            ],
+            [
+              "fact:0a5e368d04e9243d8566",
+              "fact:120fc2d4b04d8a8b77d0",
+              "fact:d99cc5427cdba24524b2",
+              "fact:2a63e0f76fc23b78e6c5"
+            ]
+          ]
+        }
+      ],
+      "answerability": "answerable",
+      "split": "development",
+      "review_status": "automatically_derived",
+      "annotation_method": "complete query answers and supporting paths from the frozen graph",
+      "graph_sha256": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f",
+      "query": {
+        "starts": [
+          "n11448"
+        ],
+        "steps": [
+          [
+            "released",
+            "out"
+          ],
+          [
+            "has_edition",
+            "out"
+          ],
+          [
+            "contains_recording",
+            "out"
+          ],
+          [
+            "instrument_performance_by",
+            "out"
+          ]
+        ],
+        "operator": "chain",
+        "exclude_start": true
+      },
+      "family": "album_instrument_colleague",
+      "category": "4_hop",
+      "difficulty_basis": "Required edges in the specified semantic query, not shortest untyped graph distance."
+    }
+  },
+  {
+    "id": "search-check:missing-vocal:n11446",
+    "question": "Само според овој граф, наведи артист со вокален кредит за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“, или кажи дека нема доволно докази.",
+    "reference": {
+      "structure": "chain",
+      "fact_count": 0,
+      "starts": [
+        "n11446"
+      ],
+      "relations": [
+        "vocal_performance_by"
+      ],
+      "directions": [
+        "out"
+      ],
+      "answers": [],
+      "answerability": "insufficient_in_graph",
+      "split": "development",
+      "review_status": "automatically_derived",
+      "annotation_method": "Absence checked in both the master graph and fixed batch.",
+      "graph_sha256": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f",
+      "query": {
+        "starts": [
+          "n11446"
+        ],
+        "steps": [
+          [
+            "vocal_performance_by",
+            "out"
+          ]
+        ],
+        "operator": "chain",
+        "exclude_start": false
+      },
+      "family": "missing:vocal_performance_by",
+      "category": "missing_evidence"
+    }
+  }
+]

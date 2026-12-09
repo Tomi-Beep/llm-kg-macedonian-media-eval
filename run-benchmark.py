@@ -1,4 +1,5 @@
 import json
+import hashlib
 import sys
 import time
 from datetime import datetime, timezone
@@ -18,13 +19,20 @@ results_path = "results/navigation-" + started_at.strftime("%Y%m%d-%H%M%S-%f") +
 timeout_seconds = 900
 client = Client(timeout=timeout_seconds)
 
-batch_name = sys.argv[1] if len(sys.argv) > 1 else "screen-credits"
-with open("data/evaluation-batches.json", encoding="utf-8") as file:
-    batch = json.load(file)[batch_name]
-graph = batch["graph"]
-questions = batch["questions"]
+questions_path = sys.argv[1] if len(sys.argv) > 1 else "data/search-check-questions.json"
+split = sys.argv[2] if len(sys.argv) > 2 else "development"
+with open("data/media-knowledge-graph-expanded.json", encoding="utf-8") as file:
+    graph = json.load(file)
+with open("data/media-knowledge-graph-expanded.json", "rb") as file:
+    graph_hash = hashlib.sha256(file.read()).hexdigest()
+with open(questions_path, encoding="utf-8") as file:
+    questions = json.load(file)
+questions = [question for question in questions if question["reference"]["split"] == split]
+search_page_size = 20
+edge_page_size = 40
+evidence_limit = 160
 
-# The initial catalogue contains names and types, but no connections.
+# Python keeps the full catalogue. The model sees only search results and reached nodes.
 catalogue = {}
 for node_id, node in graph["nodes"].items():
     catalogue[node_id] = {
@@ -58,38 +66,69 @@ for relation, definition in graph["relations"].items():
         "from_types": [kind for kind in definition["from_types"] if kind in available_types],
         "to_types": [kind for kind in definition["to_types"] if kind in available_types],
     }
-catalogue_text = json.dumps(
-    {"entities": catalogue, "relations": schema}, ensure_ascii=False
-)
-catalogue_prompt = "Каталог и шема:\n" + catalogue_text + "\n"
+schema_prompt = "Шема на врски:\n" + json.dumps(schema, ensure_ascii=False) + "\n"
+connections = {}
+menus = {}
+for edge in edges:
+    for entity, direction in [(edge["from"], "out"), (edge["to"], "in")]:
+        key = (entity, edge["relation"], direction)
+        connections.setdefault(key, []).append(edge)
+        option = {"entity": entity, "relation": edge["relation"], "direction": direction}
+        menus.setdefault(entity, [])
+        if option not in menus[entity]:
+            menus[entity].append(option)
+graph = {"status": graph["status"], "nodes": catalogue, "relations": schema, "edges": edges}
+
+search_instruction = """
+Прочитај го прашањето и избери имиња на ентитети што треба да се побараат во графот.
+Врати {"queries":["име од прашањето","друго име ако е потребно"]}.
+Не одговарај на прашањето. Не измислувај ID. Графот се пребарува по имиња и алијаси.
+"""
+select_instruction = """
+Од резултатите од пребарувањето избери ги почетните ентитети за прашањето.
+Врати action="start" и entities со вистинските ID од клучевите на кандидатите.
+Избери ги ентитетите спомнати во прашањето од кои треба да почне пребарувањето.
+Не треба веќе да го знаеш одговорот. Ако нема соодветни кандидати, врати entities=[].
+"""
 
 finish_instruction = """
 Врати еден JSON објект, без дополнителен текст:
 {"action":"finish","status":"answer","answer_entities":["ID или точно име"],
  "answer":"Кратка реченица на македонски.","evidence_ids":["ID на доказ"]}
-Кога имаш каталог, користи ID за answer_entities. Инаку користи имиња.
+Кога имаш добиени ентитети, користи нивни ID за answer_entities. Инаку користи имиња.
 За одговор со докази цитирај ги сите врски што го поврзуваат прашањето со одговорот.
 Наведи само потребни докази, без повторување ID. Не го препишувај каталогот.
 Доволен е еден прифатлив одговор со една целосна доказна патека за него.
 За недоволни докази врати status="insufficient_evidence", answer_entities=[].
 Во evidence_ids наведи само докази што навистина си ги добил.
+Ако прибирањето е ограничено, можеш да одговориш кога веќе имаш целосна доказна патека.
+Непрегледана страница не докажува отсуство на факт.
 """
 navigation_instruction = """
-Одговори на прашањето со истражување на графот. Каталогот не ги содржи врските.
+Одговори на прашањето со истражување на целиот граф.
+Не го добиваш целиот каталог. Можеш да пребаруваш имиња и алијаси:
+{"action":"search","text":"име","offset":0}
+Search враќа кандидати, total и next_offset. За следна страница користи next_offset.
+Избери start само меѓу кандидатите. Search сам по себе не избира почетен ентитет.
 Во секој круг врати ЕДНА од следните акции како JSON:
 {"action":"start","entities":["ID на ентитет спомнат во прашањето"]}
-{"action":"expand","entity":"достигнат ID","relation":"тип на врска","direction":"out"}
+{"action":"expand","entity":"достигнат ID","relation":"тип на врска","direction":"out","offset":0}
 За обратна насока користи direction="in". Не ја менувај насоката на самите докази.
 Може да почнеш од повеќе ентитети и подоцна да додадеш друг почетен ентитет.
 Користи ги веќе добиените докази и историјата на акции за да го избереш следниот чекор.
 За повеќе чекори продолжи и од новодостигнатите ентитети. Повторено исто барање не додава нови докази.
 Expand е дозволено само од избран почетен или веќе достигнат ентитет.
 По секој резултат одлучи што ти треба следно. Заврши кога имаш доволно докази.
+Expand враќа страници од врски. next_offset означува дека има уште резултати.
+Не заклучувај дека нема факт само затоа што не си ги разгледал другите страници.
+Во еден обид можеш да добиеш најмногу 160 различни врски.
 """ + finish_instruction
 plan_instruction = """
 Направи целосен план ПРЕД да ги видиш врските. Врати само JSON:
 {"paths":[{"start":"ID","steps":[{"relation":"тип","direction":"out"}]}]}
-Избери почетни ентитети спомнати во прашањето. За секој наведи низа чекори.
+Избери само веќе избрани почетни ентитети. За секој наведи низа чекори.
+Менито ги покажува типовите врски кај тие ентитети, без нивните одредишта.
+Python ја следи првата страница (40 врски) за секое барање, до 160 добиени врски вкупно.
 За обратна насока користи "in". За заеднички одговор можеш да планираш повеќе патеки.
 Врати најмногу четири неопходни патеки, само за ова прашање.
 Една патека може да има најмногу осум чекори.
@@ -112,9 +151,11 @@ finish_schema = {
     "required": ["action", "status", "answer_entities", "answer", "evidence_ids"],
     "additionalProperties": False,
 }
+search_schema = {"type": "object", "properties": {"queries": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 4}}, "required": ["queries"], "additionalProperties": False}
 action_schema = {"anyOf": [
+    {"type": "object", "properties": {"action": {"type": "string", "enum": ["search"]}, "text": {"type": "string", "minLength": 1}, "offset": {"type": "integer", "minimum": 0}}, "required": ["action", "text", "offset"], "additionalProperties": False},
     {"type": "object", "properties": {"action": {"type": "string", "enum": ["start"]}, "entities": string_list}, "required": ["action", "entities"], "additionalProperties": False},
-    {"type": "object", "properties": {"action": {"type": "string", "enum": ["expand"]}, "entity": {"type": "string"}, "relation": {"type": "string"}, "direction": {"type": "string", "enum": ["in", "out"]}}, "required": ["action", "entity", "relation", "direction"], "additionalProperties": False},
+    {"type": "object", "properties": {"action": {"type": "string", "enum": ["expand"]}, "entity": {"type": "string"}, "relation": {"type": "string"}, "direction": {"type": "string", "enum": ["in", "out"]}, "offset": {"type": "integer", "minimum": 0}}, "required": ["action", "entity", "relation", "direction", "offset"], "additionalProperties": False},
     finish_schema,
 ]}
 plan_schema = {
@@ -182,31 +223,44 @@ def ask_model(prompt, response_schema):
     call["seconds"] = time.perf_counter() - started
     return call
 
-# Follow one relationship; return real edges with their original direction.
-def find_edges(entity, relation, direction):
-    found = []
-    for edge in edges:
-        if edge["relation"] == relation:
-            if direction == "out" and edge["from"] == entity:
-                found.append(edge)
-            if direction == "in" and edge["to"] == entity:
-                found.append(edge)
-    return found
+def search_entities(text, offset=0):
+    matches = []
+    term = text.casefold()
+    if term:
+        for entity, node in catalogue.items():
+            for name in [node["label"]] + node["aliases"]:
+                if term == name.casefold():
+                    matches.append(entity)
+                    break
+        if not matches:
+            for entity, node in catalogue.items():
+                for name in [node["label"]] + node["aliases"]:
+                    if term in name.casefold():
+                        matches.append(entity)
+                        break
+    candidates = {}
+    for entity in matches[offset:offset + search_page_size]:
+        candidates[entity] = catalogue[entity]
+    next_offset = None
+    if offset + search_page_size < len(matches):
+        next_offset = offset + search_page_size
+    return {"text": text, "candidates": candidates, "total": len(matches), "next_offset": next_offset}
 
 
-# Show which relationship types are available around the reached entities.
+def find_edges(entity, relation, direction, offset=0, remaining=160):
+    found = connections.get((entity, relation, direction), [])
+    size = min(edge_page_size, remaining)
+    page = found[offset:offset + size]
+    next_offset = None
+    if offset + len(page) < len(found):
+        next_offset = offset + len(page)
+    return {"edges": page, "total": len(found), "next_offset": next_offset}
+
+
 def relation_menu(entities):
     menu = []
     for entity in entities:
-        for edge in edges:
-            if edge["from"] == entity:
-                option = {"entity": entity, "relation": edge["relation"], "direction": "out"}
-                if option not in menu:
-                    menu.append(option)
-            if edge["to"] == entity:
-                option = {"entity": entity, "relation": edge["relation"], "direction": "in"}
-                if option not in menu:
-                    menu.append(option)
+        menu.extend(menus.get(entity, []))
     return menu
 
 
@@ -218,8 +272,11 @@ for installed in client.list().models:
 results = []
 run = {
     "created_at": started_at.isoformat(),
-    "completed": False, "protocol_version": "navigation-v4",
-    "batch_name": batch_name, "batch_selection": batch["selection"],
+    "completed": False, "protocol_version": "full-graph-search-v1",
+    "graph_sha256": graph_hash, "questions_path": questions_path, "split": split,
+    "search_page_size": search_page_size, "edge_page_size": edge_page_size,
+    "evidence_limit": evidence_limit,
+    "budget_note": "Navigation budget follows two initial calls: search terms and starting-entity selection. All calls count toward cost and fixed-review matching.",
     "model": model, "model_digest": model_digest,
     "context_tokens": context_tokens, "output_tokens": output_tokens,
     "timeout_seconds": timeout_seconds, "temperature": 0, "plan_limit": plan_limit,
@@ -230,9 +287,9 @@ run = {
 
 # Create this run's file without overwriting an existing file.
 with open(results_path, "x", encoding="utf-8") as file:
-    json.dump(run, file, ensure_ascii=False, indent=2)
+    json.dump(run, file, ensure_ascii=False, indent=0)
 
-# Finish a method's questions together to reuse the common catalogue prefix.
+# Keep each method together. Reference answers never enter model prompts.
 for method in methods:
     for question in questions:
         # Only this string from the question file enters model prompts.
@@ -248,7 +305,7 @@ for method in methods:
                 "question_id": question["id"], "method": method, "budget": budget,
                 "calls": [], "trace": [], "starts": [], "evidence": [],
                 "final": None, "stop_reason": "", "invalid_actions": 0,
-                "budget_exhausted": False,
+                "budget_exhausted": False, "candidates": {}, "retrieval_limit_reached": False,
             }
             evidence = result["evidence"]
             reached = []
@@ -256,13 +313,60 @@ for method in methods:
             answer_prompt = None
             answer_rounds = 1
 
+            known = {}
+            candidates = result["candidates"]
+            bootstrap_error = None
+            if method != "question_only":
+                call = ask_model(search_instruction + question_text, search_schema)
+                result["calls"].append(call)
+                bootstrap_error = call["error"]
+                queries = [] if call["reply"] is None else call["reply"].get("queries", [])
+                for text in queries:
+                    found = search_entities(text)
+                    result["trace"].append({"action": {"action": "search", "text": text, "offset": 0}, "result": found, "stage": "initial_search"})
+                    candidates.update(found["candidates"])
+                known.update(candidates)
+                if bootstrap_error is None:
+                    selection_schema = {
+                        "type": "object", "additionalProperties": False,
+                        "properties": {
+                            "action": {"type": "string", "enum": ["start"]},
+                            "entities": {"type": "array", "items": {"type": "string"}, "maxItems": 0},
+                        },
+                        "required": ["action", "entities"],
+                    }
+                    if candidates:
+                        selection_schema["properties"]["entities"] = {
+                            "type": "array", "maxItems": 20,
+                            "items": {"type": "string", "enum": list(candidates)},
+                        }
+                    prompt = select_instruction + question_text + "\nКандидати:\n" + json.dumps(candidates, ensure_ascii=False)
+                    call = ask_model(prompt, selection_schema)
+                    result["calls"].append(call)
+                    bootstrap_error = call["error"]
+                    selection = [] if call["reply"] is None else call["reply"].get("entities", [])
+                    valid_selection = all(entity in candidates for entity in selection)
+                    if valid_selection:
+                        result["starts"] = selection.copy()
+                        reached = selection.copy()
+                        feedback = {"selected_entities": {entity: catalogue[entity] for entity in selection}, "available_relations": relation_menu(reached)}
+                    else:
+                        result["invalid_actions"] += 1
+                        feedback = {"error": "Избери ID само од кандидатите."}
+                    result["trace"].append({"action": call["reply"], "result": feedback, "stage": "initial_selection"})
+            if bootstrap_error is not None:
+                result["stop_reason"] = bootstrap_error
+
             if method == "question_only":
                 answer_prompt = finish_instruction + question_text
                 answer_prompt += "\nОдговори според своето знаење. Користи имиња; evidence_ids=[]."
 
             # Predict the whole route once, then follow its steps in Python.
-            if method in ["one_plan", "fixed_evidence_review"]:
-                call = ask_model(catalogue_prompt + plan_instruction + question_text, plan_schema)
+            if method in ["one_plan", "fixed_evidence_review"] and bootstrap_error is None:
+                prompt = schema_prompt + plan_instruction + question_text
+                prompt += "\nПочетни ентитети:\n" + json.dumps({entity: catalogue[entity] for entity in result["starts"]}, ensure_ascii=False)
+                prompt += "\nДостапни врски:\n" + json.dumps(relation_menu(result["starts"]), ensure_ascii=False)
+                call = ask_model(prompt, plan_schema)
                 result["calls"].append(call)
                 plan = call["reply"]
                 result["stop_reason"] = "plan_retrieved"
@@ -281,7 +385,7 @@ for method in methods:
                             break
                         start = path.get("start")
                         steps = path.get("steps")
-                        if not isinstance(start, str) or start not in catalogue:
+                        if not isinstance(start, str) or start not in result["starts"]:
                             valid_plan = False
                             break
                         if not isinstance(steps, list):
@@ -305,11 +409,14 @@ for method in methods:
                                 break
                             next_entities = []
                             for entity in current:
-                                found = find_edges(entity, relation, direction)
+                                lookup = find_edges(entity, relation, direction, remaining=max(0, evidence_limit - len(evidence)))
+                                found = lookup["edges"]
+                                if lookup["next_offset"] is not None or len(evidence) >= evidence_limit:
+                                    result["retrieval_limit_reached"] = True
                                 result["trace"].append({
                                     "action": "expand", "entity": entity,
                                     "relation": relation, "direction": direction,
-                                    "returned": found,
+                                    "returned": found, "lookup": lookup,
                                 })
                                 for edge in found:
                                     if edge not in evidence:
@@ -317,6 +424,7 @@ for method in methods:
                                     neighbor = edge["to"]
                                     if direction == "in":
                                         neighbor = edge["from"]
+                                    known[neighbor] = catalogue[neighbor]
                                     if neighbor not in next_entities:
                                         next_entities.append(neighbor)
                             current = next_entities
@@ -327,12 +435,13 @@ for method in methods:
                     answer_rounds = 0
                     for previous in results:
                         if previous["question_id"] == question["id"] and previous["method"] == "iterative" and previous["budget"] == budget:
-                            answer_rounds = len(previous["calls"]) - 1
-                    result["control_target_calls"] = answer_rounds + 1
+                            answer_rounds = len(previous["calls"]) - len(result["calls"])
+                    result["control_target_calls"] = answer_rounds + len(result["calls"])
                 if valid_plan and answer_rounds > 0:
-                    answer_prompt = catalogue_prompt + finish_instruction
+                    answer_prompt = finish_instruction + "\nПознати ентитети:\n" + json.dumps(known, ensure_ascii=False)
                     answer_prompt += question_text + "\nДобиени докази:\n"
                     answer_prompt += json.dumps(evidence, ensure_ascii=False)
+                    answer_prompt += "\nПрибирањето е ограничено: " + str(result["retrieval_limit_reached"])
                 elif not valid_plan:
                     if call["error"] not in ["model_error", "context_limit", "output_limit"]:
                         result["stop_reason"] = "invalid_plan"
@@ -343,22 +452,22 @@ for method in methods:
                     result["stop_reason"] = "control_not_available"
 
             # Choose one action at a time, using the returned facts and action history.
-            if method == "iterative":
-                feedback = {}
+            if method == "iterative" and bootstrap_error is None:
                 for round_number in range(budget + 1):
                     past_actions = []
                     for event in result["trace"]:
                         past_actions.append(event["action"])
                     state = {
-                        "reached_entities": reached,
+                        "reached_entities": reached, "known_entities": known,
                         "available_relations": relation_menu(reached),
                         "evidence": evidence, "past_actions": past_actions, "last_result": feedback,
+                        "retrieval_limit_reached": result["retrieval_limit_reached"],
                     }
                     instruction = navigation_instruction
                     if round_number == budget:
                         result["budget_exhausted"] = True
                         instruction = finish_instruction + "\nБуџетот е исцрпен. Врати само finish."
-                    prompt = catalogue_prompt + instruction + question_text
+                    prompt = schema_prompt + instruction + question_text
                     prompt += "\nКруг " + str(round_number + 1) + "; буџет " + str(budget)
                     prompt += "\nСостојба:\n" + json.dumps(state, ensure_ascii=False)
                     response_schema = finish_schema if round_number == budget else action_schema
@@ -398,13 +507,20 @@ for method in methods:
                         result["stop_reason"] = "invalid_final"
                         result["invalid_actions"] += 1
                         break
-                    feedback = {"error": "Невалидна акција. Избери start, expand или finish."}
+                    feedback = {"error": "Невалидна акција. Избери search, start, expand или finish."}
+                    if action_name == "search":
+                        text = action.get("text")
+                        offset = action.get("offset", 0)
+                        if isinstance(text, str) and isinstance(offset, int) and offset >= 0:
+                            feedback = search_entities(text, offset)
+                            candidates.update(feedback["candidates"])
+                            known.update(feedback["candidates"])
                     if action_name == "start":
                         entities = action.get("entities")
                         valid_start = isinstance(entities, list) and entities != []
                         if valid_start:
                             for entity in entities:
-                                if not isinstance(entity, str) or entity not in catalogue:
+                                if not isinstance(entity, str) or entity not in candidates:
                                     valid_start = False
                         if valid_start:
                             if result["starts"] == []:
@@ -430,7 +546,11 @@ for method in methods:
                         if direction not in ["in", "out"]:
                             valid_expand = False
                         if valid_expand:
-                            found = find_edges(entity, relation, direction)
+                            offset = action.get("offset", 0)
+                            lookup = find_edges(entity, relation, direction, offset, max(0, evidence_limit - len(evidence)))
+                            found = lookup["edges"]
+                            if len(evidence) >= evidence_limit:
+                                result["retrieval_limit_reached"] = True
                             previous_count = len(evidence)
                             neighbors = {}
                             for edge in found:
@@ -440,12 +560,16 @@ for method in methods:
                                 if direction == "in":
                                     neighbor = edge["from"]
                                 neighbors[neighbor] = catalogue[neighbor]
+                                known[neighbor] = catalogue[neighbor]
                                 if neighbor not in reached:
                                     reached.append(neighbor)
                             feedback = {
                                 "edges": found, "neighbors": neighbors,
                                 "new_edges": len(evidence) - previous_count,
+                                "total": lookup["total"], "next_offset": lookup["next_offset"],
                             }
+                            if len(evidence) >= evidence_limit:
+                                result["retrieval_limit_reached"] = True
                     event["result"] = feedback
                     if "error" in feedback:
                         result["invalid_actions"] += 1
@@ -480,11 +604,11 @@ for method in methods:
                 result["metrics"]["seconds"] += call["seconds"]
             results.append(result)
             with open(results_path, "w", encoding="utf-8") as file:
-                json.dump(run, file, ensure_ascii=False, indent=2)
+                json.dump(run, file, ensure_ascii=False, indent=0)
             print("Одговор:", final, flush=True)
             print("Метрики:", result["metrics"], flush=True)
 
 run["completed"] = True
 with open(results_path, "w", encoding="utf-8") as file:
-    json.dump(run, file, ensure_ascii=False, indent=2)
+    json.dump(run, file, ensure_ascii=False, indent=0)
 print("\nРезултати:", results_path, flush=True)

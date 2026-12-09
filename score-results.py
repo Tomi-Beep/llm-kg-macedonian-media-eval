@@ -138,7 +138,7 @@ for result in run["results"]:
             continue
         if "edges" not in outcome:
             continue
-        request = [action["entity"], action["relation"], action["direction"]]
+        request = [action["entity"], action["relation"], action["direction"], action.get("offset", 0)]
         if request in seen_requests:
             repeated_expansions += 1
         seen_requests.append(request)
@@ -155,6 +155,16 @@ for result in run["results"]:
         "empty_lookups": empty_lookups,
         "repeated_expansions": repeated_expansions,
     })
+    initial_candidates = []
+    for event in result["trace"]:
+        if event.get("stage") == "initial_search":
+            initial_candidates.extend(event["result"]["candidates"])
+    result["metrics"]["initial_candidates_complete"] = None
+    result["metrics"]["search_start_recall"] = None
+    if method != "question_only" and run.get("protocol_version", "").startswith("full-graph-search"):
+        found_starts = sum(entity in initial_candidates for entity in reference["starts"])
+        result["metrics"]["initial_candidates_complete"] = found_starts == len(reference["starts"])
+        result["metrics"]["search_start_recall"] = found_starts / len(reference["starts"])
 
 # Show both overall results and the different question structures/lengths.
 summary = {}
