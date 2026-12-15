@@ -1,7 +1,5 @@
 # Automatic knowledge-graph quality audit
 
-Audit date: 15 December 2026. [Machine-readable results](audit.json) · [Audit script](../../audit-graph.py)
-
 ## Conclusion
 
 The frozen graph passes the structural checks, the checked identity links agree with archived evidence, and all **2,001 graph-relative question references** agree with an independent traversal implementation. Reconstruction reproduces all six generated input files byte for byte.
