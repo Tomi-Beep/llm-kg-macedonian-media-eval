@@ -1,0 +1,851 @@
+[
+  {
+    "url": "https://bsf.si/en/movie/parada/",
+    "purpose": "external_film_bsf",
+    "subject": "n1043"
+  },
+  {
+    "url": "https://bsf.si/en/movie/the-woman-who-brushed-off-her-tears/",
+    "purpose": "external_film_bsf",
+    "subject": "n1074"
+  },
+  {
+    "url": "https://bsf.si/en/movie/ustav-republike-hrvatske/",
+    "purpose": "external_film_bsf",
+    "subject": "n1140"
+  },
+  {
+    "url": "https://bsf.si/en/movie/the-little-gypsy-witch/",
+    "purpose": "external_film_bsf",
+    "subject": "n1187"
+  },
+  {
+    "url": "https://bsf.si/en/movie/memento/",
+    "purpose": "external_film_bsf",
+    "subject": "n1282"
+  },
+  {
+    "url": "https://bsf.si/en/movie/hi-fi/",
+    "purpose": "external_film_bsf",
+    "subject": "n1289"
+  },
+  {
+    "url": "https://bsf.si/en/movie/kontakt/",
+    "purpose": "external_film_bsf",
+    "subject": "n1362"
+  },
+  {
+    "url": "https://bsf.si/en/movie/dobro-ustimani-mrtvaci/",
+    "purpose": "external_film_bsf",
+    "subject": "n1672"
+  },
+  {
+    "url": "https://bsf.si/en/movie/13-jul/",
+    "purpose": "external_film_bsf",
+    "subject": "n1732"
+  },
+  {
+    "url": "https://bsf.si/en/movie/azra/",
+    "purpose": "external_film_bsf",
+    "subject": "n1754"
+  },
+  {
+    "url": "https://bsf.si/en/movie/na-putu-za-katangu/",
+    "purpose": "external_film_bsf",
+    "subject": "n1790"
+  },
+  {
+    "url": "https://bsf.si/en/movie/praslovan/",
+    "purpose": "external_film_bsf",
+    "subject": "n1913"
+  },
+  {
+    "url": "https://bsf.si/en/movie/saint/",
+    "purpose": "external_film_bsf",
+    "subject": "n2119"
+  },
+  {
+    "url": "https://bsf.si/en/movie/felix/",
+    "purpose": "external_film_bsf",
+    "subject": "n2273"
+  },
+  {
+    "url": "https://bsf.si/en/movie/dervis-i-smrt/",
+    "purpose": "external_film_bsf",
+    "subject": "n2286"
+  },
+  {
+    "url": "https://bsf.si/en/movie/u-raljama-zivota/",
+    "purpose": "external_film_bsf",
+    "subject": "n2331"
+  },
+  {
+    "url": "https://bsf.si/en/movie/rdeci-boogie-ali-kaj-ti-je-deklica/",
+    "purpose": "external_film_bsf",
+    "subject": "n2353"
+  },
+  {
+    "url": "https://bsf.si/en/movie/sedmina/",
+    "purpose": "external_film_bsf",
+    "subject": "n2354"
+  },
+  {
+    "url": "https://bsf.si/en/movie/rezervni-deli/",
+    "purpose": "external_film_bsf",
+    "subject": "n2357"
+  },
+  {
+    "url": "https://bsf.si/en/movie/po-isti-poti-se-ne-vracaj/",
+    "purpose": "external_film_bsf",
+    "subject": "n2370"
+  },
+  {
+    "url": "https://bsf.si/en/movie/sretni-umiru-dvaput/",
+    "purpose": "external_film_bsf",
+    "subject": "n2374"
+  },
+  {
+    "url": "https://bsf.si/en/movie/zgodba-ki-je-ni/",
+    "purpose": "external_film_bsf",
+    "subject": "n2376"
+  },
+  {
+    "url": "https://bsf.si/en/movie/nocturno/",
+    "purpose": "external_film_bsf",
+    "subject": "n2453"
+  },
+  {
+    "url": "https://bsf.si/en/movie/osveta/",
+    "purpose": "external_film_bsf",
+    "subject": "n2460"
+  },
+  {
+    "url": "https://bsf.si/en/movie/uzicka-republika/",
+    "purpose": "external_film_bsf",
+    "subject": "n2540"
+  },
+  {
+    "url": "https://bsf.si/en/movie/illusion/",
+    "purpose": "external_film_bsf",
+    "subject": "n2598"
+  },
+  {
+    "url": "https://bsf.si/en/movie/zadah-tela/",
+    "purpose": "external_film_bsf",
+    "subject": "n2728"
+  },
+  {
+    "url": "https://bsf.si/en/movie/vecernja-zvona/",
+    "purpose": "external_film_bsf",
+    "subject": "n2850"
+  },
+  {
+    "url": "https://bsf.si/en/movie/dom-za-vesanje/",
+    "purpose": "external_film_bsf",
+    "subject": "n2894"
+  },
+  {
+    "url": "https://bsf.si/en/movie/sutjeska/",
+    "purpose": "external_film_bsf",
+    "subject": "n2946"
+  },
+  {
+    "url": "https://bsf.si/en/movie/pes/",
+    "purpose": "external_film_bsf",
+    "subject": "n2959"
+  },
+  {
+    "url": "https://bsf.si/en/movie/besa/",
+    "purpose": "external_film_bsf",
+    "subject": "n2964"
+  },
+  {
+    "url": "https://bsf.si/en/movie/rdece-klasje/",
+    "purpose": "external_film_bsf",
+    "subject": "n3016"
+  },
+  {
+    "url": "https://bsf.si/en/movie/hudodelci/",
+    "purpose": "external_film_bsf",
+    "subject": "n3036"
+  },
+  {
+    "url": "https://bsf.si/en/movie/povratak/",
+    "purpose": "external_film_bsf",
+    "subject": "n3043"
+  },
+  {
+    "url": "https://bsf.si/en/movie/variola-vera/",
+    "purpose": "external_film_bsf",
+    "subject": "n3060"
+  },
+  {
+    "url": "https://bsf.si/en/movie/warchild/",
+    "purpose": "external_film_bsf",
+    "subject": "n3064"
+  },
+  {
+    "url": "https://bsf.si/en/movie/memento/",
+    "purpose": "external_film_bsf",
+    "subject": "n3072"
+  },
+  {
+    "url": "https://bsf.si/en/movie/shame-and-money/",
+    "purpose": "external_film_bsf",
+    "subject": "n998"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/parada",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1043"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/willow",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1186"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/ukleti-smo-irina",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1270"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/memento",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1282"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/tetoviranje",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1288"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/hi-fi",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1289"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/crveni-konj",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1293"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/grbavica",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1601"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/hajka",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1702"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/lito-vilovito",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1783"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/una",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1814"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/usijanje",
+    "purpose": "external_film_tuskanac",
+    "subject": "n1817"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/narodni-poslanik",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2066"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/ostavljeni",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2218"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/banovic-strahinja",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2223"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/u-raljama-zivota",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2331"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/nocturno",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2453"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/osveta",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2460"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/hranjenik",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2594"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/horvatov-izbor",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2606"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/tatanka",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2657"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/kod-amidze-idriza",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2810"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/vecernja-zvona",
+    "purpose": "external_film_tuskanac",
+    "subject": "n2850"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/povratak",
+    "purpose": "external_film_tuskanac",
+    "subject": "n3043"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/memento",
+    "purpose": "external_film_tuskanac",
+    "subject": "n3072"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/zed",
+    "purpose": "external_film_tuskanac",
+    "subject": "n943"
+  },
+  {
+    "url": "https://kinotuskanac.hr/en/movie/dj-ahmet",
+    "purpose": "external_film_tuskanac",
+    "subject": "n964"
+  },
+  {
+    "url": "https://www.avie-records.com/releases/concertos-nos-2-and-3-2/",
+    "purpose": "external_label_avie"
+  },
+  {
+    "url": "https://www.avie-records.com/releases/piano-concertos-nos-1-and-4-rhapsodiy-on-a-theme-of-paganini/",
+    "purpose": "external_label_avie"
+  },
+  {
+    "url": "http://honeynight.themovie.mk/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1077"
+  },
+  {
+    "url": "http://www.normalfilm.cz/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1110"
+  },
+  {
+    "url": "http://www.theconstitutionmovie.eu/en/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1140"
+  },
+  {
+    "url": "http://www.ustavrhfilm.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1140"
+  },
+  {
+    "url": "https://www.focusfeatures.com/you-wont-be-alone",
+    "purpose": "external_film_jsonld",
+    "subject": "n1231"
+  },
+  {
+    "url": "http://www.kontakt-the-movie.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1362"
+  },
+  {
+    "url": "http://www.takenmovie.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1490"
+  },
+  {
+    "url": "http://www.containthetruth.com:80/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1561"
+  },
+  {
+    "url": "http://www.lionsgate.com/theeye",
+    "purpose": "external_film_jsonld",
+    "subject": "n1575"
+  },
+  {
+    "url": "http://www.coop99.at/grbavica_website/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1601"
+  },
+  {
+    "url": "http://www.thethirdhalf-movie.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n17"
+  },
+  {
+    "url": "http://www.ustanickaulica.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1825"
+  },
+  {
+    "url": "http://move-on-film.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1894"
+  },
+  {
+    "url": "https://honeyland.earth",
+    "purpose": "external_film_jsonld",
+    "subject": "n190"
+  },
+  {
+    "url": "http://www.inthelandofbloodandhoney.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n1951"
+  },
+  {
+    "url": "http://www.middlemenmovie.com",
+    "purpose": "external_film_jsonld",
+    "subject": "n1953"
+  },
+  {
+    "url": "https://www.warnerbros.com/movies/batman-begins",
+    "purpose": "external_film_jsonld",
+    "subject": "n2070"
+  },
+  {
+    "url": "http://www.escapethefog.com",
+    "purpose": "external_film_jsonld",
+    "subject": "n2090"
+  },
+  {
+    "url": "http://www.sonypictures.com/homevideo/thefog/",
+    "purpose": "external_film_jsonld",
+    "subject": "n2090"
+  },
+  {
+    "url": "http://www.kinorama.hr/en/filmovi/The-Reaper-/54",
+    "purpose": "external_film_jsonld",
+    "subject": "n2127"
+  },
+  {
+    "url": "http://www.iosonoli.com",
+    "purpose": "external_film_jsonld",
+    "subject": "n2187"
+  },
+  {
+    "url": "http://www.obranaizastitafilm.com",
+    "purpose": "external_film_jsonld",
+    "subject": "n2193"
+  },
+  {
+    "url": "http://eyeswideshut.warnerbros.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n2226"
+  },
+  {
+    "url": "http://www.survivalpictures.org/the-promise/",
+    "purpose": "external_film_jsonld",
+    "subject": "n2252"
+  },
+  {
+    "url": "http://www.x-menfirstclassmovie.com",
+    "purpose": "external_film_jsonld",
+    "subject": "n2291"
+  },
+  {
+    "url": "http://www.shootermovie.com",
+    "purpose": "external_film_jsonld",
+    "subject": "n2415"
+  },
+  {
+    "url": "https://www.sonypictures.com/movies/snatch",
+    "purpose": "external_film_jsonld",
+    "subject": "n2490"
+  },
+  {
+    "url": "https://www.sonypictures.com/movies/proudmary",
+    "purpose": "external_film_jsonld",
+    "subject": "n2513"
+  },
+  {
+    "url": "http://morethanagamemovie.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n2632"
+  },
+  {
+    "url": "https://www.paramountmovies.com/movies/mission-impossible-ii",
+    "purpose": "external_film_jsonld",
+    "subject": "n2769"
+  },
+  {
+    "url": "http://www.nemaproblema.info/",
+    "purpose": "external_film_jsonld",
+    "subject": "n2806"
+  },
+  {
+    "url": "http://www.eurotrip-themovie.com/official_index.html",
+    "purpose": "external_film_jsonld",
+    "subject": "n2906"
+  },
+  {
+    "url": "http://movies.universal-pictures-international-germany.de/dieviertemacht/",
+    "purpose": "external_film_jsonld",
+    "subject": "n3103"
+  },
+  {
+    "url": "http://balkanisnotdead.com/",
+    "purpose": "external_film_jsonld",
+    "subject": "n936"
+  },
+  {
+    "url": "https://www.yellowaffair.com/shame-and-money",
+    "purpose": "external_film_jsonld",
+    "subject": "n998"
+  },
+  {
+    "url": "https://biijahrecords.bandcamp.com/album/va-chemical-memories",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://theastproject.bandcamp.com/album/st-we-care-because-you-do",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://artbyform.bandcamp.com/album/all-nighter-vol-9",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://sangomarecs.bandcamp.com/album/chacaruna-compiled-by-emiel",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://moatun7.bandcamp.com/album/tunlicious",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://lawfulchaotic.bandcamp.com/album/--2",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://mikebenoit.bandcamp.com/album/the-experimental-prototype-community-of-tomorrow",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://axiosrecords.bandcamp.com/album/guardians-of-the-light",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://banyanrecords.bandcamp.com/album/va-beltane-ritual",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://beatspace-parvati.bandcamp.com/album/a-course-in-miracles",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://dreamcrewmusic.bandcamp.com/album/va-demeter-shadow-chapter-1",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://rajasrecords.bandcamp.com/album/v-a-integration-in-the-cave",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://shunyatarecords.bandcamp.com/album/va-source-replika",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://flowevrecords.bandcamp.com/album/va-flow-three",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://mysticalwavesrecords.bandcamp.com/album/v-a-labyrinth-of-your-mind-vol-ii-compiled-by-dj-ondrej-psyla",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://akashikrecord.bandcamp.com/album/cinder-vomit-benefit-compilation",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://yellowsunshineexplosion.bandcamp.com/album/goa-beach-vol-23",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://tengri2.bandcamp.com/album/collected-chants-ep",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://peakrecords.bandcamp.com/album/icaros",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://spacetalkmusic.bandcamp.com/album/club-meduse-compiled-by-charles-bals",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ionomusic.bandcamp.com/album/selection-2013",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://brokentaperecords.bandcamp.com/album/broken-tape-records-presents-international-experimental-music-compilation-400-way-split",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ovnimoonrecords.bandcamp.com/album/ovnimoon-voyage-ovnicd118-ovnimoon-records",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://forestdelic.bandcamp.com/album/gails-gift-pack",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://patronusrecords.bandcamp.com/album/saga-vol-1",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://akonikojnesviri.bandcamp.com/album/enter-the-dragor",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://molokaiau.bandcamp.com/album/enter-the-dragor",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ovnimoon.bandcamp.com/album/ovnimoon-holistic",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ionomusic.bandcamp.com/album/selection-2011",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://akonikojnesviri.bandcamp.com/album/duckdiving-the-tsunami-coralhead",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://aranyadhwani.bandcamp.com/album/va-dendrophonia-2-the-sylvan-spirit",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://forestdelic.bandcamp.com/album/the-forest-never-sleeps",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://futuresequence.bandcamp.com/album/sequence7",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://insectikrecords.bandcamp.com/album/va-in-sect",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://moatun7.bandcamp.com/album/moa005",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://sangomarecs.bandcamp.com/album/spirit-voices-compiled-by-gata-freak-daksinamurti",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://visionaryshamanics.bandcamp.com/album/the-shamanic-journey-ep-2",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://sjfrecords.bandcamp.com/album/me-mankas-mucho",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://beatspace-parvati.bandcamp.com/album/wood-wide-web",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://forestdelic.bandcamp.com/album/va-wood-wide-web",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://moatun7.bandcamp.com/album/moacd-2",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ofthetrees.bandcamp.com/album/the-tale-of-elegos",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://vantaravichitrarecords.bandcamp.com/album/va-exist-prime",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://mickchillage.bandcamp.com/album/rewired-volume-3",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://sangomarecs.bandcamp.com/album/cryptoforestry-compiled-by-emiel",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://beatspace-parvati.bandcamp.com/album/atriohm-encephalopaticys-ukalen-parvati-records",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://lawfulchaotic.bandcamp.com/album/moon-garden",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://pralayahrecords.bandcamp.com/album/v-a-karacus-marakus",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://beatspacehellchedelic.bandcamp.com/album/crop-circles-v-a-hellchedelic-records",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://samaarecords.bandcamp.com/album/ukiyo-16bit",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://beatspace-morion.bandcamp.com/album/archive-01",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://dacrurecords.bandcamp.com/album/uncharted-vol-2",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://beatspace-yellowsunshineexplosion.bandcamp.com/album/goa-2014-vol-3",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://yellowsunshineexplosion.bandcamp.com/album/goa-2014-vol-3",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ovnimoonrecords.bandcamp.com/album/heart-of-goa-v-3-compiled-by-ovnimoon",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://neoluminum.bandcamp.com/album/in-harmony",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://tengri2.bandcamp.com/album/atriohm-chill-tracks-2006-2009",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://midirarecords.bandcamp.com/album/the-macedonian-space-programme",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ionomusic.bandcamp.com/album/selection-2016",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://ionomusic.bandcamp.com/album/psygressive-vol-4",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://mightyquinnrecords.bandcamp.com/album/one-love",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://yellowsunshineexplosion.bandcamp.com/album/y-s-e-in-the-box-vol-4",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://insectarium.bandcamp.com/album/ubik",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://moonkoradjirecords.bandcamp.com/album/va-shadow-enuin-at-the-earths-edge",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://sybreed.bandcamp.com/album/bioactive-remixes",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://goch.bandcamp.com/album/leftover-tracks",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://anotherdimension.bandcamp.com/album/v-a-audio-elastique-compiled-by-ablepsy-20",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://kamakhyarecords.bandcamp.com/album/sclerophyllous",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://compiledbydjzen.bandcamp.com/album/fall",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://visionaryshamanics.bandcamp.com/album/symbiotic-relationships-compiled-by-mystical-voyager",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://nervenetnoise.bandcamp.com/album/yokohama",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://tesseractstudio.bandcamp.com/album/va-subfuse",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://blackliterecordsofficial.bandcamp.com/album/visions",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://forestdelic.bandcamp.com/album/earth-matrix",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://forestdelic.bandcamp.com/album/lacerta-sauria-ep",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://digitalom.bandcamp.com/album/me-in-you",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://vantaravichitrarecords.bandcamp.com/album/goch-friends-woody-vegetation",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://anarchicfreakuency.bandcamp.com/album/magikali",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://saraharoeste.bandcamp.com/album/monastir",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://bmssrecords.bandcamp.com/album/keep-going",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://bhooteshwara.bandcamp.com/album/depth-of-ankh",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://forestdelic.bandcamp.com/album/stop-dreaming-ep",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://chronicleofmysteryrecords.bandcamp.com/album/v-a-gates-of-unknown",
+    "purpose": "external_album_bandcamp"
+  },
+  {
+    "url": "https://adventurousmusic.bandcamp.com/album/collab-70",
+    "purpose": "external_album_bandcamp"
+  }
+]

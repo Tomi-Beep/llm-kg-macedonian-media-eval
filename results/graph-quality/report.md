@@ -10,6 +10,8 @@ One source-level error was excluded: Wikidata credits a Wikimedia list article a
 
 These results establish consistency and traceability within the checks' coverage. **They are not a measurement of the factual accuracy of every relationship.** Unknown source types and unverified real-world claims remain explicit limitations. No larger model benchmark was run.
 
+The external benchmark-fact checks below corroborate **850 of 7,599 distinct proof relationships**. They completely cover every saved proof fact for **100 questions**. The remaining facts retain an automatic unconfirmed status; no manual annotation or review queue is required.
+
 ## Method and research basis
 
 Construction integrates structured Wikidata and MusicBrainz records, preserves specific roles and statement context, and merges identities only through explicit identifiers. The inherited pilot also includes Makfest winner cards and ZAMP domestic-work credits. Original responses and reconstruction inputs are retained in the [source archive](../../data/media-source-snapshots.zip).
@@ -61,6 +63,73 @@ Both pages are frozen, hashed and linked to the existing provider identities. Th
 
 The rule then follows verified media links between release groups, editions, recordings, works and work parts. Explicitly connected contributors, credited acts, co-artists, dedicatees and publishers may be terminal nodes. Their precise relationships remain intact; their other catalogues are not expanded simply because they share a collaborator. This resolves the earlier audit's 947 unresolved connections without asserting nationality or merging people by similar names.
 
+## External checks of benchmark facts
+
+[Fact and question results](benchmark-verification.json) · [Film identifier comparison](film-id-checks.json) · [External source snapshots](../../data/benchmark-evidence.zip)
+
+The check inventories every distinct edge appearing in every accepted answer's saved proof paths across the 2,000 corpus questions and the supplementary diagnostic. It inspects the references for data quality, without using model outputs or changing the held-out question membership. The 7,599 edges cover 39 relationship types. The graph, questions, answers, proofs and evaluation splits are unchanged by this check.
+
+| Measurement | Result |
+| --- | ---: |
+| Distinct benchmark proof relationships assessed | 7,599 |
+| Relationships with qualifying external support | 850 |
+| Relationships remaining unconfirmed | 6,749 |
+| Relationships with a matching already-cited upstream source | 71 |
+| Questions with every saved proof fact externally supported | 100 |
+| Questions with at least one fully supported proof for every accepted answer | 105 |
+| Answerable questions without complete coverage of all saved proof facts | 1,800 |
+| Graph-relative insufficient-evidence questions | 101 |
+
+Upstream matches can overlap the externally supported group when another source supplies qualifying evidence. They are not added to the support count as independent confirmations. A missing name, failed lookup, different title, incomplete listing or absent credit is not treated as proof that a graph fact is false. No contradiction is established merely from these failures to confirm.
+
+### Sources and matching rules
+
+- **BSF, the Slovenian film database, and Kino Tuškanac's film archive:** match the film title and release year, then a unique documented name alias inside an explicit cast, director or music-credit field. A director of photography is not accepted as the film director. Same-title films with different years are rejected.
+- **Official film websites:** accept structured `Movie` metadata with matching title/year and explicit role fields. Pages without usable structured credits provide no confirmation.
+- **AVIE's original release pages:** match the catalogue item, a credited artist, complete track count, track order, movement title and duration. Explicit piano credits can support an instrument relationship; generic artist lists cannot establish vocal credits. Album-wide production credits are considered only for matched tracks and the exact published role.
+- **Deezer catalogue metadata:** identify recordings by ISRC plus title, or products by a unique collected UPC plus matching album title. Track containment additionally requires the complete track count, order, title and duration within two seconds. Generic artist metadata supports generic credits, not composer, vocal or instrument roles. Product/edition alignment is an explicit metadata mapping, not a claim that Deezer publishes MusicBrainz release-group identifiers.
+- **IMDb's official research files:** compare unique title/person identifiers only after the title, release year and documented person-name alias also match. Credit categories distinguish actors, directors and composers. A missing principal credit does not refute a credit elsewhere. The comparison validated 174 film nodes and 582 person nodes; 1,173 proof edges had unambiguous candidate identifier pairs before those identity checks.
+
+MusicBrainz lookup responses are used only to discover product identifiers, catalogue numbers and external links. They never count as new external evidence. The collector examines the full benchmark proof inventory rather than selecting questions based on model performance. Automatic source matching is deliberately limited to the declared formats and identity rules; source availability does not guarantee a usable match.
+
+The independently maintained publications yield overlapping support as follows:
+
+| External publication | Distinct supported relationships |
+| --- | ---: |
+| IMDb research datasets, after excluding known IMDb dependencies | 434 |
+| Deezer | 344 |
+| BSF | 78 |
+| Kino Tuškanac | 30 |
+| AVIE | 20 |
+
+These rows overlap and must not be summed. Artist-published Bandcamp candidates returned access challenges and supplied no accepted evidence. No access challenge was bypassed or turned into a manual task. Other inaccessible, incomplete or unmatched sources likewise leave the affected facts unconfirmed.
+
+### What external support establishes
+
+The checks corroborate the **base relationship under the recorded identity rules**. They do not independently establish every attached date, qualifier, credit attribute or the quality of the Macedonian wording. In particular, a generic artist credit remains different from a specific performance role.
+
+Known original source hosts and upstream reference URLs are checked before counting support. IMDb references are recognized through their domain, archived URLs and Wikidata's explicit IMDb source identifier. Those matches remain separate from new corroboration. **Undocumented shared origins cannot be ruled out automatically**, so the result is external corroboration with a stated dependency check, not proof of complete statistical source independence or universal factual accuracy.
+
+The 100 fully covered question IDs are listed automatically in `benchmark-verification.json`. They preserve their original development/test assignments. The weaker count of 105 allows unconfirmed alternative proof paths and therefore does not replace the stricter list. No new question sampling or model tuning was performed.
+
+The remaining 1,800 answerable questions remain usable as **graph-relative navigation questions**. They are not labelled independently fact-confirmed. The 101 negative cases concern absence in the supplied graph, which external sources cannot turn into a claim of real-world nonexistence. These are final automatic classifications, without a pending human-review step.
+
+### Reproduce the external check
+
+```powershell
+python collect-evidence.py
+python verify-film-ids.py
+python verify-benchmark.py
+```
+
+The first two commands collect/check public reference data and reuse cached successful downloads. The last command runs offline from the published evidence snapshots and film-comparison outcomes. All three scripts use the standard library and imperative loops; they do not call a language model. Existing graph construction, navigation and scoring code are unchanged.
+
+The public ZIP retains factual API records or extracted credit fields, source URLs, retrieval provenance and checksums. Full webpage HTML stays in the ignored local cache. IMDb's raw research files also remain in the ignored cache; only comparison outcomes, code and dataset fingerprints are published. Recomputing that comparison requires the locally cached files or a new download, whose version may differ. [IMDb dataset documentation](https://developer.imdb.com/non-commercial-datasets/)
+
+Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+
+The source files and generated results were actually processed locally. All four IMDb file checksums matched their recorded values. Diagnostics checked role separation, incorrect film identity rejection and exclusion of known upstream matches. Offline verification regenerated the same output bytes. No larger benchmark or new model run was performed.
+
 ## Remaining uncertainty
 
 **Two hundred primary agent types remain unspecified.** There are 174 MusicBrainz artists, 25 ZAMP credited-name records and one Wikidata entity in that group. Direct lookups returned 173 MusicBrainz artist records without a supplied type; one lookup remains unavailable with an HTTP 503 response. The additional Wikidata lookup did not supply a usable type. ZAMP credit names are not split into guessed people or groups.
@@ -69,7 +138,7 @@ One film-credit endpoint, Teuta Ajdini, remains untyped under the independently 
 
 Some other source errors can remain undetected. Repeated agreement with one provider is not independent corroboration, and two providers can share an upstream source. The 62 cross-provider person-type agreements have narrow coverage. No overall factual-accuracy percentage, Macedonian-language quality score or claim of comprehensive domain coverage is supported by this audit.
 
-Missing evidence means missing in this frozen graph. It does not mean that the requested fact is false or absent from all original sources. Likewise, correct formal references do not prove that every Macedonian question expresses its intended query perfectly. These limitations require a separately scoped review if the research is to claim more than graph-relative navigation performance.
+Missing evidence means missing in this frozen graph. It does not mean that the requested fact is false or absent from all original sources. Likewise, correct formal references do not prove that every Macedonian question expresses its intended query perfectly. Claims of external factual confirmation are restricted automatically to the measured coverage above; unconfirmed cases do not become a manual-review requirement.
 
 ## Reproduce
 
@@ -93,8 +162,8 @@ These commands replace generated dataset files. `resolve-sources.py` is the sepa
 
 ## Next steps before model evaluation
 
-1. Share the measured checks, excluded credit and remaining source limitations with Martina. Agree whether graph-relative navigation is the intended evaluation claim and whether any additional independent factual review is needed.
-2. Keep the graph version and question cohort fixed for subsequent comparisons. Earlier model results retain their original graph and input snapshots; they are not measurements of this corrected graph.
-3. When model evaluation is authorized, use the 101-question development iteration, then the 300-question fresh check. Freeze the setup before the 1,600-question held-out test.
+1. Keep the graph version, question cohort and automatic external-support classifications fixed. Report full-corpus graph navigation separately from claims supported by the externally corroborated subset.
+2. Retain earlier model results with their original graph and input snapshots; they are not measurements of the corrected graph or this external-support subset.
+3. When model evaluation is authorized, use the 101-question development iteration, then the 300-question fresh check. Freeze the setup before the 1,600-question held-out test. No manual fact-annotation stage is required by this workflow.
 
 The larger benchmark remains unrun.

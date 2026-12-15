@@ -15,6 +15,8 @@ The scope is film and music with a **documented Macedonian connection**. Related
 | `data/development-iteration.json` | 100 corpus development questions plus the existing missing-credit diagnostic: 101 questions for improving prompts and settings. |
 | `data/development-check.json` | 300 fresh development questions for checking the chosen setup. |
 | `data/evaluation-splits.json` | Exact stage membership, category counts, identity rules and source hashes; points to the unchanged 1,600 test questions. |
+| `data/benchmark-evidence.zip` | External factual records and extracted credit fields, with source links, retrieval provenance and checksums. |
+| `data/verification-pages.json` | Automatically matched film/album source candidates; a candidate link alone is not confirmation. |
 
 The corpus includes film credits, artists, release groups, editions, recordings, musical works, explicit musical roles and festival winners. Wikidata, MusicBrainz and the original documented media sources supply the assertions. The graph preserves source types, multiple types, aliases, original identifiers, qualifications, credit attributes and separate source assertions. A recording and the musical work it records are different nodes.
 
@@ -49,6 +51,22 @@ Run `python audit-graph.py` locally to check the frozen graph, source records, i
 All 35,102 active edges and their 70,050 source assertions match the saved source fields and applicable context. Every node has a documented Macedonian connection under the bounded audit rule. One source credit pointing to a Wikimedia list article was excluded and preserved in `excluded_assertions`. Three source-supported relationships were added; all question wording, queries, answers, proof paths and split membership remain unchanged. All 2,001 references agree with independent traversal, and all six generated datasets rebuild byte for byte. [Quality report and research basis](results/graph-quality/report.md) · [Audit results](results/graph-quality/audit.json)
 
 Two hundred primary agent types remain unspecified, one endpoint-type check remains unresolved, and source agreement cannot certify every real-world fact. The report separates these limitations from resolved construction errors. **The larger benchmark remains unrun.** Earlier model results and their original input snapshots are preserved; they do not measure the corrected graph.
+
+## External benchmark-fact checks
+
+The 2,001 questions use **7,599 distinct proof relationships**. External comparisons corroborate **850**, while **6,749 remain unconfirmed**. Every saved proof fact is externally supported for **100 questions**; their original IDs and split assignments are listed in [the verification results](results/graph-quality/benchmark-verification.json). The graph and full question cohort remain unchanged. Unconfirmed cases receive a final automatic status and require no human review; they remain graph-relative questions rather than independently fact-confirmed cases.
+
+The checks use film-archive role fields, original label credits, identifier-matched retail metadata and IMDb's official research files. Film/person identifiers are also checked against names, titles and release years. MusicBrainz responses only discover identifiers and external links. Known original/upstream matches are counted separately, and missing credits never establish that a fact is false. Undocumented shared source origins remain possible. [Rules, measurements and limitations](results/graph-quality/report.md#external-checks-of-benchmark-facts)
+
+```powershell
+python collect-evidence.py
+python verify-film-ids.py
+python verify-benchmark.py
+```
+
+The first two commands collect/check public reference data. The last runs offline using the published snapshots and [film comparison outcomes](results/graph-quality/film-id-checks.json). The scripts use only the standard library. Full webpage HTML and IMDb source files remain in the ignored local cache; source fingerprints and analysis outcomes are published. No model is called and no larger benchmark is started. The full corpus measures graph-relative navigation; stronger factual claims must use the automatically recorded support coverage.
+
+Information courtesy of IMDb (https://www.imdb.com). Used with permission.
 
 ## Development and final evaluation
 

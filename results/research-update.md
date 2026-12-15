@@ -24,6 +24,24 @@ All **2,001 reference queries** match independent traversal with fully source-su
 
 Two hundred primary agent types remain unspecified because the sources lack sufficient typing; one direct lookup remains unavailable. One endpoint-type check is unresolved. There are also 62 explicit person-type agreements between linked Wikidata and MusicBrainz records, with no conflicts in that checked overlap. These narrow checks do not establish provider independence or the factual accuracy of every credit. **No larger benchmark was run.** The runner and scorer are unchanged, and previous model results retain their original inputs. The Kaggle template is prepared for the corrected graph but has not been executed with it.
 
+## External corroboration of benchmark facts
+
+All 2,001 question references were inventoried, covering **7,599 distinct proof relationships**. Comparisons with separately maintained publications corroborate **850 relationships**; **6,749 remain unconfirmed** under the automatic identity and role rules. The sources include BSF, Kino Tuškanac, AVIE's original credits, Deezer catalogue metadata and IMDb's official research files. IMDb comparisons also check title/year and person-name identity. MusicBrainz lookups supply discovery identifiers only and never count as independent confirmation.
+
+All saved proof facts have external support for **100 questions**. A weaker measure finds at least one fully supported path for every accepted answer in **105 questions**. There are **1,800 answerable questions without complete proof-fact coverage** and **101 graph-relative insufficient-evidence cases**. The strict supported-question IDs and per-fact evidence are recorded automatically in the [verification results](graph-quality/benchmark-verification.json). No question, accepted answer, proof, stage membership or graph relationship was changed by this verification.
+
+There are **71 relationships matching a source already cited upstream**; those matches are reported separately, with overlap possible when another source confirms the same relationship. The checks cannot rule out undocumented shared source origins, and they do not independently validate every attached qualifier or the Macedonian wording. Unconfirmed is not a finding of falsity. Missing principal credits, incomplete listings and failed requests remain inconclusive. Bandcamp access challenges supplied no accepted evidence and were not bypassed.
+
+**No manual annotation or review stage is required.** Unsupported cases receive a final automatic unconfirmed status. The full corpus remains a graph-navigation benchmark; claims of externally corroborated factual answers must respect the measured support coverage. No universal factual-accuracy percentage is claimed.
+
+[External-check methodology and reproduction](graph-quality/report.md#external-checks-of-benchmark-facts) · [Film identifier comparison](graph-quality/film-id-checks.json) · [Frozen external evidence](../data/benchmark-evidence.zip)
+
+Copying correctness and factual correctness remain distinct. The earlier importer had missed two source relationships, which were repaired. The erroneous Wikimedia-list cast credit was copied faithfully from an incorrect upstream statement and was excluded. The external checks add corroboration beyond that import-fidelity audit; they do not erase the remaining uncertainty.
+
+The new scripts use imperative standard-library code. The graph, benchmark runner and scorer are unchanged. Raw IMDb files and full webpage HTML remain in the ignored cache; only factual fields, comparison outcomes and source fingerprints are published. Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+
+**No new model run or larger benchmark was performed.**
+
 ## Full-graph search check
 
 The recorded check used the **entire earlier 19,061-node, 35,100-edge graph** with four development questions: a two-hop chain, an intersection, a four-hop chain and graph-relative missing evidence. Two GPU workers split the questions, each loading the same full graph. These results precede the graph-quality corrections above. The full held-out evaluation remains unrun.
@@ -122,7 +140,7 @@ Full-graph search removes the requirement to place the entire catalogue in the p
 
 Development/test starting identities are separated, but answers, intermediates, sources and templates can overlap on the shared graph. Current entity and path scores do not independently measure Macedonian fluency or establish publication novelty. Four debugging questions cannot establish a method ranking. The held-out evaluation remains unrun.
 
-Before the following model experiments, share the [graph-quality findings and remaining limitations](graph-quality/report.md#next-steps-before-model-evaluation) with Martina and agree the evaluation's scope. The larger benchmark remains on hold.
+Before the following model experiments, keep the [graph-quality findings and automatic external-support classifications](graph-quality/report.md#next-steps-before-model-evaluation) fixed. Report graph-relative navigation separately from externally corroborated factual coverage. There is no pending manual fact-review step. The larger benchmark remains on hold.
 
 The next model steps are, in order:
 
