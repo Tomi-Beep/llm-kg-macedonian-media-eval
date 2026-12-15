@@ -1,6 +1,6 @@
 {
-  "graph_sha256": "dcb932c12e66648bfec65154c515ca037b7dd3c10a71fe4a3064c46aaba6bd6f",
-  "corpus_sha256": "32d03acb7847da406a8bd84ebd12e7080f1823f9bdd67ac121c3af6804d57e5c",
+  "graph_sha256": "b47ac14405b6967d15a6a6bc65bd5cfa302bf38453926fbf98a68eedbc4f1a8f",
+  "corpus_sha256": "00438e14f72acd3525de7ac733cd0b03fbe00e4afca104bf4694dd749650ea4b",
   "identity_rule": "original_id, replaced by wd:<ID> when exactly one Wikidata external ID exists",
   "group_rule": "All starting identities connected by development questions stay in the same stage.",
   "selection_rule": "Previously used start groups first; remaining groups ordered by SHA-256 of sorted identities, within category targets.",

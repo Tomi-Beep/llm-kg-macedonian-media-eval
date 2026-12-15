@@ -1,4 +1,5 @@
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -7,7 +8,6 @@ import sys
 import tempfile
 import zipfile
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -23,7 +23,6 @@ for name in ['media-questions-expanded', 'search-check-questions', 'development-
     input_paths.append(Path('data/' + name + '.json'))
 input_hashes = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in input_paths}
 report = {
-    'created_at': datetime.now(timezone.utc).isoformat(),
     'input_sha256': input_hashes,
     'audit_code_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     'method': 'Domain-specific test-driven quality checks adapted to JSON; independent frozen-source comparisons, not RDFUnit or a factual accuracy gold standard.',
@@ -63,6 +62,7 @@ report['structure'] = {
     'violations': len(issues),
 }
 payloads = {}
+html_sources = {}
 source_checks = {}
 with zipfile.ZipFile(archive_path) as archive:
     index = json.loads(archive.read('index.json'))
@@ -82,9 +82,12 @@ with zipfile.ZipFile(archive_path) as archive:
             checked['status'] = 'no_recorded_checksum'
             if source.get('sha256'):
                 checked['status'] = 'matched' if checked['computed_sha256'] == source['sha256'] else 'checksum_mismatch'
-            # Legacy HTML remains explicitly outside the semantic source checker.
+                if checked['status'] == 'matched' and source.get('checksum_basis') == 'archived_content':
+                    checked['status'] = 'matched_archived_baseline'
             if raw.lstrip().startswith((b'{', b'[')):
                 payloads[source_id] = json.loads(raw)
+            else:
+                html_sources[source_id] = raw.decode('utf-8')
         source_checks[source_id] = checked
 report['sources'] = {
     'examined': len(sources), 'checksum_status': dict(Counter(row['status'] for row in source_checks.values())),
@@ -93,6 +96,7 @@ report['sources'] = {
     'missing_retrieval_time': [key for key, source in sources.items() if not source.get('retrieved_at')],
     'retrieval_dates': sorted({source.get('retrieved_at', '')[:10] for source in sources.values()}),
     'collection_failed_requests': index.get('failed_requests', []),
+    'type_lookup_failures': index.get('type_lookup_failures', []),
     'archive_matches_recorded_hash': input_hashes[str(archive_path)] == graph['collection']['source_archive_sha256'],
     'checks': source_checks,
     'note': 'A newly computed legacy checksum identifies current archived bytes; it does not retroactively verify the original download. Retrieval time is not fact verification time.',
@@ -119,7 +123,10 @@ expected = defaultdict(list)
 source_kinds = defaultdict(set)
 raw_artist_types = defaultdict(set)
 expected_types = defaultdict(set)
+human_sources = defaultdict(set)
 raw_mk_names = set()
+mk_release_seeds = set()
+list_article_sources = defaultdict(set)
 
 
 def record_fact(source_id, subject, relation, target, context):
@@ -162,9 +169,15 @@ for source_id, payload in payloads.items():
                     record_fact(source_id, original, relation, 'wd:' + target['id'], context)
         for statement in item.get('claims', {}).get('P31', []):
             value = statement.get('mainsnak', {}).get('datavalue', {}).get('value', {})
+            if statement.get('rank') != 'deprecated' and isinstance(value, dict):
+                if value.get('id') in ['Q215380', 'Q2301325']:
+                    source_kinds[original].add('artist')
+                if value.get('id') == 'Q13406463':
+                    list_article_sources[original].add(source_id)
             if statement.get('rank') != 'deprecated' and isinstance(value, dict) and value.get('id') == 'Q5':
                 source_kinds[original].add('artist')
                 expected_types[original].add('person')
+                human_sources[(original, 'Wikidata')].add(source_id)
     match = re.search(r'/ws/2/(artist|recording|release-group|release|work)/[0-9a-f-]{36}', url)
     root_kind = match.group(1) if match else None
     queue = [(payload, root_kind)]
@@ -179,12 +192,16 @@ for source_id, payload in payloads.items():
             continue
         original = 'mb:' + kind + ':' + record['id']
         source_kinds[original].add(kind)
+        if kind == 'release' and record.get('country') == 'MK' and len(record.get('release-events', [])) <= 1:
+            mk_release_seeds.update(owners.get(original, set()))
         if kind == 'artist':
             if record.get('type'):
                 raw_artist_types[original].add(record['type'])
                 type_name = {'Person': 'person', 'Group': 'music_group', 'Orchestra': 'orchestra', 'Choir': 'choir', 'Character': 'fictional_character', 'Other': 'other_artist'}.get(record['type'])
                 if type_name:
                     expected_types[original].add(type_name)
+                if record['type'] == 'Person':
+                    human_sources[(original, 'MusicBrainz')].add(source_id)
             for alias in record.get('aliases', []):
                 if alias.get('locale') in ['mk', 'mk_MK']:
                     raw_mk_names.update(owners.get(original, set()))
@@ -272,6 +289,102 @@ for original, source_types in expected_types.items():
         if missing_types:
             type_retention.append({'node': node_id, 'source_identity': original, 'missing_types': sorted(missing_types)})
 report['specific_type_retention'] = {'nodes_examined': len(type_retention_checked), 'missing_source_types': type_retention, 'note': 'Checks explicit MusicBrainz artist/work types and Wikidata human (Q5) only. It is not full Wikidata subclass reasoning.'}
+corroborated = []
+type_conflicts = []
+for node_id, node in nodes.items():
+    wd_sources = set()
+    mb_sources = set()
+    mb_types = set()
+    for original in node_identifiers[node_id]:
+        wd_sources.update(human_sources[(original, 'Wikidata')])
+        mb_sources.update(human_sources[(original, 'MusicBrainz')])
+        mb_types.update(raw_artist_types[original])
+    if wd_sources and mb_sources:
+        corroborated.append({'node': node_id, 'claim': 'person', 'Wikidata': sorted(wd_sources), 'MusicBrainz': sorted(mb_sources)})
+    elif wd_sources and mb_types and 'Person' not in mb_types:
+        type_conflicts.append({'node': node_id, 'Wikidata': 'person', 'MusicBrainz': sorted(mb_types)})
+report['cross_provider_agreement'] = {'corroborated_person_types': corroborated, 'type_conflicts': type_conflicts, 'note': 'Same identifier-linked entity and same person-type claim in two providers. Provider independence is not established; this is not corroboration of every film or music relationship.'}
+
+
+def source_text(value):
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', value)).split())
+
+
+legacy_names = defaultdict(list)
+for node_id, node in nodes.items():
+    if node['original_id'].startswith(('makfest:', 'zamp:')):
+        prefix = ':'.join(node['original_id'].split(':')[:2])
+        legacy_names[(prefix, source_text(node['label']).casefold())].append(node['original_id'])
+html_rows = []
+html_seed_nodes = set()
+scope_documents = []
+for source_id, raw in html_sources.items():
+    url = sources[source_id]['url']
+    subject = None
+    supported = False
+    if url == 'https://foltin.mk/about':
+        subject = 'wd:Q5464876'
+        paragraphs = [source_text(p) for p in re.findall(r'<p\b[^>]*>(.*?)</p>', raw, re.S)]
+        supported = any('Foltin is a music group from Bitola' in p for p in paragraphs)
+    if url == 'https://ohridskoleto.com.mk/en/events/petri-ceku-guitar-kosovo-croatia/':
+        subject = 'wd:Q7178837'
+        headings = [source_text(h) for h in re.findall(r'<h1\b[^>]*>(.*?)</h1>', raw, re.S)]
+        supported = any('Petri Çeku' in h and 'guitar' in h for h in headings) and 'Petrit Çeku' in source_text(raw) and 'Programme:' in source_text(raw)
+    if subject:
+        matched_nodes = owners.get(subject, set())
+        scope_documents.append({'source': source_id, 'subject': subject, 'matched': supported and len(matched_nodes) == 1})
+        if supported and len(matched_nodes) == 1:
+            html_seed_nodes.update(matched_nodes)
+    if sources[source_id]['url'] == 'https://www.makfest.mk/winners':
+        for block in re.findall(r'<article\b.*?</article>', raw, re.S):
+            year = source_text(re.search(r'<span[^>]*>(.*?)</span>', block, re.S)[1])
+            performer = source_text(re.search(r'<h3[^>]*>(.*?)</h3>', block, re.S)[1])
+            title = source_text(re.search(r'<p[^>]*>(.*?)</p>', block, re.S)[1])
+            title = re.sub(r'^Песна\s*:\s*', '', title)
+            works = legacy_names[('makfest:work', title.casefold())]
+            acts = legacy_names[('makfest:credited-act', performer.casefold())]
+            edition = 'makfest:edition:' + year
+            matched = len(works) == 1 and len(acts) == 1 and edition in owners
+            html_rows.append({'source': source_id, 'row': year, 'title': title, 'performer': performer, 'matched': matched})
+            if not matched:
+                continue
+            record_fact(source_id, edition, 'winning_work', works[0], {})
+            record_fact(source_id, works[0], 'performed_by', acts[0], {})
+            source_kinds[edition].add('festival')
+            source_kinds[works[0]].add('work')
+            source_kinds[acts[0]].add('artist')
+            html_seed_nodes.update(owners[edition])
+    if 'zamp.mk/' in sources[source_id]['url']:
+        domestic = 'Најкористени домашни дела' in source_text(raw)
+        blocks = re.split(r'<div class="exad-flip-box">', raw)[1:]
+        for position, block in enumerate(blocks):
+            title = source_text(re.search(r'<h3[^>]*class="exad-flip-box-front-title"[^>]*>(.*?)</h3>', block, re.S)[1])
+            title = re.sub(r'^\d+\.\s*', '', title)
+            performer = source_text(re.search(r'<div[^>]*class="exad-flip-box-front-description"[^>]*>(.*?)</div>', block, re.S)[1])
+            works = legacy_names[('zamp:work', title.casefold())]
+            html_rows.append({'source': source_id, 'row': position + 1, 'title': title, 'performer': performer, 'matched': len(works) == 1})
+            if len(works) != 1:
+                continue
+            work = works[0]
+            source_kinds[work].add('work')
+            if domestic:
+                html_seed_nodes.update(owners[work])
+            people = legacy_names[('zamp:credit', performer.casefold())]
+            if len(people) == 1:
+                record_fact(source_id, work, 'performed_by', people[0], {})
+                source_kinds[people[0]].add('artist')
+            credits = re.search(r'<div[^>]*class="exad-flip-box-back-description"[^>]*>(.*?)</div>', block, re.S)[1]
+            for paragraph in re.findall(r'<p\b[^>]*>(.*?)</p>', credits, re.S):
+                credit = source_text(paragraph)
+                heading, name = credit.split(' - ', 1)
+                people = legacy_names[('zamp:credit', name.casefold())]
+                if len(people) != 1:
+                    continue
+                source_kinds[people[0]].add('artist')
+                roles = {'Музика': ['composed_by'], 'Текст': ['lyrics_by'], 'Аранжман': ['arranged_by'], 'Музика/Текст': ['composed_by', 'lyrics_by']}[heading]
+                for role in roles:
+                    record_fact(source_id, work, role, people[0], {})
+report['html_evidence'] = {'rows': html_rows, 'matched_rows': sum(row['matched'] for row in html_rows), 'note': 'Matches exact work and full credited-name fields inside winner cards or domestic-work credit boxes; combined music/text credits support both named roles. Ambiguous names are not merged.'}
 
 # 3. Compare each stored assertion with the facts in its own frozen source.
 assertion_counts = Counter()
@@ -284,7 +397,7 @@ context_fields = ['qualifiers', 'rank', 'references', 'attributes', 'attribute-c
 
 def check_assertion(edge, assertion):
     source_id = assertion.get('source_id')
-    if source_id not in payloads:
+    if source_id not in payloads and source_id not in html_sources:
         return 'uncheckable_html_or_missing_source'
     matches = []
     for subject in node_identifiers[edge['from']]:
@@ -292,8 +405,6 @@ def check_assertion(edge, assertion):
             matches.extend(expected.get((source_id, subject, edge['relation'], target), []))
     if not matches:
         return 'not_verified_from_response'
-    if assertion.get('origin') == 'preserved_pilot':
-        return 'verified_triple_legacy_context_unchecked'
     for context in matches:
         same = True
         for field in context_fields:
@@ -312,7 +423,7 @@ for edge in edges:
     for number, assertion in enumerate(edge.get('assertions', [])):
         source_id = assertion.get('source_id')
         status = check_assertion(edge, assertion)
-        if status in ['verified', 'verified_triple_legacy_context_unchecked']:
+        if status == 'verified':
             verified_edges.add(edge['id'])
         if status == 'verified':
             fully_verified_edges.add(edge['id'])
@@ -327,8 +438,17 @@ report['source_agreement'] = {
     'edges_without_verified_triple': [edge['id'] for edge in edges if edge['id'] not in verified_edges],
     'by_relation': {key: dict(value) for key, value in by_relation.items()},
     'non_full_pass_assertions': source_issues,
-    'note': 'Source agreement is an import-fidelity check, not independent factual accuracy. HTML is not accepted on name co-occurrence. Absent/empty context is equivalent, but fabricated nonempty context fails. Legacy triples do not pass context checks. Not verified does not mean contradicted.',
+    'historical_assertions_excluded': sum(len(edge.get('historical_assertions', [])) for edge in edges),
+    'note': 'Source agreement is an import-fidelity check, not independent factual accuracy. HTML credits must match fields within the same source row. Absent/empty context is equivalent, but fabricated nonempty context fails. Historical assertions are excluded from active evidence. Not verified does not mean contradicted.',
 }
+excluded_checks = []
+for record in graph.get('excluded_assertions', []):
+    edge = record['edge']
+    subject = nodes[edge['from']]['original_id']
+    target = record['target_record']['original_id']
+    source_matches = any((a['source_id'], subject, edge['relation'], target) in expected for a in edge['assertions'])
+    excluded_checks.append({'edge': edge['id'], 'from': subject, 'relation': edge['relation'], 'to': target, 'source_triple_present': source_matches, 'incompatible_type_sources': sorted(list_article_sources[target]), 'reason': record['reason']})
+report['excluded_source_assertions'] = excluded_checks
 
 # Small in-memory defects check the checker; they are never added to the dataset.
 probe = next(edge for edge in edges if edge['relation'] == 'credited_to' and any(check_assertion(edge, assertion) == 'verified' for assertion in edge['assertions']))
@@ -346,6 +466,11 @@ report['checker_self_tests'] = {
     'reversed_edge_fails': check_assertion(reversed_edge, probe_assertion) == 'not_verified_from_response',
 }
 assert all(report['checker_self_tests'].values())
+html_probe = next(edge for edge in edges if edge['relation'] == 'winning_work')
+wrong_winner = dict(html_probe)
+wrong_winner['to'] = next(edge['to'] for edge in edges if edge['relation'] == 'winning_work' and edge['to'] != html_probe['to'])
+report['checker_self_tests']['different_winner_row_fails'] = check_assertion(wrong_winner, html_probe['assertions'][0]) == 'not_verified_from_response'
+assert report['checker_self_tests']['different_winner_row_fails']
 
 # Report source-relative omissions only for represented subjects and endpoints.
 # Other source records and unmapped relation types are outside this denominator.
@@ -410,7 +535,7 @@ for edge in edges:
 report['type_consistency'] = {'edges_examined': len(edges), 'status': dict(type_counts), 'non_pass_edges': type_issues, 'rule_relations': sorted(set(edge['relation'] for edge in edges)), 'note': 'Families come from typed source records and film eligibility records. Unknown source typing is not declared inconsistent. No universal single-director, single-composer or single-artist constraint is imposed.'}
 
 # 5. Eligibility evidence and explicitly bounded expansion through verified edges.
-seed_nodes = set()
+seed_nodes = html_seed_nodes | mk_release_seeds
 seed_checks = Counter()
 for mbid, row in eligible_artists.items():
     source_id = 'source:expanded:' + row['source_key'][:20]
@@ -437,34 +562,41 @@ for row in film_rows:
     seed_checks['film_evidence_verified' if supported else 'film_evidence_unverified'] += 1
     if supported:
         seed_nodes.update(owners.get('wd:' + row['film']['value'].split('/')[-1], set()))
-for source_id, payload in payloads.items():
-    if '/ws/2/release/' in sources[source_id]['url'] and payload.get('country') == 'MK':
-        seed_nodes.update(owners.get('mb:release:' + payload['id'], set()))
-
-# No unlimited graph reachability: eligible artist -> credited groups/recordings;
-# group -> editions -> recordings -> works, plus their directly connected agents.
 admitted = set(seed_nodes)
-admission_steps = []
-for relations, direction in [
-    ({'released'}, 'out'), ({'has_edition'}, 'out'),
-    ({'contains_recording'}, 'out'), ({'credited_to'}, 'in'),
-    ({'contains_recording'}, 'in'), ({'has_edition'}, 'in'),
-    ({'contains_recording'}, 'out'), ({'recording_of'}, 'out'),
-]:
-    added = set()
-    for edge in edges:
-        subject, target = edge['from'], edge['to']
-        if direction == 'in':
-            subject, target = target, subject
-        if subject in admitted and edge['relation'] in relations and edge['id'] in verified_edges:
-            added.add(target)
-    admitted.update(added)
-    admission_steps.append({'relations': sorted(relations), 'direction': direction, 'reached': len(admitted)})
+agent_relations = set(role_relations.values()) | set(wd_relations.values()) | {'credited_to', 'release_credited_to'}
 for edge in edges:
-    if edge['from'] in admitted and edge['id'] in verified_edges and families[edge['to']] & {'artist'}:
+    if edge['id'] not in verified_edges:
+        continue
+    if edge['relation'] == 'released' and edge['from'] in seed_nodes:
         admitted.add(edge['to'])
+    if edge['relation'] in agent_relations and edge['to'] in seed_nodes:
+        admitted.add(edge['from'])
+media_kinds = {'film', 'release-group', 'release', 'recording', 'work', 'festival'}
+media_neighbors = defaultdict(list)
+for edge in edges:
+    relation = edge['relation']
+    if edge['id'] in verified_edges and (relation in ['winning_work', 'has_edition', 'contains_recording', 'recording_of'] or relation.startswith('mb:work:')):
+        if families[edge['from']] & media_kinds and families[edge['to']] & media_kinds:
+            media_neighbors[edge['from']].append((edge['to'], edge['id']))
+            media_neighbors[edge['to']].append((edge['from'], edge['id']))
+queue = list(admitted)
+connection_paths = {}
+while queue:
+    current = queue.pop()
+    for target, fact in media_neighbors[current]:
+        if target not in admitted:
+            admitted.add(target)
+            connection_paths[target] = {'via': current, 'edge': fact}
+            queue.append(target)
+for edge in edges:
+    if edge['from'] in admitted and edge['id'] in verified_edges and (edge['relation'] in agent_relations or edge['relation'].startswith('mb:artist:')):
+        admitted.add(edge['to'])
+        connection_paths.setdefault(edge['to'], {'via': edge['from'], 'edge': edge['id']})
+    if edge['to'] in admitted and edge['id'] in verified_edges and edge['relation'] == 'released':
+        admitted.add(edge['from'])
+        connection_paths.setdefault(edge['from'], {'via': edge['to'], 'edge': edge['id']})
 scope_unresolved = sorted(set(nodes) - admitted)
-report['domain_scope'] = {'seed_checks': dict(seed_checks), 'verified_seed_nodes': len(seed_nodes), 'bounded_source_supported_connection': len(admitted), 'unresolved_nodes': scope_unresolved, 'admission_steps': admission_steps, 'note': 'A conservative bounded connection check, not a nationality classifier. Unresolved does not mean foreign or irrelevant; legacy seeds and alternative admission routes are not automatically accepted.'}
+report['domain_scope'] = {'seed_checks': dict(seed_checks), 'documentary_seed_checks': scope_documents, 'verified_seed_nodes': len(seed_nodes), 'bounded_source_supported_connection': len(admitted), 'unresolved_nodes': scope_unresolved, 'connection_paths': connection_paths, 'note': 'Source-verified media links connect eligible credits, editions, recordings, works and work parts. Explicit artist relationships also admit named dedicatees, publishers and other related agents as terminal nodes; their unrelated catalogues are not traversed. Official artist and festival documents add two individually specified eligibility anchors. This establishes a documented connection, not nationality.'}
 
 # Descriptive statistics are warnings/context, not automatic deletion rules.
 neighbors = defaultdict(set)
@@ -629,7 +761,7 @@ for path in input_paths:
     assert hashlib.sha256(path.read_bytes()).hexdigest() == input_hashes[str(path)], 'Audit changed an input: ' + str(path)
 report['inputs_unchanged'] = True
 report['decision'] = {
-    'larger_benchmark': 'not_started; quality follow-up needed before claiming readiness',
+    'larger_benchmark': 'not_run; no model calls are made by this audit',
     'follow_up': {
         'edges_without_source_triple_verification': len(edges) - len(verified_edges),
         'unverified_context_assertions': sum(count for status, count in assertion_counts.items() if status != 'verified'),
@@ -639,7 +771,7 @@ report['decision'] = {
     },
     'note': 'Unresolved or uncheckable is not a confirmed false fact. No arbitrary aggregate quality score is assigned.',
 }
-report['conclusion'] = 'Structural checks and source agreement have separate scopes. Unverified facts, unknown types and source-relative omissions need resolution or explicit acceptance before claiming benchmark readiness. No data or model run was modified.'
+report['conclusion'] = 'Read the measured structural, source, type, scope and question checks separately. Unknown source types remain unresolved. Source agreement does not independently certify every real-world fact. This audit does not modify inputs or call a model.'
 output = Path('results/graph-quality')
 output.mkdir(parents=True, exist_ok=True)
 (output / 'audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -8,9 +8,9 @@ The scope is film and music with a **documented Macedonian connection**. Related
 
 | File | Contents |
 | --- | --- |
-| `data/media-knowledge-graph-expanded.json` | 19,061 entities, 35,100 edges, 57 relationship types. |
+| `data/media-knowledge-graph-expanded.json` | 19,060 entities, 35,102 edges, 57 relationship types. |
 | `data/media-questions-expanded.json` | 2,000 automatically derived Macedonian questions: 400 development and 1,600 test. |
-| `data/media-source-snapshots.zip` | Frozen source responses, identity registry, eligibility records and original seed data used to reconstruct the graph. |
+| `data/media-source-snapshots.zip` | Frozen source responses, identity registry, eligibility evidence, original seed data and fixed question cohort used for reconstruction. |
 | `data/search-check-questions.json` | Four development questions for a short check using the full graph. |
 | `data/development-iteration.json` | 100 corpus development questions plus the existing missing-credit diagnostic: 101 questions for improving prompts and settings. |
 | `data/development-check.json` | 300 fresh development questions for checking the chosen setup. |
@@ -36,7 +36,9 @@ These commands use the standard library and frozen inputs; they do not access th
 
 `collect-data.py` is the separate network collection step. It starts from the included source archive, downloads missing enrichment for its existing seed cohort, and updates the archive. Successful frozen responses are reused. The original seed collection and eligibility records are retained inside the ZIP; this is not a new unrestricted crawl of every Macedonian media source.
 
-Question counts by category are 400 one-hop, 500 two-hop, 400 three-hop, 400 four-hop, 200 branching and 100 insufficient-evidence questions. Answers and proof paths are computed from graph queries. The generator retains uniquely named starts and queries with at most 20 accepted answers and 500 proof paths. Questions depending on interpreting qualified assertions are excluded.
+Question counts by category are 400 one-hop, 500 two-hop, 400 three-hop, 400 four-hop, 200 branching and 100 insufficient-evidence questions. The original automatic selection used uniquely named starts and queries with at most 20 accepted answers and 500 proof paths. The selected wording, formal queries and split assignments are now fixed in `question-membership.json` inside the archive. `build-questions.py` recomputes answers and complete proof paths from the rebuilt graph without resampling the cohort. It rejects references that depend on interpreting qualified assertions.
+
+`resolve-sources.py` performs the targeted network lookups for missing source fields and the two official eligibility pages. The published archive already contains those responses; offline reconstruction does not need to rerun this script. Unknown types remain unknown where the sources provide no type.
 
 Starting-entity identity groups are disjoint across development and test. Answer entities, intermediate entities, sources and templates can overlap because both splits query a shared graph. This is not an unseen-knowledge evaluation.
 
@@ -44,9 +46,9 @@ Starting-entity identity groups are disjoint across development and test. Answer
 
 Run `python audit-graph.py` locally to check the frozen graph, source records, independent endpoint rules, identity links, bounded domain connections, reference answers, split membership and isolated reconstruction. It uses only the standard library, writes `results/graph-quality/audit.json`, and does not call a model or modify the datasets.
 
-The audit found no structural violations and verified source triples for 34,970/35,100 edges, with explicit coverage limits. There are 130 source-unverified edges, legacy context gaps, two source-relative omissions and unresolved domain connections. All 2,001 reference queries agree with the current graph; that is not proof of independent factual accuracy. [Quality report and research basis](results/graph-quality/report.md) · [Audit results](results/graph-quality/audit.json)
+All 35,102 active edges and their 70,050 source assertions match the saved source fields and applicable context. Every node has a documented Macedonian connection under the bounded audit rule. One source credit pointing to a Wikimedia list article was excluded and preserved in `excluded_assertions`. Three source-supported relationships were added; all question wording, queries, answers, proof paths and split membership remain unchanged. All 2,001 references agree with independent traversal, and all six generated datasets rebuild byte for byte. [Quality report and research basis](results/graph-quality/report.md) · [Audit results](results/graph-quality/audit.json)
 
-**Address the quality-audit follow-up before starting the larger development or held-out benchmark.** Existing datasets and earlier model results remain unchanged.
+Two hundred primary agent types remain unspecified, one endpoint-type check remains unresolved, and source agreement cannot certify every real-world fact. The report separates these limitations from resolved construction errors. **The larger benchmark remains unrun.** Earlier model results and their original input snapshots are preserved; they do not measure the corrected graph.
 
 ## Development and final evaluation
 
@@ -95,7 +97,7 @@ A budget counts navigation decisions **after two initial calls** (search terms a
 
 ## Small Kaggle check
 
-The corrected full-graph search check completed all 32 trials: 178.5 seconds of setup and 127.2 seconds of inference, with no invalid actions, rejected plans or API/JSON/context/output failures. Search and start selection were correct in all 28 graph-method trials. Semantic answer and evidence mistakes remain. [Full-graph results](results/full-graph-search-check/) and [current research update](results/research-update.md) separate these findings from the historical small-graph runs.
+The recorded full-graph search check used the earlier 19,061-node, 35,100-edge graph. It completed all 32 trials: 178.5 seconds of setup and 127.2 seconds of inference, with no invalid actions, rejected plans or API/JSON/context/output failures. Search and start selection were correct in all 28 graph-method trials. Semantic answer and evidence mistakes remain. It has not been rerun on the corrected graph. [Full-graph results](results/full-graph-search-check/) and [current research update](results/research-update.md) separate these findings from the historical small-graph runs.
 
 The current integration check asks **four development questions against the entire graph**, using the same full graph for every graph method. Two GPU workers split the questions into two groups; these are question groups, not separate graphs.
 
@@ -107,7 +109,7 @@ Four questions produce 32 method/budget trials: 12 iterative, 4 one-plan, 12 fix
 
 Upload [kaggle/kg-navigation-check.ipynb](kaggle/kg-navigation-check.ipynb) to a **private** Kaggle notebook. Enable Internet and select GPU T4 x2. Save and Run All. The notebook runs one question group per GPU, records the model digest and input hashes, and caps inference at 30 minutes **after setup**. Setup includes downloading the pinned full graph, Ollama and the model and warming both GPUs. The graph download is checked against its SHA-256 hash. Partial results are preserved if inference reaches the cap.
 
-After changing the runner, scorer or check questions, refresh the notebook's embedded inputs before uploading:
+After changing the runner, scorer or check questions, refresh the notebook's embedded inputs before uploading. Commit graph changes first; this command also pins the graph download to its matching commit and checksum:
 
 ```powershell
 python kaggle/update-inputs.py
@@ -149,6 +151,7 @@ The master graph is one Python **dictionary**:
 | `relations` | Dictionary of dictionaries | Relationship name maps to its meaning and endpoint types. |
 | `edges` | List of dictionaries | Each edge connects `from` to `to` through `relation`, with an `id` and source `assertions`. |
 | `sources` | Dictionary of dictionaries | Source ID maps to URL, retrieval information and a frozen ZIP member. |
+| `excluded_assertions` | List of dictionaries | Rejected source credits with their original edge, target record and exclusion reason; unavailable to graph navigation. |
 
 The model sees structured edges, not prewritten evidence sentences. Retrieved edges retain `id`, `from`, `relation`, `to` and relevant assertion context. Full provenance remains in the master graph. Raw runs save the graph projection used by navigation and the master graph hash. Selecting direction `in` traverses an edge backwards without changing its stored direction.
 

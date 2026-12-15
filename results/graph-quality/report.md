@@ -1,109 +1,100 @@
-# Automatic knowledge-graph quality audit
+# Knowledge-graph quality report
 
-## Conclusion
+[Measured results](audit.json) · [Audit script](../../audit-graph.py) · [Research update](../research-update.md)
 
-The frozen graph passes the structural checks, the checked identity links agree with archived evidence, and all **2,001 graph-relative question references** agree with an independent traversal implementation. Reconstruction reproduces all six generated input files byte for byte.
+## Findings
 
-Source comparisons support **34,970 of 35,100 edges**, but this is **source agreement, not a factual-accuracy estimate**. There are **130 edges without a verified source triple**, two source-relative omissions, and unresolved provenance, typing and scope coverage. These are documented below; none is silently accepted as verified or deleted. The larger LLM benchmark has not been started and is not cleared by this report alone.
+The active graph contains **19,060 entities, 35,102 relationships and 57 relationship types**. All **70,050 active source assertions** match explicit fields and applicable context in their archived sources. All **2,001 question references** agree with an independent graph traversal, and all six generated dataset files rebuild byte for byte.
+
+One source-level error was excluded: Wikidata credits a Wikimedia list article as a film cast member. The original edge, target record and reason remain in the graph's `excluded_assertions`, outside the usable `nodes` and `edges`. No benchmark question depends on that edge. This demonstrates why correct copying alone is insufficient.
+
+These results establish consistency and traceability within the checks' coverage. **They are not a measurement of the factual accuracy of every relationship.** Unknown source types and unverified real-world claims remain explicit limitations. No larger model benchmark was run.
 
 ## Method and research basis
 
-The construction follows a source-integration pipeline: documented Macedonian eligibility → frozen structured API responses → explicit mappings into entities and relationships → identifier-based integration → retained source assertions → quality evaluation. Wikidata supplies film statements and identities; MusicBrainz supplies artists, release groups, editions, recordings, works and specific roles. The inherited 363-node, 344-edge pilot is retained as structured seed data. Rebuilding that pilot from the archive does not itself re-extract or verify its original web-page facts.
+Construction integrates structured Wikidata and MusicBrainz records, preserves specific roles and statement context, and merges identities only through explicit identifiers. The inherited pilot also includes Makfest winner cards and ZAMP domestic-work credits. Original responses and reconstruction inputs are retained in the [source archive](../../data/media-source-snapshots.zip).
 
-Hofer et al., [Construction of Knowledge Graphs: Current State and Challenges](https://doi.org/10.3390/info15080509), Section 4.7, provides the quality dimensions and methods used to select these checks. The corresponding preprint has its quality discussion in [Section 3.6](https://arxiv.org/html/2302.11509v2). The construction mapping and quality assessment are documented applications of that literature, not a claim to reproduce a particular construction system.
+Hofer et al., [Construction of Knowledge Graphs: Current State and Challenges](https://doi.org/10.3390/info15080509), Section 4.7, motivates the quality dimensions: correctness, consistency, completeness, provenance and related coverage limits. Kontokostas et al., [Test-driven Evaluation of Linked Data Quality](https://doi.org/10.1145/2566486.2568002) ([open paper](https://archives.iw3c2.org/www2014/proceedings/proceedings/p747.pdf)), motivates explicit domain-specific tests. The implementation applies these ideas to the project's JSON graph; it does not reproduce RDFUnit or claim full ontology reasoning.
 
-Kontokostas et al., [Test-driven Evaluation of Linked Data Quality](https://doi.org/10.1145/2566486.2568002) ([open paper](https://archives.iw3c2.org/www2014/proceedings/proceedings/p747.pdf)), motivates explicit domain-specific tests and reporting their coverage. This audit adapts that approach to the existing JSON representation; it does not use RDFUnit, SPARQL, SHACL or a full ontology reasoner.
+The checker reads archived responses independently of the builder. It uses separate relationship mappings and endpoint rules, rather than importing the builder's functions or accepting its observed endpoint lists as constraints. A general [MusicBrainz artist credit](https://musicbrainz.org/doc/Artist_Credits) cannot establish a vocal, instrument or composer role. [Wikidata statement context](https://www.wikidata.org/wiki/Wikidata:Data_model) and MusicBrainz relationship attributes must agree with the source.
 
-Domain rules distinguish [MusicBrainz entity kinds](https://musicbrainz.org/doc/MusicBrainz_Entity), [artist credits](https://musicbrainz.org/doc/Artist_Credits) and explicit roles, and preserve [Wikidata statement context](https://www.wikidata.org/wiki/Wikidata:Data_model). In particular, a general artist credit never establishes an explicit vocal or composer role. Source snapshot comparisons are performed independently of `build-graph.py`; the audit does not import the builder or accept its observed endpoint lists as semantic constraints.
+## Measurements
 
-## Scope and measurements
-
-The input has **19,061 nodes, 35,100 edges, 57 relationship types, 1,081 source records** and 68,192 source assertions. Multiple assertions may support one edge. Counts below have different denominators and must not be added together as an overall quality score.
+Counts have different denominators and are not combined into an overall quality score.
 
 | Check | Examined | Result |
 | --- | ---: | --- |
-| Structural integrity | 19,061 nodes; 35,100 edges | No missing required node fields, dangling endpoints, undefined relations, missing assertions or missing source-record links. No duplicate edge IDs or triples. |
-| Snapshot integrity | 1,081 source records | All referenced archive members exist. All 1,058 recorded source checksums match. The 23 legacy records have no historical checksum; their current archived bytes are hashed in the audit output. |
-| Source triple and context agreement | 68,192 assertions | 67,848 fully match the checked source fields; 202 legacy triples match but their context is not fully checked; 126 HTML assertions are uncheckable by this script; 16 legacy JSON assertions have no match under the supported response-field rules. |
-| Edge-level support | 35,100 edges | 34,970 have at least one verified triple; 34,949 have at least one fully verified triple/context assertion; 130 have neither. |
-| Domain/range consistency | 35,100 edges, covering 57 predicates | 34,969 pairs pass independently specified endpoint-family rules; 131 lack sufficient source typing. No violations among evaluable pairs. |
-| Explicit type retention | 3,917 nodes | No missing types within the checked MusicBrainz artist/work types and Wikidata human-type assertions. Other Wikidata subclasses are not exhaustively checked. |
-| Identity integration | 71 merged artist identifiers; 122 mapping-table rows | All match explicit archived identifiers; no provider ID is assigned to multiple graph nodes. This does not independently verify the providers' real-world identity claims. |
-| Source-relative mapping coverage | 34,972 comparable unique triples | 34,970 represented; two absent. Denominator includes only checked mapping types with both source identities already represented. |
-| Domain eligibility and bounded connections | 19,061 nodes | 452 artist eligibility records and 737 film evidence rows match their archived evidence/query context. 18,114 nodes have a connection under the bounded audit rule; 947 remain unresolved. |
-| Question reference integrity | 2,001 unique questions | No answer/proof mismatches, qualifier-sensitive references or stale graph hashes; all 101 insufficient-evidence cases are empty in the graph. |
-| Split integrity | 101 / 300 / 1,600 questions | Exact membership matches the manifest; no repeated question IDs or shared starting identities between stages under the documented identity rule. |
-| Reconstruction | Six generated input files | All are byte-identical after an isolated rebuild. Original input hashes are unchanged after auditing. |
+| Structure | 19,060 nodes; 35,102 edges | No missing endpoints, undefined relations, missing assertions, missing source links or duplicate edge IDs/triples. |
+| Archive integrity | 1,269 source records | Every referenced member exists and every checksum matches. For 23 older records, the checksum establishes a baseline for the current archived bytes, not proof of the original download. |
+| Source agreement | 70,050 active assertions | All match the source triple and applicable qualifiers, rank, references, relationship attributes, direction, dates or track/medium fields. All 35,102 edges have full support under these checks. |
+| Legacy HTML credits | 49 rows | All 39 Makfest winner cards and 10 ZAMP domestic-work cards match their work and credit fields. A different winner from the same page fails the diagnostic check. |
+| Source-relative mapping coverage | 35,102 comparable triples | All represented. This covers checked mappings between represented identities, not all available media or every API field. |
+| Endpoint consistency | 35,102 edges | 35,101 pass independently specified source-type rules; one has insufficient source typing. No active edge violates the evaluated rules. |
+| Identifier integration | 71 merged artist identifiers; 122 mapping rows | Explicit identifiers agree with archived evidence; no unsupported or ambiguous merge was found. This does not independently prove the providers' identity claims. |
+| Cross-provider type agreement | 62 linked people | Wikidata and MusicBrainz both explicitly classify them as people; no conflicting explicit person type was found in the checked overlap. Provider independence is not established, and their individual credits are not thereby corroborated. |
+| Domain connections | 19,060 nodes | Every node has a documented Macedonian connection under the bounded rule below. |
+| Question references | 2,001 unique questions | No answer/proof mismatch, stale graph hash, qualifier-dependent reference or source-unverified proof. All 101 graph-relative missing-evidence cases remain empty. |
+| Evaluation stages | 101 / 300 / 1,600 questions | Manifest membership matches; no repeated IDs or shared starting identities across stages under the documented identity rule. |
+| Reconstruction | Six generated files | All byte-identical after rebuilding in an isolated folder. Auditing does not alter the input files. |
 
-The 16 unverified JSON assertions are legacy `released`/`has_edition` assertions. The checker requires explicit relationship fields in the cited response; it does not treat an artist-filtered request URL or matching titles alone as proof. Lack of a match is not a demonstrated contradiction. Some of those edges also have a separate, fully verified expanded-source assertion. `audit.json` identifies each edge, assertion index and source so these cases can be resolved precisely.
+## Resolved construction and evidence gaps
 
-For context checking, nonempty qualifiers, ranks, references, relationship direction, dates, credit fields, attributes and track/medium metadata must match the source. Invented nonempty context also fails. Old pilot assertions are never upgraded to full-context verification merely because their triple matches.
+- Added explicit parsers for the older webpage credits. Matching requires the credit field inside the same winner/work card; names appearing elsewhere on the page are insufficient.
+- Restored source qualifiers, ranks, references and track/medium context to the pilot assertions where those fields were present in the archived response.
+- Retrieved richer release and release-group responses. Sixteen old assertions whose responses lacked explicit relationship fields remain in `historical_assertions`; they are excluded from active evidence and replaced by supported assertions. No corresponding relationship was discarded merely because an old response was incomplete.
+- Recovered two omitted relationships for an already represented Mozart work: its composer and arrangement connection. A third added edge records an explicit release artist credit. Existing edge IDs remain stable except for the excluded list-article credit.
+- Excluded the film credit pointing to [Q2994394](https://www.wikidata.org/wiki/Q2994394), explicitly typed as a Wikimedia list article. The cited cast statement exists on [The Steppe](https://www.wikidata.org/wiki/Q3212969); source agreement did not make its target suitable as a cast member. No replacement actor was guessed.
+- Recorded checksums for the older archived files and retained actual source retrieval information. Hash agreement protects reproducibility; it does not validate a claim's truth.
 
-## Coverage limits and descriptive findings
+The question cohort is fixed in `question-membership.json` inside the source archive. `build-questions.py` recomputes answers and complete proof paths against the rebuilt graph rather than selecting a different sample after a graph correction. **All 2,000 question IDs, wording, queries, split assignments, accepted answers and proof paths remain unchanged.** Their graph hashes were updated. The extra diagnostic and the 101/300/1,600 evaluation-stage membership also remain unchanged.
 
-Source-relative completeness is restricted to the collected snapshots and checked mappings between represented identities. It is not completeness of all Macedonian media, every response field, or the live upstream databases. The two omitted triples are:
+## Macedonian connection rule
 
-- `n19166` → `composed_by` → `n19164`: Sonata no. 11 in A major, K. 300i/331 “Alla Turca”: III. Rondo alla Turca. Allegretto → Wolfgang Amadeus Mozart.
-- `n19166` → `mb:work:51975ed8-bbfa-486b-9f28-5947f4370299:backward` → `n19163`: Sonata no. 11 in A major, K. 300i/331 “Alla Turca”: III. Rondo alla Turca. Allegretto → Sonata for Piano no. 11 in A major, K. 300i/331 “Alla Turca”: III. Rondo alla Turca. Allegretto.
+Eligibility starts from archived country, language and eligible-credit evidence, domestic ZAMP works and Makfest editions. The audit checks all 452 artist eligibility records and 737 film evidence rows against their source responses or query context. A release-country seed must have an explicit MK country and at most one release event; worldwide digital availability alone is insufficient.
 
-They concern an already represented Mozart work. They are not added automatically: the collector/builder's intended expansion boundary and the consequences for dataset versioning should be reviewed first.
+Two individually specified documentary anchors resolve inherited cases:
 
-The domain check starts with explicit country/language/credit evidence and follows a fixed sequence of eligible-media connections. It does not use unrestricted reachability or classify people by nationality. The 947 unresolved nodes can include valid legacy material and connections outside that sequence; they are not declared out of scope. Node IDs are recorded for follow-up.
+- [Foltin's official biography](https://foltin.mk/about) identifies its Bitola origin. This supports the band's domestic connection, including the existing *Momoma* release group.
+- [Ohrid Summer's programme](https://ohridskoleto.com.mk/en/events/petri-ceku-guitar-kosovo-croatia/) documents Petrit Çeku as a guest artist. His retained recordings therefore have a documented connection through their credited artist. This does **not** classify him as Macedonian or claim that the recordings were made in Macedonia.
 
-Other descriptive findings:
+Both pages are frozen, hashed and linked to the existing provider identities. Their specific source-to-entity mappings are declared in the collection script; the audit independently checks the expected page fields. This is a bounded pair of documentary checks, not a general automatic web-identity resolver.
 
-- 200 primary types remain unspecified. Keeping an unknown type is preferable to inferring a person or musical role without source evidence.
-- There are 203 weakly connected components and no isolated nodes. Separate film or music catalogues may legitimately be disconnected.
-- General recording artist credits account for 10,612 edges. This is measured concentration, not by itself a defect.
-- 693 nodes have a documented Macedonian label or alias in the checked language-tagged source fields. There are 2,441 Cyrillic primary labels, which is a script count, not a language-quality score. Legacy untagged text is not counted as documented Macedonian by this measure.
-- 1,525 case-insensitive label/alias strings have multiple owners. Homonyms and distinct recordings with the same title are valid; these are search ambiguities, not automatic duplicate-entity detections.
-- Source retrieval dates are 2026-12-05, 2026-12-08. There was no live refresh or availability request. Retrieval dates do not establish when a fact was last checked or whether it remains current.
+The rule then follows verified media links between release groups, editions, recordings, works and work parts. Explicitly connected contributors, credited acts, co-artists, dedicatees and publishers may be terminal nodes. Their precise relationships remain intact; their other catalogues are not expanded simply because they share a collaborator. This resolves the earlier audit's 947 unresolved connections without asserting nationality or merging people by similar names.
 
-## Consequences for benchmark questions
+## Remaining uncertainty
 
-The independent evaluator starts from each stored formal query and enumerates complete paths, including reverse directions and intersections. It compares both answers and proofs with the saved reference, checks unqualified/non-deprecated evidence separately, and checks the graph hash. It does not reuse the generator's query function or consult model outputs.
+**Two hundred primary agent types remain unspecified.** There are 174 MusicBrainz artists, 25 ZAMP credited-name records and one Wikidata entity in that group. Direct lookups returned 173 MusicBrainz artist records without a supplied type; one lookup remains unavailable with an HTTP 503 response. The additional Wikidata lookup did not supply a usable type. ZAMP credit names are not split into guessed people or groups.
 
-Although all 2,001 references are internally correct:
+One film-credit endpoint, Teuta Ajdini, remains untyped under the independently checked source rules. Its credit statement matches the source; the absent type is not treated as either a confirmed contradiction or a successful type check.
 
-- **42 questions** contain an accepted proof involving an edge without verified source support: 11 development and 31 held-out questions.
-- **46 questions** contain a proof without full source/context verification: the same 11 development questions and 35 held-out questions in total.
-- **72 questions** involve a start or proof node unresolved by the conservative scope rule: 18 development and 54 held-out questions. These groups overlap the preceding groups.
+Some other source errors can remain undetected. Repeated agreement with one provider is not independent corroboration, and two providers can share an upstream source. The 62 cross-provider person-type agreements have narrow coverage. No overall factual-accuracy percentage, Macedonian-language quality score or claim of comprehensive domain coverage is supported by this audit.
 
-This does not mean all affected answers are wrong; some questions have alternative proofs. It means we cannot describe all accepted reference proofs as fully source-validated. Per-question identifiers and reasons are in `audit.json`. Automated quality checks inspected held-out reference integrity, but no model was run or tuned on held-out answers.
+Missing evidence means missing in this frozen graph. It does not mean that the requested fact is false or absent from all original sources. Likewise, correct formal references do not prove that every Macedonian question expresses its intended query perfectly. These limitations require a separately scoped review if the research is to claim more than graph-relative navigation performance.
 
-Missing evidence remains **missing in this frozen graph**, not false in the real world or absent from every source. A correct graph query does not establish that the Macedonian question wording expresses it perfectly. No automatic Macedonian fluency or wording-accuracy claim is made.
+## Reproduce
 
-## What was actually tested
-
-The full audit ran locally with Python and standard-library modules. Seven in-memory checks passed: a real credit passes; relabelling that credit as vocal fails; fabricated attributes fail; reversing the edge fails; two-hop traversal, intersection and empty retrieval return their expected results. These tiny diagnostic examples never enter the graph, question sets or benchmark results.
-
-The rebuild ran `build-graph.py`, `build-questions.py` and `prepare-evaluation.py` inside a temporary directory using the frozen archive. All six generated files matched the published inputs byte for byte. This is a reproducibility check, not an independent semantic validator of those builders.
-
-No model calls, GPU sessions, fresh source collection, graph corrections, question regeneration in the project folder, or larger benchmark runs were performed. No relationships were invented to fill gaps. The JSON audit records source checksums, input hashes and the exact audit-script hash.
-
-## Reproduce and read the code
-
-From the project folder:
+Run from the project folder with ordinary Python and no additional audit packages:
 
 ```powershell
 python audit-graph.py
 ```
 
-With the existing Windows environment:
+The audit writes `results/graph-quality/audit.json`. It runs eight small checker diagnostics and reconstructs the graph, question references and evaluation subsets in a temporary folder. It makes no model calls and does not change the inputs.
+
+To rebuild the published data from the frozen archive:
 
 ```powershell
-.venv\Scripts\python.exe audit-graph.py
+python build-graph.py
+python build-questions.py
+python prepare-evaluation.py
 ```
 
-The script writes `results/graph-quality/audit.json`. Rerunning replaces this generated audit JSON, not the input datasets or this dated narrative report. No additional packages are needed.
+These commands replace generated dataset files. `resolve-sources.py` is the separate network step used for the targeted source lookups and two documentary pages; it is unnecessary for an offline rebuild. The frozen archive includes the successful responses and the unresolved request.
 
-The graph's `nodes` is an ID-to-record dictionary; `edges` is a list of relationship dictionaries. The audit first reads those structures and hashes the inputs. It then builds a dictionary of expected facts from archived source records, checks assertions and identities, applies endpoint rules, profiles scope/language/distributions, evaluates references and splits, and rebuilds in isolation. Its three helpers record source facts, check one assertion, and follow reference paths. There are no classes, model clients or audit frameworks.
+## Next steps before model evaluation
 
-## Follow-up before the larger benchmark
+1. Share the measured checks, excluded credit and remaining source limitations with Martina. Agree whether graph-relative navigation is the intended evaluation claim and whether any additional independent factual review is needed.
+2. Keep the graph version and question cohort fixed for subsequent comparisons. Earlier model results retain their original graph and input snapshots; they are not measurements of this corrected graph.
+3. When model evaluation is authorized, use the 101-question development iteration, then the 300-question fresh check. Freeze the setup before the 1,600-question held-out test.
 
-1. Resolve the 130 edges lacking source-triple verification and legacy context gaps. Add explicit parsers or source-level evidence where feasible; retain unresolved status where verification is unavailable. Hashing an old file alone does not validate its facts.
-2. Review the two omitted source relationships and the 947 unresolved domain connections. Correct demonstrated construction mistakes in a new graph version rather than silently editing the frozen data. Unknown types and legitimate foreign collaborators should not be removed just to increase a pass rate.
-3. Recheck affected answer sets/proofs and publish any changes to graph hashes, questions or split membership. Preserve current data and earlier model results. Quality-driven dataset fixes must be applied uniformly, independently of model performance.
-4. Share these results and limitations with Martina and settle the remaining quality scope before proceeding to the 101-question iteration, 300-question fresh check and 1,600-question held-out evaluation.
-
-These checks establish measured consistency, traceability and source fidelity within their coverage. They do not independently certify every real-world fact or replace human adjudication for claims that cannot be resolved automatically.
+The larger benchmark remains unrun.

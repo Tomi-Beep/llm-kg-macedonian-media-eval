@@ -12,11 +12,25 @@ with zipfile.ZipFile(archive_path) as archive:
     eligible = json.loads(archive.read('eligible-artists.json'))
     film_rows = json.loads(archive.read('eligible-films.json'))['rows']
     links = json.loads(archive.read('musicbrainz-wikidata-mappings.json'))
+    legacy_payloads = {}
+    for sid in index['legacy_sources']:
+        if sid.startswith('source:expanded:'):
+            continue
+        raw = archive.read('legacy/' + sid.replace(':', '-') + '.body')
+        if raw.lstrip().startswith(b'{'):
+            legacy_payloads[sid] = json.loads(raw)
     payloads = {}
     for key, record in index['requests'].items():
         raw = archive.read('responses/' + key + '.json')
         assert hashlib.sha256(raw).hexdigest() == record['sha256'], key
         payloads[key] = json.loads(raw)
+
+for name, document in index.get('scope_documents', {}).items():
+    source_id = 'source:scope:' + name
+    graph['sources'][source_id] = {**document, 'snapshot': archive_path.as_posix(), 'provider': 'Official artist or festival website'}
+    for record in graph['nodes'].values():
+        if record['original_id'] == document['subject']:
+            record.setdefault('documented_connections', []).append({'connection': document['criterion'], 'source_id': source_id})
 
 pilot_ids = set(graph['nodes'])
 for record in graph['nodes'].values():
@@ -54,6 +68,8 @@ for row in links:
 for key, payload in payloads.items():
     sid = 'source:expanded:' + key[:20]
     graph['sources'][sid] = {**index['requests'][key], 'snapshot': archive_path.as_posix(), 'member': 'responses/' + key + '.json', 'license': 'CC0-1.0 (imported core fields)', 'provider': 'MusicBrainz' if 'musicbrainz.org' in index['requests'][key]['url'] else 'Wikidata'}
+    if '/ws/2/artist/' in index['requests'][key]['url'] and 'id' in payload:
+        artist_info.setdefault(payload['id'], []).append((payload, sid))
     for qid, entity in payload.get('entities', {}).items():
         if 'missing' in entity:
             continue
@@ -81,9 +97,11 @@ for key, payload in payloads.items():
             stack.extend(item)
 
 for sid, source in list(graph['sources'].items()):
-    if not sid.startswith('source:expanded:'):
+    if not sid.startswith(('source:expanded:', 'source:scope:')):
         source['snapshot'] = archive_path.as_posix()
         source['member'] = 'legacy/' + sid.replace(':', '-') + '.body'
+        source['sha256'] = index['legacy_sources'][sid]['sha256']
+        source['checksum_basis'] = index['legacy_sources'][sid]['checksum_basis']
 id_redirects = {}
 for mbid, candidates in mb_links.items():
     if len(candidates) != 1:
@@ -264,15 +282,21 @@ allowed_recordings = {original.split(':')[-1] for original in registry if origin
 for key, payload in payloads.items():
     sid = 'source:expanded:' + key[:20]
     connection = {'connection': 'source_connected_to_eligible_media', 'source_id': sid}
-    for group in payload.get('release-groups', []):
-        if any(c.get('artist', {}).get('id') in eligible for c in group.get('artist-credit', []) if isinstance(c, dict)):
+    groups = payload.get('release-groups', [])
+    if '/ws/2/release-group/' in index['requests'][key]['url'] and 'id' in payload:
+        groups = [payload]
+    for group in groups:
+        if 'mb:release-group:' + group['id'] in original_ids or any(c.get('artist', {}).get('id') in eligible for c in group.get('artist-credit', []) if isinstance(c, dict)):
             release_group(group, sid, connection)
     editions = payload.get('releases', [])
     if '/ws/2/release/' in index['requests'][key]['url'] and 'id' in payload:
         editions = [payload]
     for edition in editions:
-        if edition.get('country') == 'MK' and len(edition.get('release-events', [])) <= 1:
-            release(edition, sid, {'connection': 'release_country_MK', 'source_id': sid})
+        if 'mb:release:' + edition['id'] in original_ids or (edition.get('country') == 'MK' and len(edition.get('release-events', [])) <= 1):
+            edition_connection = {'connection': 'source_connected_to_existing_media', 'source_id': sid}
+            if edition.get('country') == 'MK' and len(edition.get('release-events', [])) <= 1:
+                edition_connection['connection'] = 'release_country_MK'
+            release(edition, sid, edition_connection)
     recordings = payload.get('recordings', [])
     if '/ws/2/recording/' in index['requests'][key]['url'] and 'id' in payload:
         recordings = [payload]
@@ -304,8 +328,9 @@ for key, payload in payloads.items():
                 else:
                     target = node('mb:work:' + raw_target['id'], raw_target['title'], 'music_work', sid, {k: v for k, v in raw_target.items() if k != 'relations'}, connection)
                     relation = 'recording_of' if upstream_type == 'performance' else 'mb:work:' + relationship['type-id']
-                    if raw_target.get('relations') and target not in expanded_works:
-                        expanded_works.add(target)
+                    context_key = (target, json.dumps(raw_target.get('relations', []), sort_keys=True))
+                    if raw_target.get('relations') and context_key not in expanded_works:
+                        expanded_works.add(context_key)
                         relation_queue.append((target, raw_target['relations']))
                 details = {k: v for k, v in relationship.items() if k not in ['artist', 'work']}
                 if relation.startswith('mb:'):
@@ -315,6 +340,82 @@ for key, payload in payloads.items():
                 graph['relations'][relation]['upstream_type'] = upstream_type
                 if relation.startswith('mb:'):
                     graph['relations'][relation]['meaning'] = 'MusicBrainz relationship: ' + upstream_type + ' (' + relationship.get('direction', 'unspecified') + ' from this entity to the target); attributes are retained on assertions.'
+
+for key, payload in payloads.items():
+    sid = 'source:expanded:' + key[:20]
+    stack = [payload]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, list):
+            stack.extend(item)
+            continue
+        if not isinstance(item, dict):
+            continue
+        stack.extend(value for value in item.values() if isinstance(value, (dict, list)))
+        work = item.get('work', {})
+        original = 'mb:work:' + work.get('id', '')
+        if original not in original_ids:
+            continue
+        subject = original_ids[original]
+        for relationship in work.get('relations', []):
+            target_type = relationship.get('target-type')
+            raw_target = relationship.get(target_type, {})
+            if target_type not in ['artist', 'work'] or 'id' not in raw_target:
+                continue
+            target_original = 'mb:' + target_type + ':' + raw_target['id']
+            if target_type == 'artist' and len(mb_links[raw_target['id']]) == 1:
+                target_original = next(iter(mb_links[raw_target['id']]))
+            if target_original not in original_ids:
+                continue
+            target = original_ids[target_original]
+            relation = artist_roles.get(relationship['type']) if target_type == 'artist' else None
+            if relation is None:
+                relation = 'mb:' + target_type + ':' + relationship['type-id'] + ':' + relationship['direction']
+            details = {k: v for k, v in relationship.items() if k not in ['artist', 'work']}
+            details['origin'] = 'MusicBrainz relationship'
+            edge(subject, relation, target, sid, '/works/id=' + work['id'] + '/relations/' + relationship['type-id'], details)
+
+legacy_contexts = {}
+thin_sources = set()
+for sid, payload in legacy_payloads.items():
+    for qid, record in payload.get('entities', {}).items():
+        for prop, relation in [('P57', 'directed_by'), ('P86', 'music_by'), ('P161', 'cast_member')]:
+            for statement in record.get('claims', {}).get(prop, []):
+                value = statement.get('mainsnak', {}).get('datavalue', {}).get('value', {})
+                if not isinstance(value, dict) or 'id' not in value:
+                    continue
+                key = (sid, 'wd:' + qid, relation, 'wd:' + value['id'])
+                context = {'qualifiers': statement.get('qualifiers', {}), 'rank': statement.get('rank'), 'references': statement.get('references', []), 'upstream_claim_id': statement['id']}
+                legacy_contexts.setdefault(key, []).append(context)
+    if 'release-groups' in payload and any('artist-credit' not in group for group in payload['release-groups']):
+        thin_sources.add(sid)
+    if '/ws/2/release/' in index['legacy_sources'][sid]['url'] and 'release-group' not in payload:
+        thin_sources.add(sid)
+    if '/ws/2/release/' in index['legacy_sources'][sid]['url'] and 'id' in payload:
+        for medium in payload.get('media', []):
+            for track in medium.get('tracks', []):
+                recording = track.get('recording')
+                if recording:
+                    key = (sid, 'mb:release:' + payload['id'], 'contains_recording', 'mb:recording:' + recording['id'])
+                    context = {'track': {k: v for k, v in track.items() if k != 'recording'}, 'medium': {k: v for k, v in medium.items() if k != 'tracks'}}
+                    legacy_contexts.setdefault(key, []).append(context)
+for record in graph['edges']:
+    assertions = []
+    has_expanded_source = any(a.get('origin') != 'preserved_pilot' for a in record['assertions'])
+    for assertion in record['assertions']:
+        key = (assertion['source_id'], graph['nodes'][record['from']]['original_id'], record['relation'], graph['nodes'][record['to']]['original_id'])
+        if assertion.get('origin') == 'preserved_pilot' and key in legacy_contexts:
+            for context in legacy_contexts[key]:
+                enriched = dict(assertion)
+                enriched.update(context)
+                assertions.append(enriched)
+        elif assertion.get('origin') == 'preserved_pilot' and assertion['source_id'] in thin_sources and record['relation'] in ['released', 'has_edition'] and has_expanded_source:
+            record.setdefault('historical_assertions', []).append({'assertion': assertion, 'reason': 'Response lacks explicit relationship fields; retained in history after a richer source was added.'})
+        else:
+            assertions.append(assertion)
+    record['assertions'] = assertions
+    record['source_id'] = assertions[0]['source_id']
+    record['source_note'] = assertions[0]['source_note']
 
 # Select a useful primary type while retaining every source type assertion.
 mb_types = {'Person': 'person', 'Group': 'music_group', 'Orchestra': 'orchestra', 'Choir': 'choir', 'Character': 'fictional_character', 'Other': 'other_artist'}
@@ -363,6 +464,21 @@ for node_id, record in graph['nodes'].items():
     if class_claims:
         record['wikidata_type_assertions'] = class_claims
 
+invalid_credit_targets = set()
+for node_id, record in graph['nodes'].items():
+    for statement in record.get('wikidata_type_assertions', []):
+        value = statement['mainsnak'].get('datavalue', {}).get('value', {})
+        if value.get('id') == 'Q13406463':
+            invalid_credit_targets.add(node_id)
+active_edges = []
+graph['excluded_assertions'] = []
+for record in graph['edges']:
+    if record['relation'] in ['cast_member', 'directed_by', 'music_by'] and record['to'] in invalid_credit_targets:
+        graph['excluded_assertions'].append({'edge': record, 'target_record': graph['nodes'][record['to']], 'reason': 'Wikimedia list article cannot be a film credit recipient.'})
+    else:
+        active_edges.append(record)
+graph['edges'] = active_edges
+
 used = {e['from'] for e in graph['edges']} | {e['to'] for e in graph['edges']}
 graph['nodes'] = {key: value for key, value in graph['nodes'].items() if key in used or key in pilot_ids}
 for relation, schema in graph['relations'].items():
@@ -377,10 +493,9 @@ for relation, meaning in {'recording_of': 'Снимка → музичко де�
         graph['relations'][relation]['meaning'] = meaning
 graph['status'] = 'automatically_imported_source_assertions'
 graph['collection'] = {
-    'created_at': index['created_at'],
     'source_archive': archive_path.as_posix(),
     'source_archive_sha256': hashlib.sha256(archive_path.read_bytes()).hexdigest(),
-    'scope': 'Documented Macedonian-connected film and music; inherited film/artist/release eligibility seeds. Worldwide digital availability alone is excluded.',
+    'scope': 'Documented Macedonian-connected film and music; country/language/credit evidence, official domestic artist origin and festival participation. Related works and contributors are retained through explicit source connections. Worldwide digital availability alone is excluded.',
     'human_review_required_for_import': False,
     'truth_policy': 'Assertions from frozen source records, not independent verification of real-world truth.',
     'qualification_policy': 'Qualifications, ranks, attributes, dates and separate source assertions are preserved. Generated questions use unqualified, non-deprecated evidence.',
@@ -390,7 +505,6 @@ graph['collection'] = {
     'identity_conflicts_not_merged': {mbid: sorted(values) for mbid, values in mb_links.items() if len(values) > 1},
     'rebuild': 'python build-graph.py',
     'failed_requests': index.get('failed_requests', []),
-    'benchmark_compatibility': 'Expanded dataset only; the unchanged pilot runner requires context/schema updates before using this graph.',
     'statistics': {
         'nodes': len(graph['nodes']),
         'edges': len(graph['edges']),
