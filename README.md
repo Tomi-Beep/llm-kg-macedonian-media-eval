@@ -40,6 +40,14 @@ Question counts by category are 400 one-hop, 500 two-hop, 400 three-hop, 400 fou
 
 Starting-entity identity groups are disjoint across development and test. Answer entities, intermediate entities, sources and templates can overlap because both splits query a shared graph. This is not an unseen-knowledge evaluation.
 
+## Graph quality audit
+
+Run `python audit-graph.py` locally to check the frozen graph, source records, independent endpoint rules, identity links, bounded domain connections, reference answers, split membership and isolated reconstruction. It uses only the standard library, writes `results/graph-quality/audit.json`, and does not call a model or modify the datasets.
+
+The audit found no structural violations and verified source triples for 34,970/35,100 edges, with explicit coverage limits. There are 130 source-unverified edges, legacy context gaps, two source-relative omissions and unresolved domain connections. All 2,001 reference queries agree with the current graph; that is not proof of independent factual accuracy. [Quality report and research basis](results/graph-quality/report.md) · [Audit results](results/graph-quality/audit.json)
+
+**Address the quality-audit follow-up before starting the larger development or held-out benchmark.** Existing datasets and earlier model results remain unchanged.
+
 ## Development and final evaluation
 
 All stages query the **same full graph**. The question sets define when we may use a question to improve the setup.

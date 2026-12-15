@@ -12,6 +12,14 @@ The [graph](../data/media-knowledge-graph-expanded.json) contains **19,061 entit
 
 The graph and questions can be rebuilt offline from the [frozen source archive](../data/media-source-snapshots.zip) using `python build-graph.py` and `python build-questions.py`. Reconstruction was checked in an isolated folder. [Dataset structure and reproduction](../README.md#dataset)
 
+## Graph quality audit — 15 December 2026
+
+Following Martina's feedback, an automatic CPU-only audit was added before further model evaluation. It adapts domain-specific test-driven quality checks from the literature and compares stored assertions with frozen source records. [Full methodology, findings and limitations](graph-quality/report.md) · [Machine-readable audit](graph-quality/audit.json) · [Script](../audit-graph.py)
+
+Structural checks passed. Source comparisons support **34,970/35,100 edges**; this measures source agreement, not independent factual accuracy. There are 130 edges without verified source triples, legacy context gaps, two source-relative omissions and 947 nodes unresolved by the conservative domain-connection rule. Unknown or uncheckable cases are reported separately from confirmed errors. All 2,001 graph-relative question references match independent traversal, although 42 questions contain proofs involving source-unverified edges and 46 lack full proof-context verification. All six generated inputs rebuild byte-identically.
+
+The graph, question files, split membership and benchmark code are unchanged. **No larger benchmark was run.** Resolve or explicitly address the audit's outstanding coverage limitations with Martina before the planned development and held-out runs.
+
 ## Full-graph search check
 
 The current check uses the **entire 19,061-node, 35,100-edge graph** with four development questions: a two-hop chain, an intersection, a four-hop chain and graph-relative missing evidence. Two GPU workers split the questions, each loading the same full graph. The full held-out evaluation remains unrun.
@@ -110,7 +118,9 @@ Full-graph search removes the requirement to place the entire catalogue in the p
 
 Development/test starting identities are separated, but answers, intermediates, sources and templates can overlap on the shared graph. Current entity and path scores do not independently measure Macedonian fluency or establish publication novelty. Four debugging questions cannot establish a method ranking. The held-out evaluation remains unrun.
 
-The next steps are, in order:
+Before the following model experiments, address the [graph-quality audit follow-up](graph-quality/report.md#follow-up-before-the-larger-benchmark). The larger benchmark remains on hold.
+
+The next model steps are, in order:
 
 1. Run the **101-question development iteration** set. Compare prompts and settings and inspect candidate search, starting-entity selection, retrieved paths, answers and citations separately.
 2. Evaluate the chosen setup on the **300-question development check**. Keep settings fixed during this check. If its results lead to changes, acknowledge its use for development.
