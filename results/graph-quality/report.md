@@ -24,7 +24,7 @@ Two omitted work relationships and an explicit release credit were recovered. A 
 python audit-graph.py
 ```
 
-## Optional external-source bonus check
+### External-source bonus check
 
 Separate publications corroborate **850 of 7,599 distinct proof relationships**, completely covering every saved proof fact for **100 questions**. The other 6,749 relationships remain externally unconfirmed, with their original source evidence intact. This is a measure of additional checking coverage, not the dataset's accuracy rate. A second source for every fact is not a requirement of the main graph-navigation experiment.
 
