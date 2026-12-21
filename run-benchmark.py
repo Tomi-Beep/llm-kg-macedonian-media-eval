@@ -1,7 +1,9 @@
 import json
 import hashlib
+import os
 import sys
 import time
+from copy import deepcopy
 from datetime import datetime, timezone
 
 from httpx import HTTPError
@@ -14,8 +16,12 @@ plan_limit = max(budgets)
 methods = ["iterative", "one_plan", "fixed_evidence_review", "question_only"]
 context_tokens = 65536
 output_tokens = 4096
+if len(sys.argv) > 1 and sys.argv[1] == "--settings":
+    print(json.dumps({"model": model, "context_tokens": context_tokens, "methods": methods, "budgets": budgets}))
+    raise SystemExit
 started_at = datetime.now(timezone.utc)
-results_path = "results/navigation-" + started_at.strftime("%Y%m%d-%H%M%S-%f") + ".json"
+started = time.perf_counter()
+results_path = sys.argv[3] if len(sys.argv) > 3 else "results/navigation-" + started_at.strftime("%Y%m%d-%H%M%S-%f") + ".json"
 timeout_seconds = 900
 client = Client(timeout=timeout_seconds)
 
@@ -34,11 +40,13 @@ evidence_limit = 160
 
 # Python keeps the full catalogue. The model sees only search results and reached nodes.
 catalogue = {}
+node_details = {}
 for node_id, node in graph["nodes"].items():
     catalogue[node_id] = {
         "label": node["label"], "type": node["type"],
         "types": node["types"], "aliases": node["aliases"]
     }
+    node_details[node_id] = {"label": node["label"], "type": node["type"], "types": node["types"]}
 
 # Edges shown to the model keep their graph structure.
 edges = []
@@ -80,60 +88,67 @@ for edge in edges:
 graph = {"status": graph["status"], "nodes": catalogue, "relations": schema, "edges": edges}
 
 search_instruction = """
-Прочитај го прашањето и избери имиња на ентитети што треба да се побараат во графот.
-Врати {"queries":["име од прашањето","друго име ако е потребно"]}.
-Не одговарај на прашањето. Не измислувај ID. Графот се пребарува по имиња и алијаси.
+Избери ги конкретните имиња и наслови од прашањето што треба да се побараат во графот.
+Препиши ја целата содржина на имињата во наводници, без надворешните наводници.
+Задржи ги заградите и интерпункцијата во самиот наслов. Не преведувај ги насловите.
+Заеднички одговор бара пребарување на сите именувани почетни ентитети.
+Не пребарувај општи зборови како автор, артист или издание. Не измислувај ID или можни одговори.
+Во goal со свои зборови опиши каков ентитет се бара и кои услови треба да ги исполнува.
+Врати JSON со полињата queries (листа на имиња за пребарување) и goal (кратка цел на барањето).
 """
 select_instruction = """
-Од резултатите од пребарувањето избери ги почетните ентитети за прашањето.
-Врати action="start" и entities со вистинските ID од клучевите на кандидатите.
-Избери ги ентитетите спомнати во прашањето од кои треба да почне пребарувањето.
-Не треба веќе да го знаеш одговорот. Ако нема соодветни кандидати, врати entities=[].
+Избери го ID на секој именуван ентитет од кој треба да почне пребарувањето.
+Провери го и типот на ентитетот. Снимка, музичко дело, конкретно издание и група изданија
+можат да имаат ист наслов, но се различни ентитети. Избери според улогата во прашањето.
+Име што е дел од наслов не е посебен почетен ентитет. Не додавај неповрзани кандидати.
+Врати action="start" и entities со ID од кандидатите. Ако нема соодветни кандидати, врати entities=[].
 """
 
 finish_instruction = """
-Врати еден JSON објект, без дополнителен текст:
-{"action":"finish","status":"answer","answer_entities":["ID или точно име"],
- "answer":"Кратка реченица на македонски.","evidence_ids":["ID на доказ"]}
-Кога имаш добиени ентитети, користи нивни ID за answer_entities. Инаку користи имиња.
-За одговор со докази цитирај ги сите врски што го поврзуваат прашањето со одговорот.
-Наведи само потребни докази, без повторување ID. Не го препишувај каталогот.
-Доволен е еден прифатлив одговор со една целосна доказна патека за него.
-За недоволни докази врати status="insufficient_evidence", answer_entities=[].
-Во evidence_ids наведи само докази што навистина си ги добил.
-Ако прибирањето е ограничено, можеш да одговориш кога веќе имаш целосна доказна патека.
-Непрегледана страница не докажува отсуство на факт.
+Врати JSON: action="finish", status, answer_entities, answer и evidence_ids.
+За status="answer" наведи точно еден ентитет во answer_entities и кратка реченица на македонски во answer.
+За status="insufficient_evidence" врати answer_entities=[] и објасни зошто немаш доволно информации.
+Одговори на целото прашање, вклучувајќи ги сите услови. Еден соодветен одговор е доволен.
+"""
+graph_answer_instruction = finish_instruction + """
+Одговорот мора да биде ID на ентитет од добиените врски и да биде од бараниот тип.
+Провери дали доказите го поврзуваат одговорот со секој потребен именуван ентитет.
+Снимка (recording) и музичко дело (music_work) со ист наслов се различни ентитети.
+Конкретно издание (release) се разликува од албум или друга група изданија.
+Обичен артистички кредит не е доказ за конкретна улога како вокал, композитор или продуцент.
+Користи ја насоката и значењето на секоја врска. Во evidence_ids цитирај ги сите врски на
+една целосна патека до одговорот, без повторување и без измислени ID. За пресек цитирај ги двете гранки.
+Ако доказите се делумни, status="insufficient_evidence" е соодветен кога веќе не можеш да пребаруваш.
+Непрегледана страница или неуспешно пребарување не докажува дека факт не постои.
 """
 navigation_instruction = """
-Одговори на прашањето со истражување на целиот граф.
-Не го добиваш целиот каталог. Можеш да пребаруваш имиња и алијаси:
-{"action":"search","text":"име","offset":0}
-Search враќа кандидати, total и next_offset. За следна страница користи next_offset.
-Избери start само меѓу кандидатите. Search сам по себе не избира почетен ентитет.
-Во секој круг врати ЕДНА од следните акции како JSON:
-{"action":"start","entities":["ID на ентитет спомнат во прашањето"]}
-{"action":"expand","entity":"достигнат ID","relation":"тип на врска","direction":"out","offset":0}
-За обратна насока користи direction="in". Не ја менувај насоката на самите докази.
-Може да почнеш од повеќе ентитети и подоцна да додадеш друг почетен ентитет.
-Користи ги веќе добиените докази и историјата на акции за да го избереш следниот чекор.
-За повеќе чекори продолжи и од новодостигнатите ентитети. Повторено исто барање не додава нови докази.
-Expand е дозволено само од избран почетен или веќе достигнат ентитет.
-По секој резултат одлучи што ти треба следно. Заврши кога имаш доволно докази.
-Expand враќа страници од врски. next_offset означува дека има уште резултати.
-Не заклучувај дека нема факт само затоа што не си ги разгледал другите страници.
-Во еден обид можеш да добиеш најмногу 160 различни врски.
-""" + finish_instruction
+Во секој круг избери само една акција. Провери кои услови од прашањето сè уште се недокажани.
+Продолжи од достигнатите ентитети низ врските што можат да го докажат следниот услов.
+Не завршувај на посреден ентитет само затоа што името изгледа како одговор.
+Ако има делумен доказ и релевантна непроверена врска или страница, продолжи со истражување.
+Ако нема соодветен почетен ентитет, пребарај го повторно и избери кандидат.
+
+search: text (име или алијас), offset (0 или next_offset од пребарувањето). Враќа до 20 кандидати.
+start: entities (ID од кандидатите). Може да додадеш почетен ентитет подоцна.
+expand: entity (достигнат ID), relation, direction и offset (0 или next_offset од врската). Враќа до 40 врски.
+direction="out" следи from → to, а "in" следи to → from. Не ја менувај самата врска.
+Користи ги достапните врски, нивните типови и веќе испратените барања. Не повторувај исто барање.
+Најмногу 160 различни врски може да се добијат во еден обид.
+finish: кога имаш целосен доказ или си ги исцрпил релевантните можности за пребарување.
+Секоја акција е еден JSON објект со поле action. За finish важат следните правила.
+""" + graph_answer_instruction
 plan_instruction = """
-Направи целосен план ПРЕД да ги видиш врските. Врати само JSON:
-{"paths":[{"start":"ID","steps":[{"relation":"тип","direction":"out"}]}]}
-Избери само веќе избрани почетни ентитети. За секој наведи низа чекори.
-Менито ги покажува типовите врски кај тие ентитети, без нивните одредишта.
-Python ја следи првата страница (40 врски) за секое барање, до 160 добиени врски вкупно.
-За обратна насока користи "in". За заеднички одговор можеш да планираш повеќе патеки.
-Врати најмногу четири неопходни патеки, само за ова прашање.
-Една патека може да има најмногу осум чекори.
-Не ги набројувај сите ентитети или сите типови врски во каталогот.
-Не давај одговор сега.
+Пред да ги видиш фактите, состави патеки што ги покриваат сите услови од прашањето.
+Внимавај на типот на почетниот, посредните и крајниот ентитет. Снимка, музичко дело,
+конкретно издание и група изданија се различни типови. Користи ја конкретната барана улога.
+За секој избран почетен ентитет испланирај само неопходни, последователни врски.
+Користи ги точните имиња на врските од шемата. Не употребувај тип на ентитет како врска.
+Првиот чекор мора да има смисла според достапните врски. Секој следен чекор продолжува од
+ентитетите што ќе се добијат од претходниот. "out" следи from → to, "in" следи to → from.
+За заеднички одговор планирај ги потребните гранки од двата именувани ентитета.
+Python ќе ја следи првата страница (40 врски) за секој чекор, до 160 различни врски вкупно.
+Врати JSON со paths, најмногу четири патеки. Секоја има start (избран ID) и steps
+(листа од 1 до 8 објекти со relation и direction). Ако не можеш да составиш план, врати paths=[].
 """
 plan_instruction += "\nМаксимален број планирани чекори: " + str(plan_limit)
 
@@ -151,22 +166,54 @@ finish_schema = {
     "required": ["action", "status", "answer_entities", "answer", "evidence_ids"],
     "additionalProperties": False,
 }
-search_schema = {"type": "object", "properties": {"queries": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 4}}, "required": ["queries"], "additionalProperties": False}
-action_schema = {"anyOf": [
-    {"type": "object", "properties": {"action": {"type": "string", "enum": ["search"]}, "text": {"type": "string", "minLength": 1}, "offset": {"type": "integer", "minimum": 0}}, "required": ["action", "text", "offset"], "additionalProperties": False},
-    {"type": "object", "properties": {"action": {"type": "string", "enum": ["start"]}, "entities": string_list}, "required": ["action", "entities"], "additionalProperties": False},
-    {"type": "object", "properties": {"action": {"type": "string", "enum": ["expand"]}, "entity": {"type": "string"}, "relation": {"type": "string"}, "direction": {"type": "string", "enum": ["in", "out"]}, "offset": {"type": "integer", "minimum": 0}}, "required": ["action", "entity", "relation", "direction", "offset"], "additionalProperties": False},
-    finish_schema,
-]}
+search_schema = {
+    "type": "object",
+    "properties": {
+        "queries": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 4},
+        "goal": {"type": "string"},
+    },
+    "required": ["queries", "goal"],
+    "additionalProperties": False,
+}
+navigation_actions = [
+    {
+        "type": "object",
+        "properties": {
+            "action": {"type": "string", "enum": ["search"]},
+            "text": {"type": "string", "minLength": 1},
+            "offset": {"type": "integer", "minimum": 0},
+        },
+        "required": ["action", "text", "offset"],
+        "additionalProperties": False,
+    },
+    {
+        "type": "object",
+        "properties": {"action": {"type": "string", "enum": ["start"]}, "entities": string_list},
+        "required": ["action", "entities"],
+        "additionalProperties": False,
+    },
+    {
+        "type": "object",
+        "properties": {
+            "action": {"type": "string", "enum": ["expand"]},
+            "entity": {"type": "string"},
+            "relation": {"type": "string", "enum": list(schema)},
+            "direction": {"type": "string", "enum": ["in", "out"]},
+            "offset": {"type": "integer", "minimum": 0},
+        },
+        "required": ["action", "entity", "relation", "direction", "offset"],
+        "additionalProperties": False,
+    },
+]
 plan_schema = {
     "type": "object",
     "properties": {"paths": {"type": "array", "maxItems": 4, "items": {
         "type": "object",
         "properties": {
             "start": {"type": "string"},
-            "steps": {"type": "array", "maxItems": 8, "items": {
+            "steps": {"type": "array", "minItems": 1, "maxItems": 8, "items": {
                 "type": "object",
-                "properties": {"relation": {"type": "string"}, "direction": {"type": "string", "enum": ["in", "out"]}},
+                "properties": {"relation": {"type": "string", "enum": list(schema)}, "direction": {"type": "string", "enum": ["in", "out"]}},
                 "required": ["relation", "direction"], "additionalProperties": False,
             }},
         },
@@ -175,10 +222,45 @@ plan_schema = {
     "required": ["paths"], "additionalProperties": False,
 }
 
+technical_errors = ["model_error", "context_limit", "output_limit"]
+
+
+def finish_options(evidence=None):
+    answer = deepcopy(finish_schema)
+    answer["properties"]["status"]["enum"] = ["answer"]
+    answer["properties"]["answer_entities"]["minItems"] = 1
+    abstain = deepcopy(finish_schema)
+    abstain["properties"]["status"]["enum"] = ["insufficient_evidence"]
+    abstain["properties"]["answer_entities"]["maxItems"] = 0
+
+    # Without graph access the model can only return names, without citations.
+    if evidence is None:
+        answer["properties"]["evidence_ids"]["maxItems"] = 0
+        abstain["properties"]["evidence_ids"]["maxItems"] = 0
+        return [answer, abstain]
+
+    # With graph access, any endpoint of a returned edge is an eligible answer ID.
+    answer_ids = []
+    fact_ids = []
+    for edge in evidence:
+        fact_ids.append(edge["id"])
+        for entity in [edge["from"], edge["to"]]:
+            if entity not in answer_ids:
+                answer_ids.append(entity)
+    if not fact_ids:
+        abstain["properties"]["evidence_ids"]["maxItems"] = 0
+        return [abstain]
+    answer["properties"]["answer_entities"]["items"]["enum"] = answer_ids
+    answer["properties"]["evidence_ids"]["items"]["enum"] = fact_ids
+    answer["properties"]["evidence_ids"]["minItems"] = 1
+    abstain["properties"]["evidence_ids"]["items"]["enum"] = fact_ids
+    return [answer, abstain]
+
+
 def ask_model(prompt, response_schema):
     call = {
-        "prompt": prompt, "raw_response": "", "reply": None, "error": None,
-        "input_tokens": 0, "output_tokens": 0, "seconds": 0,
+        "prompt": prompt, "response_schema": response_schema, "raw_response": "", "reply": None, "error": None,
+        "input_tokens": 0, "output_tokens": 0, "seconds": 0, "reused": False,
     }
     started = time.perf_counter()
     try:
@@ -247,10 +329,15 @@ def search_entities(text, offset=0):
     return {"text": text, "candidates": candidates, "total": len(matches), "next_offset": next_offset}
 
 
-def find_edges(entity, relation, direction, offset=0, remaining=160):
+def find_edges(entity, relation, direction, evidence, offset=0):
     found = connections.get((entity, relation, direction), [])
-    size = min(edge_page_size, remaining)
-    page = found[offset:offset + size]
+    page = []
+    for edge in found[offset:offset + edge_page_size]:
+        if edge not in evidence:
+            if len(evidence) == evidence_limit:
+                break
+            evidence.append(edge)
+        page.append(edge)
     next_offset = None
     if offset + len(page) < len(found):
         next_offset = offset + len(page)
@@ -272,343 +359,354 @@ for installed in client.list().models:
 results = []
 run = {
     "created_at": started_at.isoformat(),
-    "completed": False, "protocol_version": "full-graph-search-v1",
+    "completed": False, "protocol_version": "full-graph-search-v2",
     "graph_sha256": graph_hash, "questions_path": questions_path, "split": split,
     "search_page_size": search_page_size, "edge_page_size": edge_page_size,
     "evidence_limit": evidence_limit,
-    "budget_note": "Navigation budget follows two initial calls: search terms and starting-entity selection. All calls count toward cost and fixed-review matching.",
+    "budget_note": "After shared search and selection, iterative has at most budget navigation actions and one final call. Review matches total logical calls using the shared one-plan draft; exact matches are recorded.",
+    "cost_note": "Shared calls count in each method's logical metrics. Executed metrics count each actual model call once.",
     "model": model, "model_digest": model_digest,
     "context_tokens": context_tokens, "output_tokens": output_tokens,
     "timeout_seconds": timeout_seconds, "temperature": 0, "plan_limit": plan_limit,
     "budgets": budgets, "methods": methods,
+    "parallel_questions": int(os.environ.get("KG_PARALLEL_QUESTIONS", "1")),
+    "cluster_hardware": os.environ.get("KG_GPU_HARDWARE"),
     "data_status": graph["status"],
     "graph_snapshot": graph, "questions_snapshot": questions, "results": results,
 }
 
-# Create this run's file without overwriting an existing file.
-with open(results_path, "x", encoding="utf-8") as file:
-    json.dump(run, file, ensure_ascii=False, indent=0)
+# Save each completed trial. A partially written file cannot replace the previous checkpoint.
+def save_run():
+    temporary = results_path + ".tmp"
+    with open(temporary, "w", encoding="utf-8") as file:
+        file.write(json.dumps(run, ensure_ascii=False, indent=0))
+    os.replace(temporary, results_path)
 
-# Keep each method together. Reference answers never enter model prompts.
-for method in methods:
-    for question in questions:
-        # Only this string from the question file enters model prompts.
-        question_text = "\nПрашање: " + question["question"]
-        print("\nПрашање:", question["question"], flush=True)
+
+with open(results_path, "x", encoding="utf-8") as file:
+    file.write(json.dumps(run, ensure_ascii=False, indent=0))
+
+for question in questions:
+    question_text = "\nПрашање: " + question["question"]
+    print(question_text, flush=True)
+
+    # Search and select once per question, using only the question and graph.
+    initial_calls = []
+    initial_trace = []
+    initial_candidates = {}
+    initial_starts = []
+    initial_errors = 0
+    bootstrap_error = None
+    goal = ""
+    if any(method != "question_only" for method in methods):
+        call = ask_model(search_instruction + question_text, search_schema)
+        initial_calls.append(call)
+        if call["error"] in technical_errors:
+            bootstrap_error = call["error"]
+        elif call["reply"] is not None:
+            goal = call["reply"].get("goal", "")
+            queries = call["reply"].get("queries", [])
+            if not isinstance(queries, list):
+                queries = []
+            for text in queries:
+                if isinstance(text, str):
+                    found = search_entities(text)
+                    initial_candidates.update(found["candidates"])
+                    initial_trace.append({"action": {"action": "search", "text": text, "offset": 0},
+                                          "result": found, "stage": "initial_search"})
+                else:
+                    initial_errors += 1
+        else:
+            initial_errors += 1
+
+        if bootstrap_error is None:
+            selection_schema = {
+                "type": "object", "additionalProperties": False,
+                "properties": {"action": {"type": "string", "enum": ["start"]},
+                               "entities": {"type": "array", "items": {"type": "string"}, "maxItems": 0}},
+                "required": ["action", "entities"],
+            }
+            if initial_candidates:
+                selection_schema["properties"]["entities"] = {
+                    "type": "array", "maxItems": 20,
+                    "items": {"type": "string", "enum": list(initial_candidates)},
+                }
+            prompt = select_instruction + question_text + "\nКандидати:\n" + json.dumps(initial_candidates, ensure_ascii=False)
+            call = ask_model(prompt, selection_schema)
+            initial_calls.append(call)
+            if call["error"] in technical_errors:
+                bootstrap_error = call["error"]
+            selection = [] if call["reply"] is None else call["reply"].get("entities", [])
+            if isinstance(selection, list) and all(isinstance(entity, str) and entity in initial_candidates for entity in selection):
+                for entity in selection:
+                    if entity not in initial_starts:
+                        initial_starts.append(entity)
+            else:
+                initial_errors += 1
+            if call["reply"] is None and bootstrap_error is None:
+                initial_errors += 1
+            initial_trace.append({"action": call["reply"], "stage": "initial_selection",
+                                  "result": {"selected_entities": {entity: node_details[entity] for entity in initial_starts}}})
+
+    task_text = question_text + "\nЦел формулирана од моделот: " + str(goal) + "\nПровери ја целта според целото прашање."
+    initial_used = False
+    iterative_results = {}
+    one_plan_result = None
+    plan_answer_prompt = None
+    plan_answer_schema = None
+
+    for method in methods:
         method_budgets = [0]
         if method in ["iterative", "fixed_evidence_review"]:
             method_budgets = budgets
 
         for budget in method_budgets:
-            print("\nМетод:", method, "Буџет:", budget, flush=True)
-            result = {
-                "question_id": question["id"], "method": method, "budget": budget,
-                "calls": [], "trace": [], "starts": [], "evidence": [],
-                "final": None, "stop_reason": "", "invalid_actions": 0,
-                "budget_exhausted": False, "candidates": {}, "retrieval_limit_reached": False,
-            }
-            evidence = result["evidence"]
-            reached = []
-            final = None
-            answer_prompt = None
-            answer_rounds = 1
+            print("Метод:", method, "Буџет:", budget, flush=True)
 
-            known = {}
-            candidates = result["candidates"]
-            bootstrap_error = None
-            if method != "question_only":
-                call = ask_model(search_instruction + question_text, search_schema)
-                result["calls"].append(call)
-                bootstrap_error = call["error"]
-                queries = [] if call["reply"] is None else call["reply"].get("queries", [])
-                for text in queries:
-                    found = search_entities(text)
-                    result["trace"].append({"action": {"action": "search", "text": text, "offset": 0}, "result": found, "stage": "initial_search"})
-                    candidates.update(found["candidates"])
-                known.update(candidates)
-                if bootstrap_error is None:
-                    selection_schema = {
-                        "type": "object", "additionalProperties": False,
-                        "properties": {
-                            "action": {"type": "string", "enum": ["start"]},
-                            "entities": {"type": "array", "items": {"type": "string"}, "maxItems": 0},
-                        },
-                        "required": ["action", "entities"],
-                    }
-                    if candidates:
-                        selection_schema["properties"]["entities"] = {
-                            "type": "array", "maxItems": 20,
-                            "items": {"type": "string", "enum": list(candidates)},
-                        }
-                    prompt = select_instruction + question_text + "\nКандидати:\n" + json.dumps(candidates, ensure_ascii=False)
-                    call = ask_model(prompt, selection_schema)
-                    result["calls"].append(call)
-                    bootstrap_error = call["error"]
-                    selection = [] if call["reply"] is None else call["reply"].get("entities", [])
-                    valid_selection = all(entity in candidates for entity in selection)
-                    if valid_selection:
-                        result["starts"] = selection.copy()
-                        reached = selection.copy()
-                        feedback = {"selected_entities": {entity: catalogue[entity] for entity in selection}, "available_relations": relation_menu(reached)}
-                    else:
-                        result["invalid_actions"] += 1
-                        feedback = {"error": "Избери ID само од кандидатите."}
-                    result["trace"].append({"action": call["reply"], "result": feedback, "stage": "initial_selection"})
-            if bootstrap_error is not None:
-                result["stop_reason"] = bootstrap_error
+            # Review starts with the very same plan, retrieved facts and first answer.
+            if method == "fixed_evidence_review":
+                result = deepcopy(one_plan_result)
+                result["method"] = method
+                result["budget"] = budget
+                result["draft"] = deepcopy(one_plan_result["final"])
+                target_calls = len(iterative_results[budget]["calls"])
+                result["control_target_calls"] = target_calls
+                for call in result["calls"]:
+                    call["reused"] = True
 
-            if method == "question_only":
-                answer_prompt = finish_instruction + question_text
-                answer_prompt += "\nОдговори според своето знаење. Користи имиња; evidence_ids=[]."
+                if plan_answer_prompt is not None and result["stop_reason"] not in technical_errors:
+                    review_rounds = max(0, target_calls - len(result["calls"]))
+                    for review_round in range(review_rounds):
+                        prompt = plan_answer_prompt
+                        prompt += "\nПрегледај го претходниот одговор со истите докази. Провери ги типот, сите услови и целосноста на цитираната патека. Поправи го ако е потребно.\n"
+                        prompt += json.dumps(result["final"], ensure_ascii=False)
+                        call = ask_model(prompt, plan_answer_schema)
+                        result["calls"].append(call)
+                        result["final"] = call["reply"]
+                        result["stop_reason"] = call["error"] or "plan_review_answer"
+                        if call["error"] in technical_errors:
+                            break
 
-            # Predict the whole route once, then follow its steps in Python.
-            if method in ["one_plan", "fixed_evidence_review"] and bootstrap_error is None:
-                prompt = schema_prompt + plan_instruction + question_text
-                prompt += "\nПочетни ентитети:\n" + json.dumps({entity: catalogue[entity] for entity in result["starts"]}, ensure_ascii=False)
-                prompt += "\nДостапни врски:\n" + json.dumps(relation_menu(result["starts"]), ensure_ascii=False)
-                call = ask_model(prompt, plan_schema)
-                result["calls"].append(call)
-                plan = call["reply"]
-                result["stop_reason"] = "plan_retrieved"
-                if call["error"] is not None:
-                    result["stop_reason"] = call["error"]
-                valid_plan = isinstance(plan, dict)
-                if valid_plan:
-                    valid_plan = isinstance(plan.get("paths"), list)
-                if valid_plan:
-                    valid_plan = plan["paths"] != []
-                planned_steps = 0
-                if valid_plan:
-                    for path in plan["paths"]:
-                        if not isinstance(path, dict):
-                            valid_plan = False
-                            break
-                        start = path.get("start")
-                        steps = path.get("steps")
-                        if not isinstance(start, str) or start not in result["starts"]:
-                            valid_plan = False
-                            break
-                        if not isinstance(steps, list):
-                            valid_plan = False
-                            break
-                        current = [start]
-                        if start not in result["starts"]:
-                            result["starts"].append(start)
-                        for step in steps:
-                            planned_steps += 1
-                            if not isinstance(step, dict):
-                                valid_plan = False
-                                break
-                            relation = step.get("relation")
-                            direction = step.get("direction")
-                            if not isinstance(relation, str) or relation not in graph["relations"]:
-                                valid_plan = False
-                                break
-                            if direction not in ["in", "out"] or planned_steps > plan_limit:
-                                valid_plan = False
-                                break
-                            next_entities = []
-                            for entity in current:
-                                lookup = find_edges(entity, relation, direction, remaining=max(0, evidence_limit - len(evidence)))
-                                found = lookup["edges"]
-                                if lookup["next_offset"] is not None or len(evidence) >= evidence_limit:
-                                    result["retrieval_limit_reached"] = True
-                                result["trace"].append({
-                                    "action": "expand", "entity": entity,
-                                    "relation": relation, "direction": direction,
-                                    "returned": found, "lookup": lookup,
-                                })
-                                for edge in found:
-                                    if edge not in evidence:
-                                        evidence.append(edge)
-                                    neighbor = edge["to"]
-                                    if direction == "in":
-                                        neighbor = edge["from"]
-                                    known[neighbor] = catalogue[neighbor]
-                                    if neighbor not in next_entities:
-                                        next_entities.append(neighbor)
-                            current = next_entities
-                        if not valid_plan:
-                            break
-                answer_rounds = 1
-                if method == "fixed_evidence_review":
-                    answer_rounds = 0
-                    for previous in results:
-                        if previous["question_id"] == question["id"] and previous["method"] == "iterative" and previous["budget"] == budget:
-                            answer_rounds = len(previous["calls"]) - len(result["calls"])
-                    result["control_target_calls"] = answer_rounds + len(result["calls"])
-                if valid_plan and answer_rounds > 0:
-                    answer_prompt = finish_instruction + "\nПознати ентитети:\n" + json.dumps(known, ensure_ascii=False)
-                    answer_prompt += question_text + "\nДобиени докази:\n"
-                    answer_prompt += json.dumps(evidence, ensure_ascii=False)
-                    answer_prompt += "\nПрибирањето е ограничено: " + str(result["retrieval_limit_reached"])
-                elif not valid_plan:
-                    if call["error"] not in ["model_error", "context_limit", "output_limit"]:
-                        result["stop_reason"] = "invalid_plan"
-                        if call["error"] is not None:
-                            result["stop_reason"] = call["error"]
-                        result["invalid_actions"] += 1
-                else:
-                    result["stop_reason"] = "control_not_available"
+            else:
+                result = {
+                    "question_id": question["id"], "method": method, "budget": budget,
+                    "calls": [], "trace": [], "initial_starts": [], "starts": [], "evidence": [],
+                    "final": None, "stop_reason": "", "invalid_actions": 0,
+                    "budget_exhausted": False, "candidates": {}, "retrieval_limit_reached": False,
+                }
 
-            # Choose one action at a time, using the returned facts and action history.
-            if method == "iterative" and bootstrap_error is None:
-                for round_number in range(budget + 1):
-                    past_actions = []
-                    for event in result["trace"]:
-                        past_actions.append(event["action"])
-                    state = {
-                        "reached_entities": reached, "known_entities": known,
-                        "available_relations": relation_menu(reached),
-                        "evidence": evidence, "past_actions": past_actions, "last_result": feedback,
-                        "retrieval_limit_reached": result["retrieval_limit_reached"],
-                    }
-                    instruction = navigation_instruction
-                    if round_number == budget:
-                        result["budget_exhausted"] = True
-                        instruction = finish_instruction + "\nБуџетот е исцрпен. Врати само finish."
-                    prompt = schema_prompt + instruction + question_text
-                    prompt += "\nКруг " + str(round_number + 1) + "; буџет " + str(budget)
-                    prompt += "\nСостојба:\n" + json.dumps(state, ensure_ascii=False)
-                    response_schema = finish_schema if round_number == budget else action_schema
+                if method != "question_only":
+                    result["goal"] = goal
+                    result["calls"] = deepcopy(initial_calls)
+                    for call in result["calls"]:
+                        call["reused"] = initial_used
+                    initial_used = True
+                    result["trace"] = deepcopy(initial_trace)
+                    result["candidates"] = initial_candidates.copy()
+                    result["initial_starts"] = initial_starts.copy()
+                    result["starts"] = initial_starts.copy()
+                    result["invalid_actions"] = initial_errors
+
+                evidence = result["evidence"]
+                reached = result["starts"].copy()
+                candidates = result["candidates"]
+
+                if method == "question_only":
+                    prompt = finish_instruction + question_text
+                    prompt += "\nНемаш пристап до графот. Одговори според сопственото знаење. Во answer_entities користи едно точно име (не ID од графот), а evidence_ids=[]. Ако не знаеш, кажи дека немаш доволно информации."
+                    response_schema = {"anyOf": finish_options()}
                     call = ask_model(prompt, response_schema)
                     result["calls"].append(call)
-                    if call["error"] in ["model_error", "context_limit", "output_limit"]:
-                        result["stop_reason"] = call["error"]
-                        break
-                    action = call["reply"]
-                    event = {"round": round_number + 1, "action": action}
-                    result["trace"].append(event)
-                    print("Акција:", json.dumps(action, ensure_ascii=False), flush=True)
-                    action_name = None
-                    if action is not None:
-                        action_name = action.get("action")
-                    if action_name == "finish":
-                        valid_finish = True
-                        if action.get("status") not in ["answer", "insufficient_evidence"]:
-                            valid_finish = False
-                        if not isinstance(action.get("answer_entities"), list):
-                            valid_finish = False
-                        if not isinstance(action.get("evidence_ids"), list):
-                            valid_finish = False
-                        if not isinstance(action.get("answer"), str):
-                            valid_finish = False
-                        if valid_finish:
-                            for value in action["answer_entities"] + action["evidence_ids"]:
-                                if not isinstance(value, str):
-                                    valid_finish = False
-                        if valid_finish:
-                            final = action
-                            result["stop_reason"] = "model_finished"
-                            if round_number == budget:
-                                result["stop_reason"] = "budget_exhausted"
-                            break
-                    if round_number == budget:
-                        result["stop_reason"] = "invalid_final"
-                        result["invalid_actions"] += 1
-                        break
-                    feedback = {"error": "Невалидна акција. Избери search, start, expand или finish."}
-                    if action_name == "search":
-                        text = action.get("text")
-                        offset = action.get("offset", 0)
-                        if isinstance(text, str) and isinstance(offset, int) and offset >= 0:
-                            feedback = search_entities(text, offset)
-                            candidates.update(feedback["candidates"])
-                            known.update(feedback["candidates"])
-                    if action_name == "start":
-                        entities = action.get("entities")
-                        valid_start = isinstance(entities, list) and entities != []
-                        if valid_start:
-                            for entity in entities:
-                                if not isinstance(entity, str) or entity not in candidates:
-                                    valid_start = False
-                        if valid_start:
-                            if result["starts"] == []:
-                                result["starts"] = entities.copy()
-                            for entity in entities:
-                                if entity not in reached:
-                                    reached.append(entity)
-                            selected_nodes = {}
-                            for entity in entities:
-                                selected_nodes[entity] = catalogue[entity]
-                            feedback = {"selected_entities": selected_nodes}
-                    if action_name == "expand":
-                        entity = action.get("entity")
-                        relation = action.get("relation")
-                        direction = action.get("direction")
-                        valid_expand = isinstance(entity, str)
-                        if valid_expand:
-                            valid_expand = entity in reached
-                        if not isinstance(relation, str):
-                            valid_expand = False
-                        elif relation not in graph["relations"]:
-                            valid_expand = False
-                        if direction not in ["in", "out"]:
-                            valid_expand = False
-                        if valid_expand:
-                            offset = action.get("offset", 0)
-                            lookup = find_edges(entity, relation, direction, offset, max(0, evidence_limit - len(evidence)))
-                            found = lookup["edges"]
-                            if len(evidence) >= evidence_limit:
-                                result["retrieval_limit_reached"] = True
-                            previous_count = len(evidence)
-                            neighbors = {}
-                            for edge in found:
-                                if edge not in evidence:
-                                    evidence.append(edge)
-                                neighbor = edge["to"]
-                                if direction == "in":
-                                    neighbor = edge["from"]
-                                neighbors[neighbor] = catalogue[neighbor]
-                                known[neighbor] = catalogue[neighbor]
-                                if neighbor not in reached:
-                                    reached.append(neighbor)
-                            feedback = {
-                                "edges": found, "neighbors": neighbors,
-                                "new_edges": len(evidence) - previous_count,
-                                "total": lookup["total"], "next_offset": lookup["next_offset"],
-                            }
-                            if len(evidence) >= evidence_limit:
-                                result["retrieval_limit_reached"] = True
-                    event["result"] = feedback
-                    if "error" in feedback:
-                        result["invalid_actions"] += 1
+                    result["final"] = call["reply"]
+                    result["stop_reason"] = call["error"] or "direct_answer"
 
-            # All methods except iterative use this same final-answer step.
-            if answer_prompt is not None:
-                for review_round in range(answer_rounds):
-                    prompt = answer_prompt
-                    if review_round > 0:
-                        prompt += "\nПровери го претходниот одговор со истите докази:\n"
-                        prompt += json.dumps(final, ensure_ascii=False)
-                    call = ask_model(prompt, finish_schema)
+                elif bootstrap_error is not None:
+                    result["stop_reason"] = bootstrap_error
+
+                elif method == "one_plan":
+                    prompt = plan_instruction + task_text + "\n" + schema_prompt
+                    prompt += "\nПочетни ентитети:\n" + json.dumps({entity: node_details[entity] for entity in reached}, ensure_ascii=False)
+                    prompt += "\nДостапни врски:\n" + json.dumps(relation_menu(reached), ensure_ascii=False)
+                    response_schema = deepcopy(plan_schema)
+                    paths_schema = response_schema["properties"]["paths"]
+                    if reached:
+                        paths_schema["items"]["properties"]["start"]["enum"] = reached.copy()
+                    else:
+                        paths_schema["maxItems"] = 0
+                    call = ask_model(prompt, response_schema)
                     result["calls"].append(call)
-                    final = call["reply"]
-                    result["stop_reason"] = "direct_answer"
-                    if method in ["one_plan", "fixed_evidence_review"]:
-                        result["stop_reason"] = "plan_answer"
-                    if call["error"] is not None:
+                    paths = None if call["reply"] is None else call["reply"].get("paths")
+                    valid_plan = isinstance(paths, list) and len(paths) <= 4
+                    if valid_plan:
+                        for path in paths:
+                            if not isinstance(path, dict) or path.get("start") not in reached:
+                                valid_plan = False
+                                break
+                            steps = path.get("steps")
+                            if not isinstance(steps, list) or not 1 <= len(steps) <= 8:
+                                valid_plan = False
+                                break
+                            for step in steps:
+                                if not isinstance(step, dict):
+                                    valid_plan = False
+                                    break
+                                relation = step.get("relation")
+                                if not isinstance(relation, str) or relation not in schema or step.get("direction") not in ["in", "out"]:
+                                    valid_plan = False
+                                    break
+                            if not valid_plan:
+                                break
+                    result["plan_valid"] = valid_plan
+                    if not valid_plan:
+                        result["invalid_actions"] += 1
+                        paths = []
+                    result["planned_paths"] = len(paths)
+
+                    # Follow only the paths chosen by the model, with a fixed evidence limit.
+                    if call["error"] in technical_errors:
                         result["stop_reason"] = call["error"]
-                    if call["error"] in ["model_error", "context_limit", "output_limit"]:
-                        break
+                    else:
+                        for path in paths:
+                            current = [path["start"]]
+                            for step in path["steps"]:
+                                relation = step["relation"]
+                                direction = step["direction"]
+                                next_entities = []
+                                for entity in current:
+                                    lookup = find_edges(entity, relation, direction, evidence)
+                                    if lookup["next_offset"] is not None or len(evidence) == evidence_limit:
+                                        result["retrieval_limit_reached"] = True
+                                    action = {"action": "expand", "entity": entity, "relation": relation, "direction": direction, "offset": 0}
+                                    result["trace"].append({"action": action, "result": lookup})
+                                    for edge in lookup["edges"]:
+                                        neighbor = edge["to"] if direction == "out" else edge["from"]
+                                        if neighbor not in next_entities:
+                                            next_entities.append(neighbor)
+                                        if neighbor not in reached:
+                                            reached.append(neighbor)
+                                current = next_entities
 
-            result["final"] = final
+                        # Even a failed plan gets an answering opportunity with its available evidence.
+                        plan_answer_prompt = graph_answer_instruction + task_text + "\n" + schema_prompt
+                        plan_answer_prompt += "\nПочетни ID: " + json.dumps(result["starts"])
+                        plan_answer_prompt += "\nДостигнати ентитети:\n" + json.dumps({entity: node_details[entity] for entity in reached}, ensure_ascii=False)
+                        plan_answer_prompt += "\nДобиени докази:\n" + json.dumps(evidence, ensure_ascii=False)
+                        plan_answer_prompt += "\nПрибирањето е ограничено: " + str(result["retrieval_limit_reached"])
+                        plan_answer_schema = {"anyOf": finish_options(evidence)}
+                        call = ask_model(plan_answer_prompt, plan_answer_schema)
+                        result["calls"].append(call)
+                        result["final"] = call["reply"]
+                        result["stop_reason"] = call["error"] or "plan_answer"
 
-            result["metrics"] = {
-                "model_calls": len(result["calls"]),
-                "input_tokens": 0, "output_tokens": 0, "seconds": 0,
-            }
+                elif method == "iterative":
+                    feedback = {"selected_entities": initial_starts}
+                    for round_number in range(budget + 1):
+                        state = {
+                            "candidates": {entity: node_details[entity] for entity in candidates},
+                            "starts": result["starts"],
+                            "reached_entities": {entity: node_details[entity] for entity in reached},
+                            "available_relations": relation_menu(reached), "evidence": evidence,
+                            "past_actions": [event["action"] for event in result["trace"]],
+                            "last_result": feedback, "retrieval_limit_reached": result["retrieval_limit_reached"],
+                        }
+                        final_options = finish_options(evidence)
+                        if round_number == budget:
+                            result["budget_exhausted"] = True
+                            instruction = graph_answer_instruction + "\nБуџетот е исцрпен. Врати само finish."
+                            response_schema = {"anyOf": final_options}
+                        else:
+                            instruction = navigation_instruction
+                            response_schema = {"anyOf": navigation_actions + final_options}
+                        prompt = task_text + "\n" + instruction + schema_prompt
+                        prompt += "\nПреостанати навигациски акции: " + str(budget - round_number)
+                        prompt += "\nСостојба:\n" + json.dumps(state, ensure_ascii=False)
+                        call = ask_model(prompt, response_schema)
+                        result["calls"].append(call)
+                        if call["error"] in technical_errors:
+                            result["stop_reason"] = call["error"]
+                            break
+                        action = call["reply"]
+                        event = {"round": round_number + 1, "action": action}
+                        result["trace"].append(event)
+                        print("Акција:", action, flush=True)
+                        action_name = None if action is None else action.get("action")
+
+                        if action_name == "finish":
+                            result["final"] = action
+                            result["stop_reason"] = "budget_exhausted" if round_number == budget else "model_finished"
+                            break
+                        if round_number == budget:
+                            result["stop_reason"] = "invalid_final"
+                            result["invalid_actions"] += 1
+                            break
+
+                        feedback = {"error": "Невалидна акција. Избери search, start, expand или finish."}
+                        if action_name == "search":
+                            text = action.get("text")
+                            offset = action.get("offset", 0)
+                            if isinstance(text, str) and isinstance(offset, int) and offset >= 0:
+                                feedback = search_entities(text, offset)
+                                candidates.update(feedback["candidates"])
+                        elif action_name == "start":
+                            entities = action.get("entities")
+                            if isinstance(entities, list) and entities and all(isinstance(entity, str) and entity in candidates for entity in entities):
+                                for entity in entities:
+                                    if entity not in result["starts"]:
+                                        result["starts"].append(entity)
+                                    if entity not in reached:
+                                        reached.append(entity)
+                                feedback = {"selected_entities": {entity: node_details[entity] for entity in entities}}
+                        elif action_name == "expand":
+                            entity = action.get("entity")
+                            relation = action.get("relation")
+                            direction = action.get("direction")
+                            offset = action.get("offset", 0)
+                            if (entity in reached and isinstance(relation, str) and relation in schema
+                                    and direction in ["in", "out"] and isinstance(offset, int) and offset >= 0):
+                                previous_count = len(evidence)
+                                lookup = find_edges(entity, relation, direction, evidence, offset)
+                                neighbors = {}
+                                for edge in lookup["edges"]:
+                                    neighbor = edge["to"] if direction == "out" else edge["from"]
+                                    neighbors[neighbor] = node_details[neighbor]
+                                    if neighbor not in reached:
+                                        reached.append(neighbor)
+                                feedback = {"edges": lookup["edges"], "neighbors": neighbors, "new_edges": len(evidence) - previous_count,
+                                            "total": lookup["total"], "next_offset": lookup["next_offset"]}
+                                if len(evidence) == evidence_limit:
+                                    result["retrieval_limit_reached"] = True
+                        event["result"] = feedback
+                        if "error" in feedback:
+                            result["invalid_actions"] += 1
+
+            # Logical costs include common calls; executed costs count the calls actually made.
+            result["metrics"] = {"model_calls": len(result["calls"]), "executed_model_calls": 0,
+                                 "parallel_questions": run["parallel_questions"],
+                                 "input_tokens": 0, "output_tokens": 0, "seconds": 0,
+                                 "executed_input_tokens": 0, "executed_output_tokens": 0, "executed_seconds": 0}
             for call in result["calls"]:
-                result["metrics"]["input_tokens"] += call["input_tokens"]
-                result["metrics"]["output_tokens"] += call["output_tokens"]
-                result["metrics"]["seconds"] += call["seconds"]
+                for key in ["input_tokens", "output_tokens", "seconds"]:
+                    result["metrics"][key] += call[key]
+                    if not call["reused"]:
+                        result["metrics"]["executed_" + key] += call[key]
+                if not call["reused"]:
+                    result["metrics"]["executed_model_calls"] += 1
+
+            if method == "iterative":
+                iterative_results[budget] = result
+            elif method == "one_plan":
+                one_plan_result = result
+            elif method == "fixed_evidence_review":
+                result["control_matched"] = len(result["calls"]) == result["control_target_calls"]
+                for call in result["calls"] + iterative_results[budget]["calls"]:
+                    if call["error"] in technical_errors:
+                        result["control_matched"] = False
             results.append(result)
-            with open(results_path, "w", encoding="utf-8") as file:
-                json.dump(run, file, ensure_ascii=False, indent=0)
-            print("Одговор:", final, flush=True)
+            save_run()
+            print("Одговор:", result["final"], flush=True)
             print("Метрики:", result["metrics"], flush=True)
 
 run["completed"] = True
-with open(results_path, "w", encoding="utf-8") as file:
-    json.dump(run, file, ensure_ascii=False, indent=0)
+run["wall_seconds"] = time.perf_counter() - started
+save_run()
 print("\nРезултати:", results_path, flush=True)

@@ -1,44 +1,36 @@
 # Research update
 
-The main study compares LLM navigation strategies on the **full 2,000-question Macedonian media benchmark**.
+The study measures Macedonian question answering through entity search and graph navigation on **2,000 questions** and a graph with **19,060 entities, 35,102 edges and 57 relationship types**. The automatic audit found no structural violations, matched all 70,050 active assertions to archived source fields and independently traversed the graph to check the 2,001 question references (including one diagnostic). The scores measure consistency with the supplied graph. The external check covering 100 questions is an optional bonus. [Graph quality report](graph-quality/report.md)
 
-## Design and data
+## First development iteration
 
-The model searches for entities, selects a starting point, requests graph relationships through Python and answers with retrieved evidence. The four methods are `iterative`, `one_plan`, `fixed_evidence_review` and `question_only`. Iterative budgets are 8, 16 and 32; fixed-evidence review matches model-call counts where possible, not tokens or time.
+Qwen3 4B Instruct completed 808 trials on 101 development questions using an A100 GPU on FINKI's cluster. The job took 48m 32s, including setup and a separate four-question check. All 3,178 development model calls completed without API, context or output-limit errors.
 
-The graph has **19,060 entities, 35,102 edges and 57 relationship types**, mainly from Wikidata and MusicBrainz, with documented Macedonian film/music connections. Questions cover one- to four-hop reasoning, intersections and insufficient evidence in the graph.
-
-| Main evaluation stage | Questions |
-| --- | ---: |
-| Development iteration | 101: 100 corpus questions plus one diagnostic |
-| Development check | 300 |
-| Held-out test | 1,600 |
-
-All stages use the full graph. Starting identities are separated; other entities, sources and templates can overlap. [Inputs and commands](../README.md)
-
-## Recorded technical check
-
-Qwen3 4B Instruct on two Kaggle T4 GPUs completed **32 trials on four development questions**, with no technical failures. Search and start selection succeeded in all 28 graph-method trials. Setup took 178.5 seconds and inference 127.2 seconds.
-
-| Method | Budget | Correct / attempted | Complete cited proof / answerable |
+| Method | Budget | Confirmed correct / 101 | Correct with complete cited proof / 95 answerable |
 | --- | ---: | ---: | ---: |
-| iterative | 8 | 1/4 | 1/3 |
-| iterative | 16 | 1/4 | 0/3 |
-| iterative | 32 | 1/4 | 1/3 |
-| one_plan | — | 1/4 | 1/3 |
-| fixed_evidence_review | 8 | 2/4 | 2/3 |
-| fixed_evidence_review | 16 | 2/4 | 2/3 |
-| fixed_evidence_review | 32 | 2/4 | 2/3 |
-| question_only | — | 1/4 | N/A |
+| iterative | 8 | 44 (43.6%) | 20 |
+| iterative | 16 | 44 (43.6%) | 22 |
+| iterative | 32 | 43 (42.6%) | 20 |
+| one_plan | — | 31 (30.7%) | 13 |
+| fixed_evidence_review | 8 | 31 (30.7%) | 14 |
+| fixed_evidence_review | 16 | 30 (29.7%) | 14 |
+| fixed_evidence_review | 32 | 30 (29.7%) | 14 |
+| question_only | — | 7 (6.9%) | — |
 
-These are repeated conditions on four questions, not a representative evaluation. Semantic answer/citation errors remain. The run used the earlier 19,061-node, 35,100-edge graph and has not been repeated on the corrected graph. [Raw outputs and frozen inputs](full-graph-search-check/corrected/) · [Earlier checks](kaggle-check-2026-12-08/)
+Six questions have insufficient evidence in the graph. Six of the seven confirmed question-only answers were abstentions; 20 name responses remain unconfirmed. The new scoring rules reproduce the same correct-answer and complete-proof totals.
 
-## Quality and status
+- Search found the expected candidates for 98/101 questions; initial selection matched 93/101.
+- At budget 16, iterative answered 18/20 one-hop, 1/20 three-hop and 1/20 four-hop questions. It retrieved a complete reference path for 33/95 answerable questions, with 22 correct and completely cited. It never exhausted its budget and often stopped at an intermediate entity.
+- The original fixed review generated different plans from `one_plan` on 23 questions and different evidence sets on seven. Its call counts matched iterative on 90/101 questions at each budget.
 
-The automatic audit found no structural violations, matched all 70,050 active assertions to archived source fields, checked all 2,001 references and reproduced six generated inputs byte for byte. Importer omissions were repaired; an incorrect upstream cast credit was excluded. Source fidelity and real-world correctness are separate checks. [Methodology and limitations](graph-quality/report.md)
+[Frozen inputs](cluster-development-v1/inputs.zip) · [Raw runs and scores](cluster-development-v1/outputs.zip) · [Summary](cluster-development-v1/summary.json)
 
-The external comparison corroborates 850 of 7,599 proof relationships, fully covering 100 questions. It is an optional bonus check outside the main research evaluation, not a prerequisite, dataset filter or basis for primary method comparisons. Unconfirmed cases retain their original source support and remain in the main benchmark; no manual review is pending. [Detailed bonus results](graph-quality/benchmark-verification.json)
+## Revised development protocol
 
-**The larger benchmark remains unrun.** The planned sequence remains development iteration, fresh development check, then the held-out test after settings are fixed. Main results will measure graph-relative navigation on the full assigned question sets.
+- Graph methods share the model's extracted goal, search and chosen starting entities. Prompts emphasize the required entity type and every relationship condition. Answer IDs and citations are restricted to retrieved edges; stopping and navigation decisions remain the model's.
+- `one_plan` selects paths using the relationship schema. Fixed review reuses its exact evidence and first answer. Logical call counts, executed calls and matched-call comparisons are recorded alongside token and time costs.
+- Accuracy uses all attempts with unique catalogue name matching. Answerable accuracy, correct abstention and complete cited paths are reported separately.
 
-Related navigation research: [Think-on-Graph](https://proceedings.iclr.cc/paper_files/paper/2024/hash/10a6bdcabbd5a3d36b760daa295f63c1-Abstract-Conference.html) and [Reasoning on Graphs](https://proceedings.iclr.cc/paper_files/paper/2024/hash/3e2aeb66481dd63a32421bf032b70384-Abstract-Conference.html).
+The next cluster job compares 1, 2, 4 and 8 simultaneous questions on the same eight development questions, then reruns the 101-question iteration. After reviewing the revised results, run the fresh 300-question development check and fix settings before the 1,600-question held-out test. The revised workflow was verified with simulated replies; its model performance awaits the cluster run.
+
+Related work includes [Think-on-Graph](https://arxiv.org/abs/2307.07697) and [Reasoning on Graphs](https://arxiv.org/abs/2310.01061).

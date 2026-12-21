@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 /.cache/
 /archive/
+/results/cluster-development/
+/results/cluster-parallel-*/
+/kg-*.log
+/ollama-*.log

@@ -30,5 +30,5 @@ for cell in notebook['cells']:
             if line.startswith("assert inputs['data/media-knowledge-graph-expanded.json'] =="):
                 cell['source'][position] = "assert inputs['data/media-knowledge-graph-expanded.json'] == " + repr(graph_hash) + '\n'
 notebook['metadata']['input_sha256'] = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in names}
-path.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+path.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 print('Updated notebook inputs:', len(buffer.getvalue()), 'compressed bytes')

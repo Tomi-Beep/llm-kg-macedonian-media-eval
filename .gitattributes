@@ -1,5 +1,6 @@
 *.json -text
 *.ipynb -text
+*.sbatch text eol=lf
 audit-graph.py -text
 collect-evidence.py -text
 verify-benchmark.py -text

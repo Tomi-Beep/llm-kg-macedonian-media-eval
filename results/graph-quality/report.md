@@ -1,6 +1,6 @@
 # Knowledge-graph quality report
 
-**The full 2,000-question corpus remains the main benchmark.** It tests answers according to a supplied graph. No larger benchmark has been run.
+**The full 2,000-question corpus remains the main benchmark.** It tests graph-relative answers. The first development iteration is complete; the final evaluation is pending. [Research update](../research-update.md)
 
 ## Construction and audit
 
