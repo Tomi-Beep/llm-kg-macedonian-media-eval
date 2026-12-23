@@ -512,7 +512,7 @@ graph['collection'] = {
         'edge_types': dict(Counter(e['relation'] for e in graph['edges'])),
     },
 }
-with open('data/media-knowledge-graph-expanded.json', 'w', encoding='utf-8') as file:
+with open('data/media-knowledge-graph-expanded.json', 'w', encoding='utf-8', newline='\r\n') as file:
     # Retain newlines, but avoid extra indentation in this source-rich dataset.
     json.dump(graph, file, ensure_ascii=False, indent=0)
 print(json.dumps(graph['collection']['statistics'], ensure_ascii=False, indent=2))

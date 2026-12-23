@@ -579,7 +579,7 @@ for edge in edges:
         if families[edge['from']] & media_kinds and families[edge['to']] & media_kinds:
             media_neighbors[edge['from']].append((edge['to'], edge['id']))
             media_neighbors[edge['to']].append((edge['from'], edge['id']))
-queue = list(admitted)
+queue = sorted(admitted)
 connection_paths = {}
 while queue:
     current = queue.pop()
@@ -680,8 +680,20 @@ for question in json.loads(Path('data/search-check-questions.json').read_text(en
         seen_questions.add(question['id'])
 question_counts = Counter()
 question_issues = []
+answerable_templates = set()
+missing_templates = set()
 for question in questions:
     reference = question['reference']
+    wording = question['question']
+    if wording.startswith(('Според графот, ', 'Само според овој граф, ')) or 'или кажи дека нема доволно докази' in wording:
+        question_counts['answerability_wording_markers'] += 1
+    # For one-step questions, compare wording with the quoted name removed.
+    if len(reference['query']['steps']) == 1 and len(reference['starts']) == 1:
+        template = wording[:wording.index('„')] + '<name>' + wording[wording.rindex('“') + 1:]
+        if reference['answers']:
+            answerable_templates.add(template)
+        else:
+            missing_templates.add(template)
     expected_paths = set()
     for answer in reference['answers']:
         for proof in answer['fact_paths']:
@@ -713,7 +725,11 @@ for question in questions:
     question_counts['examined'] += 1
     question_counts['reference_mismatch'] += bool(errors)
     question_counts['missing_evidence_questions'] += reference['answers'] == []
-report['questions'] = {'counts': dict(question_counts), 'issues': question_issues, 'note': 'Uses reference queries, never model outputs. Validates graph-relative references, not Macedonian wording, real-world truth, or exhaustive absence in upstream databases.'}
+report['questions'] = {'counts': dict(question_counts), 'issues': question_issues,
+                       'wording': {'answerability_markers': question_counts['answerability_wording_markers'],
+                                   'missing_templates': len(missing_templates),
+                                   'missing_templates_without_answerable_match': sorted(missing_templates - answerable_templates)},
+                       'note': 'Checks graph-relative references and answerability wording markers. Linguistic fluency and exhaustive absence in upstream databases require separate evaluation.'}
 example = defaultdict(list)
 example[('s', 'r', 'out')] = [('middle', 'f1')]
 example[('middle', 'r', 'out')] = [('answer', 'f2')]

@@ -16,6 +16,7 @@ The checks adapt quality dimensions from Hofer et al., [Construction of Knowledg
 | Domain connection | Every retained node has a connection under the documented bounded Macedonian eligibility rule. |
 | Types | 35,101 edge endpoint checks pass; one is unresolved. 200 primary agent types remain unspecified. |
 | Question references | All 2,001 references agree with independent traversal, including the extra diagnostic. |
+| Question wording | Zero answerability-specific markers. All five missing-evidence templates have answerable counterparts. |
 | Reconstruction | Six generated input files rebuild byte for byte. |
 
 Two omitted work relationships and an explicit release credit were recovered. A source credit incorrectly naming a Wikimedia list article as a cast member was excluded while retaining its history. Unknown types were not guessed. Coverage is limited to collected sources and checked mappings, not all Macedonian media. [Complete audit](audit.json)

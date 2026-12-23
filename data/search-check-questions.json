@@ -1,7 +1,7 @@
 [
   {
     "id": "question:6d1b1e871a8a2e52e0b6",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за „Прашина“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за „Прашина“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -107,7 +107,7 @@
   },
   {
     "id": "question:a6d201a8a4e9e5c85545",
-    "question": "Според графот, наведи заеднички режисер за „Прашина“ и „The End of Time“.",
+    "question": "Наведи заеднички режисер за „Прашина“ и „The End of Time“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -159,7 +159,7 @@
   },
   {
     "id": "question:7c8edd1e9284d16ef708",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Sir Andrew Davis“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Sir Andrew Davis“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -247,7 +247,7 @@
   },
   {
     "id": "search-check:missing-vocal:n11446",
-    "question": "Само според овој граф, наведи артист со вокален кредит за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со вокален кредит за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,

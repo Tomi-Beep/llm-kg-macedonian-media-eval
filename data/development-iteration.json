@@ -1,7 +1,7 @@
 [
   {
     "id": "question:0818e4d84788421c364e",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Ruxpin“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Ruxpin“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -64,7 +64,7 @@
   },
   {
     "id": "question:0f09406a840582f819c6",
-    "question": "Според графот, наведи снимка на дело за кое „Горан Трајкоски“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Горан Трајкоски“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -230,7 +230,7 @@
   },
   {
     "id": "question:1719319f2f31d0e33c24",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Valses nobles et sentimentales: Presque lent, dans un sentiment intime“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Valses nobles et sentimentales: Presque lent, dans un sentiment intime“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -286,7 +286,7 @@
   },
   {
     "id": "question:1a806fb247fb0d878e67",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Novelette no. 1 in C major“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Novelette no. 1 in C major“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -342,7 +342,7 @@
   },
   {
     "id": "question:1c30fa8e349911313e2c",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Hendrik Smock“ како артист со инструментален кредит.",
+    "question": "Наведи музичко дело или снимка со кредит за „Hendrik Smock“ како артист со инструментален кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -436,7 +436,7 @@
   },
   {
     "id": "question:2056ad63cee63d3d1195",
-    "question": "Според графот, наведи снимка од конкретно издание на „Transient Phenomena / Observational Branches“.",
+    "question": "Наведи снимка од конкретно издание на „Transient Phenomena / Observational Branches“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -502,7 +502,7 @@
   },
   {
     "id": "question:26444fd5c0b3114d2b78",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Бранко Бауер“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Бранко Бауер“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -668,7 +668,7 @@
   },
   {
     "id": "question:274353bbaea7611c4435",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Hendrik Smock“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Hendrik Smock“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -798,7 +798,7 @@
   },
   {
     "id": "question:2f6a864b374eaac9937b",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Orchestra del teatro Carlo Felice di Genova“ како оркестар со експлицитен изведувачки кредит.",
+    "question": "Наведи музичко дело или снимка со кредит за „Orchestra del teatro Carlo Felice di Genova“ како оркестар со експлицитен изведувачки кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -892,7 +892,7 @@
   },
   {
     "id": "question:3082afd72283aa551dee",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Ungovernable Resistance 2013 Compilation, Volume 3“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Ungovernable Resistance 2013 Compilation, Volume 3“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -948,7 +948,7 @@
   },
   {
     "id": "question:35e220396bca13176740",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „Trancefusion Chapter I (by Boom Shankar)“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „Trancefusion Chapter I (by Boom Shankar)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -1030,7 +1030,7 @@
   },
   {
     "id": "question:3661c2565f1782df112e",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Горан Трајкоски“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Горан Трајкоски“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -1166,7 +1166,7 @@
   },
   {
     "id": "question:3931f510e8913eeeb5dd",
-    "question": "Според графот, наведи заеднички автор на музиката за „Прашина“ и „Големата вода“.",
+    "question": "Наведи заеднички автор на музиката за „Прашина“ и „Големата вода“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -1218,7 +1218,7 @@
   },
   {
     "id": "question:3bb5dd3bf678e97cc7b7",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Селпин Керим“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Селпин Керим“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -1314,7 +1314,7 @@
   },
   {
     "id": "question:3ce135b919b63abedcef",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Јас сум од Титов Велес“ и „Loners“.",
+    "question": "Наведи заеднички член на актерската екипа за „Јас сум од Титов Велес“ и „Loners“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -1366,7 +1366,7 @@
   },
   {
     "id": "question:3ec3eddda742dc7e4d6b",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Норика Сефа“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Норика Сефа“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -1422,7 +1422,7 @@
   },
   {
     "id": "question:4074a73ec3bc32a88df3",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Ricardo Viñes“ како артист со кредит за „dedication“.",
+    "question": "Наведи музичко дело или снимка со кредит за „Ricardo Viñes“ како артист со кредит за „dedication“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1471,7 +1471,7 @@
   },
   {
     "id": "question:42d580a84e5fd527af32",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „[traditional]“ како автор на текстот.",
+    "question": "Наведи музичко дело или снимка со кредит за „[traditional]“ како автор на текстот.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1529,7 +1529,7 @@
   },
   {
     "id": "question:4aee43bcc902398f07c1",
-    "question": "Според графот, наведи екранско дело со кредит за „Горан Трајкоски“ како автор на музиката.",
+    "question": "Наведи екранско дело со кредит за „Горан Трајкоски“ како автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1587,7 +1587,7 @@
   },
   {
     "id": "question:4d450ca00b46939d1fbd",
-    "question": "Според графот, наведи тонски инженер за снимањето за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
+    "question": "Наведи тонски инженер за снимањето за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1636,7 +1636,7 @@
   },
   {
     "id": "question:4fe4f34bb58c70a325e9",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Orchestra del teatro Carlo Felice di Genova“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Orchestra del teatro Carlo Felice di Genova“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -1754,7 +1754,7 @@
   },
   {
     "id": "question:51584b6613df1f8ac4df",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Edvard Grieg“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Edvard Grieg“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -1872,7 +1872,7 @@
   },
   {
     "id": "question:538fd2947a6efd43d795",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Johannes Brahms“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Johannes Brahms“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -2056,7 +2056,7 @@
   },
   {
     "id": "question:53a479e610a38a7ea250",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Egon's Embrace“ како автор на ремиксот.",
+    "question": "Наведи музичко дело или снимка со кредит за „Egon's Embrace“ како автор на ремиксот.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2105,7 +2105,7 @@
   },
   {
     "id": "question:5759442acea6c15327e1",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Attila Mokos“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Attila Mokos“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -2291,7 +2291,7 @@
   },
   {
     "id": "question:57e10104e5c55800061b",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „Forensic Science Vol 2“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „Forensic Science Vol 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -2373,7 +2373,7 @@
   },
   {
     "id": "question:5b046585eb26e4dd9673",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Прашина“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Прашина“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -2479,7 +2479,7 @@
   },
   {
     "id": "question:5c65eaa5f86f8b719bb8",
-    "question": "Според графот, наведи екранско дело со кредит за „Petrit Çeku“ како автор на музиката.",
+    "question": "Наведи екранско дело со кредит за „Petrit Çeku“ како автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2528,7 +2528,7 @@
   },
   {
     "id": "question:5cbd562f27fb4323c845",
-    "question": "Само според овој граф, наведи автор на музиката за „Точка без повратка“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на музиката за „Точка без повратка“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -2567,7 +2567,7 @@
   },
   {
     "id": "question:5cd995bc0e28c3732895",
-    "question": "Според графот, наведи снимка на дело за кое „Gal Gjurin“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Gal Gjurin“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -2623,7 +2623,7 @@
   },
   {
     "id": "question:617f7b40bc1893e4b058",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Aljoša Vučković“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Aljoša Vučković“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -2849,7 +2849,7 @@
   },
   {
     "id": "question:625304c8f3bbb834589b",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Misty Grove“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Misty Grove“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -2917,7 +2917,7 @@
   },
   {
     "id": "question:62fe0fefc3275bd7a5c6",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Freedom Punker, Volume 6“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Freedom Punker, Volume 6“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -2973,7 +2973,7 @@
   },
   {
     "id": "question:63659c45b2f603a187e7",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Forensic Science Vol 2“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Forensic Science Vol 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -3047,7 +3047,7 @@
   },
   {
     "id": "question:65ca87e1613525d15c8c",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Mark Ingram“ како автор на миксот.",
+    "question": "Наведи музичко дело или снимка со кредит за „Mark Ingram“ како автор на миксот.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3222,7 +3222,7 @@
   },
   {
     "id": "question:66a43aa5fc3bf6055818",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -3290,7 +3290,7 @@
   },
   {
     "id": "question:670a6f47abbf009be606",
-    "question": "Според графот, наведи заеднички автор на музиката за „Concerto for Piano, Trumpet and String Orchestra no. 1 in C minor, op. 35: II. Lento“ и „Piano Trio no. 2 in E minor, op. 67: II. Allegro con brio“.",
+    "question": "Наведи заеднички автор на музиката за „Concerto for Piano, Trumpet and String Orchestra no. 1 in C minor, op. 35: II. Lento“ и „Piano Trio no. 2 in E minor, op. 67: II. Allegro con brio“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -3342,7 +3342,7 @@
   },
   {
     "id": "question:6795662676e9262b7b0f",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Forensic Science Vol 2“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Forensic Science Vol 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -3405,7 +3405,7 @@
   },
   {
     "id": "question:6d1b1e871a8a2e52e0b6",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за „Прашина“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за „Прашина“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -3511,7 +3511,7 @@
   },
   {
     "id": "question:72636796dfefaad6cad6",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „... And So God Said to Us: Stop This Noise It's Killing Me!“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „... And So God Said to Us: Stop This Noise It's Killing Me!“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -3834,7 +3834,7 @@
   },
   {
     "id": "question:72964cbca01ff8274765",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Pavel Kikinčuk“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Pavel Kikinčuk“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -3916,7 +3916,7 @@
   },
   {
     "id": "question:74c88dd706cca485e839",
-    "question": "Според графот, наведи артист со вокален кредит за „Roméo et Juliette : Acte I. « C’était Roméo! »“.",
+    "question": "Наведи артист со вокален кредит за „Roméo et Juliette : Acte I. « C’était Roméo! »“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -4019,7 +4019,7 @@
   },
   {
     "id": "question:753aa3f18c05b859bb90",
-    "question": "Според графот, наведи заеднички автор на музиката за „Sonata for Violin and Continuo in F major, RV 19: I. Adagio“ и „Sonata for Violin and Continuo in C minor, RV 6: I. Preludio. Andante“.",
+    "question": "Наведи заеднички автор на музиката за „Sonata for Violin and Continuo in F major, RV 19: I. Adagio“ и „Sonata for Violin and Continuo in C minor, RV 6: I. Preludio. Andante“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -4071,7 +4071,7 @@
   },
   {
     "id": "question:7810d593dcf730bead00",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Loners“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Loners“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4127,7 +4127,7 @@
   },
   {
     "id": "question:7c565face85172219488",
-    "question": "Според графот, наведи екранско дело со кредит за „Raşit Görgülü“ како режисер.",
+    "question": "Наведи екранско дело со кредит за „Raşit Görgülü“ како режисер.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -4176,7 +4176,7 @@
   },
   {
     "id": "question:7c8edd1e9284d16ef708",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Sir Andrew Davis“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Sir Andrew Davis“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -4264,7 +4264,7 @@
   },
   {
     "id": "question:7e0b3a05a5a168467153",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Вариола вера (филм од 1982)“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Вариола вера (филм од 1982)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4360,7 +4360,7 @@
   },
   {
     "id": "question:7f3ab6cd57c6a3fb207a",
-    "question": "Според графот, наведи снимка на дело за кое „Johannes Brahms“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Johannes Brahms“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4586,7 +4586,7 @@
   },
   {
     "id": "question:80cc12f0aa6833ad677a",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mladen Hren“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mladen Hren“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -4674,7 +4674,7 @@
   },
   {
     "id": "question:84f3bf67c8fac1ee316d",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Sir Andrew Davis“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Sir Andrew Davis“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -4880,7 +4880,7 @@
   },
   {
     "id": "question:887691941d7e58c9b81c",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Lavender in Summer: Chillout Your Mind“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Lavender in Summer: Chillout Your Mind“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -4943,7 +4943,7 @@
   },
   {
     "id": "question:8ab564cc9a109ec2e29f",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Goa, Vol. 50“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Goa, Vol. 50“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5009,7 +5009,7 @@
   },
   {
     "id": "question:8c06d8f287821f39de00",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Giuseppe Gagliardi“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Giuseppe Gagliardi“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5185,7 +5185,7 @@
   },
   {
     "id": "question:8de3d09464fbe9af34d2",
-    "question": "Според графот, наведи заеднички автор на музиката за „L’Isle joyeuse, L. 106, CD 109“ и „Images, Livre 1, L. 110, CD 105 : No. 1. Reflets dans l’eau“.",
+    "question": "Наведи заеднички автор на музиката за „L’Isle joyeuse, L. 106, CD 109“ и „Images, Livre 1, L. 110, CD 105 : No. 1. Reflets dans l’eau“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -5237,7 +5237,7 @@
   },
   {
     "id": "question:8ea438e264cd33755712",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Hendrik Smock“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Hendrik Smock“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -5355,7 +5355,7 @@
   },
   {
     "id": "question:905b43d38c73d3a78523",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Andrea Bocelli“ како артист со вокален кредит.",
+    "question": "Наведи музичко дело или снимка со кредит за „Andrea Bocelli“ како артист со вокален кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -5440,7 +5440,7 @@
   },
   {
     "id": "question:9075e008b508fc56ab82",
-    "question": "Само според овој граф, наведи артист со инструментален кредит за „Hidden Temples“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со инструментален кредит за „Hidden Temples“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -5479,7 +5479,7 @@
   },
   {
     "id": "question:91eb8fae50640dd8827c",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Hendrik Smock“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Hendrik Smock“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -5663,7 +5663,7 @@
   },
   {
     "id": "question:93994febbae5c883522c",
-    "question": "Според графот, наведи артист наведен во артистичкиот кредит за „Air Conditioning“.",
+    "question": "Наведи артист наведен во артистичкиот кредит за „Air Conditioning“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -5712,7 +5712,7 @@
   },
   {
     "id": "question:95a9c3f7c04a55397bfd",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Големата вода“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Големата вода“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5818,7 +5818,7 @@
   },
   {
     "id": "question:95d8e647d1cde84d54b0",
-    "question": "Според графот, наведи екранско дело со кредит за „Gene Farber“ како член на актерската екипа.",
+    "question": "Наведи екранско дело со кредит за „Gene Farber“ како член на актерската екипа.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -5867,7 +5867,7 @@
   },
   {
     "id": "question:95fd3a18c8d64e80dd33",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „[traditional]“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „[traditional]“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -6201,7 +6201,7 @@
   },
   {
     "id": "question:995019a7ea19b62089fa",
-    "question": "Според графот, наведи снимка на музичкото дело „Trois pièces: III. Toccata“.",
+    "question": "Наведи снимка на музичкото дело „Trois pièces: III. Toccata“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -6250,7 +6250,7 @@
   },
   {
     "id": "question:9c1872a25e2434389ecd",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Johannes Brahms“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Johannes Brahms“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -6506,7 +6506,7 @@
   },
   {
     "id": "question:9ed5d61d6a0ab4e95c69",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Andrea Bocelli“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Andrea Bocelli“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -6624,7 +6624,7 @@
   },
   {
     "id": "question:9f1dfdaae77d92467d0e",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Александар Ѓурчинов“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Александар Ѓурчинов“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6690,7 +6690,7 @@
   },
   {
     "id": "question:9f68daae18a2837a3ab0",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за „Големата вода“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за „Големата вода“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6796,7 +6796,7 @@
   },
   {
     "id": "question:a12dd871bb3bcd2dc780",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Eva Salzmannová“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Eva Salzmannová“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -6870,7 +6870,7 @@
   },
   {
     "id": "question:a6d201a8a4e9e5c85545",
-    "question": "Според графот, наведи заеднички режисер за „Прашина“ и „The End of Time“.",
+    "question": "Наведи заеднички режисер за „Прашина“ и „The End of Time“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -6922,7 +6922,7 @@
   },
   {
     "id": "question:a74d1667d7c638a45b65",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Aleš Dvořak“ како тонски инженер за снимањето.",
+    "question": "Наведи музичко дело или снимка со кредит за „Aleš Dvořak“ како тонски инженер за снимањето.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -7007,7 +7007,7 @@
   },
   {
     "id": "question:aaacad17bb31dec9ecc7",
-    "question": "Само според овој граф, наведи артист со вокален кредит за „Dalečna želba“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со вокален кредит за „Dalečna želba“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -7046,7 +7046,7 @@
   },
   {
     "id": "question:ababda63721ea362a4b0",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Ivo Fici“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Ivo Fici“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7202,7 +7202,7 @@
   },
   {
     "id": "question:ad28d40cbd7b0c3a06c5",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Misty Grove“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Misty Grove“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -7276,7 +7276,7 @@
   },
   {
     "id": "question:b4b5900086455cc4465f",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Trancefusion Chapter I (by Boom Shankar)“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Trancefusion Chapter I (by Boom Shankar)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -7350,7 +7350,7 @@
   },
   {
     "id": "question:bac8eef4f8879fff0fc4",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Richard Sammel“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Richard Sammel“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -7516,7 +7516,7 @@
   },
   {
     "id": "question:c26f792d1d9fa9f0ff16",
-    "question": "Според графот, наведи продуцент за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
+    "question": "Наведи продуцент за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -7574,7 +7574,7 @@
   },
   {
     "id": "question:c2e3ac3e10d82cdf5120",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mladen Hren“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mladen Hren“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -7668,7 +7668,7 @@
   },
   {
     "id": "question:c4543af0e67de9078103",
-    "question": "Само според овој граф, наведи автор на аранжманот за „Kingdom of Chaos“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на аранжманот за „Kingdom of Chaos“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -7707,7 +7707,7 @@
   },
   {
     "id": "question:c4f0b8855dd97914ace0",
-    "question": "Само според овој граф, наведи автор на текстот за „Piano Concerto no. 1 in D-flat major, op. 10: I. Allegro brioso“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на текстот за „Piano Concerto no. 1 in D-flat major, op. 10: I. Allegro brioso“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -7746,7 +7746,7 @@
   },
   {
     "id": "question:c639d9509c970aa1f2a0",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Јас сум од Титов Велес“ и „Footsteps in the Sand“.",
+    "question": "Наведи заеднички член на актерската екипа за „Јас сум од Титов Велес“ и „Footsteps in the Sand“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -7798,7 +7798,7 @@
   },
   {
     "id": "question:c7c2d1556a134b682a43",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Василий Петренко“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Василий Петренко“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -8318,7 +8318,7 @@
   },
   {
     "id": "question:d00310de4d3fcc05feb0",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „[Rec]³ Genesis (Original Motion Picture Soundtrack)“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „[Rec]³ Genesis (Original Motion Picture Soundtrack)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -8466,7 +8466,7 @@
   },
   {
     "id": "question:d0e666b42d216293ab67",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Andrej Bartling“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Andrej Bartling“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -8584,7 +8584,7 @@
   },
   {
     "id": "question:d1a0e0f94f0cc77028d9",
-    "question": "Според графот, наведи заеднички автор на музиката за „Novellette no. 1 in C major“ и „Trois pièces: III. Toccata“.",
+    "question": "Наведи заеднички автор на музиката за „Novellette no. 1 in C major“ и „Trois pièces: III. Toccata“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -8636,7 +8636,7 @@
   },
   {
     "id": "question:d240f5c818a4169331c5",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Richard Sammel“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Richard Sammel“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -8754,7 +8754,7 @@
   },
   {
     "id": "question:d691e50e95c1e200d073",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Alone at My Wedding“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Alone at My Wedding“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -8817,7 +8817,7 @@
   },
   {
     "id": "question:d6dc4013ef6204e88482",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Pražský duet“ и „Бруцоши у Европи“.",
+    "question": "Наведи заеднички член на актерската екипа за „Pražský duet“ и „Бруцоши у Европи“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -8879,7 +8879,7 @@
   },
   {
     "id": "question:daea0f44dcdb1f71cede",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Горан Трајкоски“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Горан Трајкоски“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -9063,7 +9063,7 @@
   },
   {
     "id": "question:db728f976753fbff81ec",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Василий Петренко“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Василий Петренко“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -10045,7 +10045,7 @@
   },
   {
     "id": "question:de9e670de7e6c64d9259",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mladen Hren“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mladen Hren“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -10119,7 +10119,7 @@
   },
   {
     "id": "question:e4946fb1c82f4dd2b70b",
-    "question": "Според графот, наведи снимка на дело за кое „Edvard Grieg“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Edvard Grieg“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -10235,7 +10235,7 @@
   },
   {
     "id": "question:e698d3ad43da52f1f3cf",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ksenija Marinković“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ksenija Marinković“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -10329,7 +10329,7 @@
   },
   {
     "id": "question:e738c18a59a83800bd81",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „До победата и по неа“ и „Црни птици“.",
+    "question": "Наведи заеднички член на актерската екипа за „До победата и по неа“ и „Црни птици“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -10381,7 +10381,7 @@
   },
   {
     "id": "question:e89f1f72a3af08587abd",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ksenija Marinković“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ksenija Marinković“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -10455,7 +10455,7 @@
   },
   {
     "id": "question:e95ef7b7ca29f555e229",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Горан Трајкоски“ како автор наведен без посебно раздвојување на музика и текст.",
+    "question": "Наведи музичко дело или снимка со кредит за „Горан Трајкоски“ како автор наведен без посебно раздвојување на музика и текст.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -10504,7 +10504,7 @@
   },
   {
     "id": "question:ef75d5a23532299a0ef2",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Sir Andrew Davis“ како диригент.",
+    "question": "Наведи музичко дело или снимка со кредит за „Sir Andrew Davis“ како диригент.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -10580,7 +10580,7 @@
   },
   {
     "id": "question:f297809620591d7f7554",
-    "question": "Според графот, наведи едно музичко дело наведено како изведено во снимката „Piano Concerto no. 3, op. 26: II. Tema con variazioni“.",
+    "question": "Наведи едно музичко дело наведено како изведено во снимката „Piano Concerto no. 3, op. 26: II. Tema con variazioni“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -10629,7 +10629,7 @@
   },
   {
     "id": "question:f752c4a296e860dd8ee0",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Milan Tocinovski“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Milan Tocinovski“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -10795,7 +10795,7 @@
   },
   {
     "id": "question:f92683b6f46a3ac9e013",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mizgin Kapazan“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Mizgin Kapazan“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11034,7 +11034,7 @@
   },
   {
     "id": "question:fc6a75ca74e946e4232a",
-    "question": "Според графот, наведи артист со инструментален кредит на снимка во конкретно издание на „[Rec]³ Genesis (Original Motion Picture Soundtrack)“.",
+    "question": "Наведи артист со инструментален кредит на снимка во конкретно издание на „[Rec]³ Genesis (Original Motion Picture Soundtrack)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11097,7 +11097,7 @@
   },
   {
     "id": "search-check:missing-vocal:n11446",
-    "question": "Само според овој граф, наведи артист со вокален кредит за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со вокален кредит за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,

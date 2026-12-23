@@ -1,7 +1,7 @@
 [
   {
     "id": "question:00382543ab72e28c95f9",
-    "question": "Според графот, наведи член на актерската екипа за „Spare Parts“.",
+    "question": "Наведи член на актерската екипа за „Spare Parts“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -140,7 +140,7 @@
   },
   {
     "id": "question:01e4550c9ee45c3364c6",
-    "question": "Според графот, наведи артист со кредит за „phonographic copyright“ за „Bioactive (MeHylo Remix)“.",
+    "question": "Наведи артист со кредит за „phonographic copyright“ за „Bioactive (MeHylo Remix)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -189,7 +189,7 @@
   },
   {
     "id": "question:127d98482957d6a9473c",
-    "question": "Според графот, наведи кредитиран изведувач за „Нема Утеха“.",
+    "question": "Наведи кредитиран изведувач за „Нема Утеха“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -238,7 +238,7 @@
   },
   {
     "id": "question:1a527544995dffc1eafb",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Matthias Meyer“ како артист со кредит за „mix-DJ“.",
+    "question": "Наведи музичко дело или снимка со кредит за „Matthias Meyer“ како артист со кредит за „mix-DJ“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -287,7 +287,7 @@
   },
   {
     "id": "question:1f28cf2641ff89523006",
-    "question": "Според графот, наведи автор на текстот за „Бум Бум“.",
+    "question": "Наведи автор на текстот за „Бум Бум“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -336,7 +336,7 @@
   },
   {
     "id": "question:236b235a51c90d6090c5",
-    "question": "Според графот, наведи режисер за „Златна петорка“.",
+    "question": "Наведи режисер за „Златна петорка“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -385,7 +385,7 @@
   },
   {
     "id": "question:2403d8e4c21fc9beb6a1",
-    "question": "Според графот, наведи автор на миксот за „Ej ti momce Ohridjance“.",
+    "question": "Наведи автор на миксот за „Ej ti momce Ohridjance“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -434,7 +434,7 @@
   },
   {
     "id": "question:244281deaa79b1c16e1d",
-    "question": "Според графот, наведи монтажер на снимката за „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“.",
+    "question": "Наведи монтажер на снимката за „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -483,7 +483,7 @@
   },
   {
     "id": "question:29e775a7e4a3100829d1",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Ilan Shemi“ како продуцент.",
+    "question": "Наведи музичко дело или снимка со кредит за „Ilan Shemi“ како продуцент.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -532,7 +532,7 @@
   },
   {
     "id": "question:35cdfae42b4c4b677d94",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Баракоска Мартина“ како автор на музиката.",
+    "question": "Наведи музичко дело или снимка со кредит за „Баракоска Мартина“ како автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -581,7 +581,7 @@
   },
   {
     "id": "question:374006a0d8d100f1b071",
-    "question": "Според графот, наведи артист со кредит за „librettist“ за „Roméo et Juliette : Acte III. « Allons ! tu ne me connais pas, Tybalt » (Roméo, Tybalt, Mercutio, Chœur, Stéphano, Benvolio, Pâris, Grégorio)“.",
+    "question": "Наведи артист со кредит за „librettist“ за „Roméo et Juliette : Acte III. « Allons ! tu ne me connais pas, Tybalt » (Roméo, Tybalt, Mercutio, Chœur, Stéphano, Benvolio, Pâris, Grégorio)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -639,7 +639,7 @@
   },
   {
     "id": "question:3836edb052de8b317183",
-    "question": "Според графот, наведи артист со кредит за „instrument technician“ за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
+    "question": "Наведи артист со кредит за „instrument technician“ за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -688,7 +688,7 @@
   },
   {
     "id": "question:3b6a96a353eb17354398",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „DJ Bim“ како артист со кредит за „compiler“.",
+    "question": "Наведи музичко дело или снимка со кредит за „DJ Bim“ како артист со кредит за „compiler“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -737,7 +737,7 @@
   },
   {
     "id": "question:4232f7778a334eda6912",
-    "question": "Според графот, наведи автор наведен без посебно раздвојување на музика и текст за „New Level of Being (feat. Egorythmia)“.",
+    "question": "Наведи автор наведен без посебно раздвојување на музика и текст за „New Level of Being (feat. Egorythmia)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -795,7 +795,7 @@
   },
   {
     "id": "question:425f9155cdd07d5c88e4",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Поп Дизајн“ како кредитиран изведувач.",
+    "question": "Наведи музичко дело или снимка со кредит за „Поп Дизајн“ како кредитиран изведувач.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -844,7 +844,7 @@
   },
   {
     "id": "question:4578a3bd7390d34e032b",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Adnan Kurtov“ како автор на аранжманот.",
+    "question": "Наведи музичко дело или снимка со кредит за „Adnan Kurtov“ како автор на аранжманот.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -902,7 +902,7 @@
   },
   {
     "id": "question:4c1e0ccac7dd000a10cd",
-    "question": "Според графот, која песна победила на „Макфест 2016“?",
+    "question": "Која песна победила на „Макфест 2016“?.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -951,7 +951,7 @@
   },
   {
     "id": "question:507c65207e2ab1277e88",
-    "question": "Според графот, наведи артист со кредит за „librettist“ за „Roméo et Juliette : Acte III. « Quelle rage ! Vertudieu ! » (Chœur, Mercutio, Tybalt, Roméo)“.",
+    "question": "Наведи артист со кредит за „librettist“ за „Roméo et Juliette : Acte III. « Quelle rage ! Vertudieu ! » (Chœur, Mercutio, Tybalt, Roméo)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1009,7 +1009,7 @@
   },
   {
     "id": "question:5259fd6a26c33572deb9",
-    "question": "Според графот, наведи артист со инструментален кредит за „Children's Corner: The Snow is Dancing: Modérément animé“.",
+    "question": "Наведи артист со инструментален кредит за „Children's Corner: The Snow is Dancing: Modérément animé“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1058,7 +1058,7 @@
   },
   {
     "id": "question:54d87c546df34a6566c2",
-    "question": "Според графот, наведи член на актерската екипа за „Evening Bells“.",
+    "question": "Наведи член на актерската екипа за „Evening Bells“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1170,7 +1170,7 @@
   },
   {
     "id": "question:5981666cb6336f38b95a",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Ненад Трифуновски“ како монтажер на снимката.",
+    "question": "Наведи музичко дело или снимка со кредит за „Ненад Трифуновски“ како монтажер на снимката.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1390,7 +1390,7 @@
   },
   {
     "id": "question:6047192365098e2f3074",
-    "question": "Според графот, наведи артист со кредит за „concertmaster“ за „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
+    "question": "Наведи артист со кредит за „concertmaster“ за „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1439,7 +1439,7 @@
   },
   {
     "id": "question:6095dd9d67d19203fe0a",
-    "question": "Според графот, наведи автор на аранжманот за „ЈАКО ЈАКО“.",
+    "question": "Наведи автор на аранжманот за „ЈАКО ЈАКО“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1488,7 +1488,7 @@
   },
   {
     "id": "question:639334a477f51f20abb3",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Marina Tucaković“ како автор на текстот.",
+    "question": "Наведи музичко дело или снимка со кредит за „Marina Tucaković“ како автор на текстот.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1537,7 +1537,7 @@
   },
   {
     "id": "question:654895a3cb4cad46e599",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Boukovo“ како артист наведен во артистичкиот кредит.",
+    "question": "Наведи музичко дело или снимка со кредит за „Boukovo“ како артист наведен во артистичкиот кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1694,7 +1694,7 @@
   },
   {
     "id": "question:69798544e40875ed911c",
-    "question": "Според графот, наведи автор на миксот за „Duckdiving the Tsunami + Mummies Can't Surf“.",
+    "question": "Наведи автор на миксот за „Duckdiving the Tsunami + Mummies Can't Surf“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1743,7 +1743,7 @@
   },
   {
     "id": "question:6a09987d4289267f1120",
-    "question": "Според графот, наведи екранско дело со кредит за „Christian Wagner“ како режисер.",
+    "question": "Наведи екранско дело со кредит за „Christian Wagner“ како режисер.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1792,7 +1792,7 @@
   },
   {
     "id": "question:6a5c698f73c366f573e3",
-    "question": "Според графот, наведи артист со инструментален кредит за „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“.",
+    "question": "Наведи артист со инструментален кредит за „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1850,7 +1850,7 @@
   },
   {
     "id": "question:6f2b9859ceb2054a66e5",
-    "question": "Според графот, наведи автор на аранжманот за „Бум Бум“.",
+    "question": "Наведи автор на аранжманот за „Бум Бум“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1899,7 +1899,7 @@
   },
   {
     "id": "question:73ccb4e1c70d76fdbe77",
-    "question": "Според графот, наведи диригент за „Piano Concerto No. 1 in D minor, Op. 15: III. Rondo. Allegro non troppo“.",
+    "question": "Наведи диригент за „Piano Concerto No. 1 in D minor, Op. 15: III. Rondo. Allegro non troppo“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1948,7 +1948,7 @@
   },
   {
     "id": "question:74aba54dcb4e2491595d",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Sybreed“ како артист со кредит за „phonographic copyright“.",
+    "question": "Наведи музичко дело или снимка со кредит за „Sybreed“ како артист со кредит за „phonographic copyright“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -1997,7 +1997,7 @@
   },
   {
     "id": "question:7adee1b8e2b3b6580acb",
-    "question": "Според графот, наведи артист со кредит за „engineer“ за „More cico rece da me zeni“.",
+    "question": "Наведи артист со кредит за „engineer“ за „More cico rece da me zeni“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2046,7 +2046,7 @@
   },
   {
     "id": "question:7b70ca9fd22f429aea21",
-    "question": "Според графот, наведи автор на ремиксот за „Passing Clouds (Ovnimoon remix)“.",
+    "question": "Наведи автор на ремиксот за „Passing Clouds (Ovnimoon remix)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2095,7 +2095,7 @@
   },
   {
     "id": "question:7e7d96cbdb38e49ead8e",
-    "question": "Според графот, наведи артист со кредит за „instrument technician“ за „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
+    "question": "Наведи артист со кредит за „instrument technician“ за „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2144,7 +2144,7 @@
   },
   {
     "id": "question:7f1688b4cb7b9dd008f8",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Олег Кондратенко“ како диригент.",
+    "question": "Наведи музичко дело или снимка со кредит за „Олег Кондратенко“ како диригент.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2337,7 +2337,7 @@
   },
   {
     "id": "question:85de4bfdb6b487eac6b1",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Кирил Џајковски“ како монтажер на снимката.",
+    "question": "Наведи музичко дело или снимка со кредит за „Кирил Џајковски“ како монтажер на снимката.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2512,7 +2512,7 @@
   },
   {
     "id": "question:8ce9b01f8da7d78c9451",
-    "question": "Според графот, наведи албум, сингл, EP или друга група изданија во чиј артистички кредит е наведен „Nihan Devecioglu“.",
+    "question": "Наведи албум, сингл, EP или друга група изданија во чиј артистички кредит е наведен „Nihan Devecioglu“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2561,7 +2561,7 @@
   },
   {
     "id": "question:94a358b16f5a94dd4af9",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Кирил Џајковски“ како артист со кредит за „engineer“.",
+    "question": "Наведи музичко дело или снимка со кредит за „Кирил Џајковски“ како артист со кредит за „engineer“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2736,7 +2736,7 @@
   },
   {
     "id": "question:95a344c307aad2a357c1",
-    "question": "Според графот, наведи оркестар со експлицитен изведувачки кредит за „Rhapsody on a Theme of Paganini, op. 43: Variation 10 - Poco marcato“.",
+    "question": "Наведи оркестар со експлицитен изведувачки кредит за „Rhapsody on a Theme of Paganini, op. 43: Variation 10 - Poco marcato“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2785,7 +2785,7 @@
   },
   {
     "id": "question:99ffb7aa639ef9fdeede",
-    "question": "Според графот, наведи режисер за „The Shutka Book of Records“.",
+    "question": "Наведи режисер за „The Shutka Book of Records“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2834,7 +2834,7 @@
   },
   {
     "id": "question:9b9e8114f39594c4b0a8",
-    "question": "Според графот, наведи артист со кредит за „sound“ за „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
+    "question": "Наведи артист со кредит за „sound“ за „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2883,7 +2883,7 @@
   },
   {
     "id": "question:9e9f52ff825a074d38c8",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Andrew March“ како оркестратор.",
+    "question": "Наведи музичко дело или снимка со кредит за „Andrew March“ како оркестратор.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2932,7 +2932,7 @@
   },
   {
     "id": "question:a02d41b9f1a18cd392ed",
-    "question": "Според графот, наведи монтажер на снимката за „Sonata for Violin & Basso Continuo in G major, RV 25: (Andante)“.",
+    "question": "Наведи монтажер на снимката за „Sonata for Violin & Basso Continuo in G major, RV 25: (Andante)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -2981,7 +2981,7 @@
   },
   {
     "id": "question:a9c784519cd9befd81a6",
-    "question": "Според графот, наведи диригент за „Piano Concerto No. 2 in B-flat major, Op. 83: I. Allegro non troppo“.",
+    "question": "Наведи диригент за „Piano Concerto No. 2 in B-flat major, Op. 83: I. Allegro non troppo“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3030,7 +3030,7 @@
   },
   {
     "id": "question:abfdc67c038f05b602d7",
-    "question": "Според графот, наведи артист со кредит за „sound“ за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
+    "question": "Наведи артист со кредит за „sound“ за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3079,7 +3079,7 @@
   },
   {
     "id": "question:b04bc4619a8ecb5db3e3",
-    "question": "Според графот, наведи екранско дело со кредит за „Jackie Sawiris“ како член на актерската екипа.",
+    "question": "Наведи екранско дело со кредит за „Jackie Sawiris“ како член на актерската екипа.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3128,7 +3128,7 @@
   },
   {
     "id": "question:bdfc5d0f5a05b087ec1b",
-    "question": "Според графот, наведи автор на музиката за „Je li jasno“.",
+    "question": "Наведи автор на музиката за „Je li jasno“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3177,7 +3177,7 @@
   },
   {
     "id": "question:c02da87e8278a52261b9",
-    "question": "Според графот, наведи автор на музиката за „Valses nobles et sentimentales: IV. Assez animé“.",
+    "question": "Наведи автор на музиката за „Valses nobles et sentimentales: IV. Assez animé“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3226,7 +3226,7 @@
   },
   {
     "id": "question:c425d3a43b3a4f19462e",
-    "question": "Според графот, наведи автор на музиката за „ЈАКО ЈАКО“.",
+    "question": "Наведи автор на музиката за „ЈАКО ЈАКО“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3275,7 +3275,7 @@
   },
   {
     "id": "question:c7553b707380c07f8c1e",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Иваноски Андреј“ како автор на музиката.",
+    "question": "Наведи музичко дело или снимка со кредит за „Иваноски Андреј“ како автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3324,7 +3324,7 @@
   },
   {
     "id": "question:d6d25d5ee0901f63ec99",
-    "question": "Според графот, наведи албум, сингл, EP или друга група изданија во чиј артистички кредит е наведен „Infected Flesh“.",
+    "question": "Наведи албум, сингл, EP или друга група изданија во чиј артистички кредит е наведен „Infected Flesh“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3373,7 +3373,7 @@
   },
   {
     "id": "question:db0053e3482c2c389f37",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Simeon Atanasov“ како автор на аранжманот.",
+    "question": "Наведи музичко дело или снимка со кредит за „Simeon Atanasov“ како автор на аранжманот.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3431,7 +3431,7 @@
   },
   {
     "id": "question:dd2058d60fd2e24c3b56",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Peter Sheppard Skærved“ како артист со инструментален кредит.",
+    "question": "Наведи музичко дело или снимка со кредит за „Peter Sheppard Skærved“ како артист со инструментален кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3507,7 +3507,7 @@
   },
   {
     "id": "question:e1d45777e02cc96ecd06",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Alfred Music“ како артист со кредит за „publishing“.",
+    "question": "Наведи музичко дело или снимка со кредит за „Alfred Music“ како артист со кредит за „publishing“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3556,7 +3556,7 @@
   },
   {
     "id": "question:e36460937ad067aa0b42",
-    "question": "Според графот, наведи артист со кредит за „concertmaster“ за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
+    "question": "Наведи артист со кредит за „concertmaster“ за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3605,7 +3605,7 @@
   },
   {
     "id": "question:e3657c70d69a8af4da8f",
-    "question": "Според графот, која песна победила на „Макфест 1996“?",
+    "question": "Која песна победила на „Макфест 1996“?.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3654,7 +3654,7 @@
   },
   {
     "id": "question:e879b3505d05a761eedc",
-    "question": "Според графот, наведи автор на музиката за „Снеч“.",
+    "question": "Наведи автор на музиката за „Снеч“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3703,7 +3703,7 @@
   },
   {
     "id": "question:f6375187d6aa596bcde9",
-    "question": "Според графот, наведи артист наведен во артистичкиот кредит за „Calusari 2“.",
+    "question": "Наведи артист наведен во артистичкиот кредит за „Calusari 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3788,7 +3788,7 @@
   },
   {
     "id": "question:f7fa57326ceeb7a11cef",
-    "question": "Според графот, наведи автор на текстот за „ЈАКО ЈАКО“.",
+    "question": "Наведи автор на текстот за „ЈАКО ЈАКО“.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3837,7 +3837,7 @@
   },
   {
     "id": "question:f974d6c6c486b539fe24",
-    "question": "Според графот, наведи музичко дело или снимка со кредит за „Vasco C“ како артист наведен во артистичкиот кредит.",
+    "question": "Наведи музичко дело или снимка со кредит за „Vasco C“ како артист наведен во артистичкиот кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 1,
@@ -3886,7 +3886,7 @@
   },
   {
     "id": "question:024b70dd8595e9cb1f54",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Michele Soavi“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Michele Soavi“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4022,7 +4022,7 @@
   },
   {
     "id": "question:0449c5d1776784f22100",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Francesca Neri“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Francesca Neri“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4138,7 +4138,7 @@
   },
   {
     "id": "question:09ea06b790acea3af543",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Asger Leth“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Asger Leth“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4284,7 +4284,7 @@
   },
   {
     "id": "question:0ea0e5aded8a7a1e233b",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Polde Bibič“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Polde Bibič“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4400,7 +4400,7 @@
   },
   {
     "id": "question:1d1f2a100c3033a49d2c",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Dimensional Shifting“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Dimensional Shifting“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4456,7 +4456,7 @@
   },
   {
     "id": "question:1e9fef1bbbdcc529e3cc",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Gravitation“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Gravitation“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4532,7 +4532,7 @@
   },
   {
     "id": "question:225414cc73dd8013f9fe",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Бановиќ Страхиња (филм од 1981)“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Бановиќ Страхиња (филм од 1981)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4608,7 +4608,7 @@
   },
   {
     "id": "question:2342b3e5e383143017d6",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Children's Corner: Jimbo's Lullaby: Assez modéré“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Children's Corner: Jimbo's Lullaby: Assez modéré“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4664,7 +4664,7 @@
   },
   {
     "id": "question:25cc3280a25184748b8a",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Renato Romano“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Renato Romano“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4830,7 +4830,7 @@
   },
   {
     "id": "question:2cfeed68c2e90869e287",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за „Очи широко затворени“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за „Очи широко затворени“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -4886,7 +4886,7 @@
   },
   {
     "id": "question:2d6b250aa4a3597d94ae",
-    "question": "Според графот, наведи артист со вокален кредит на снимка на музичкото дело „Roméo et Juliette : Acte III. « Allons ! tu ne me connais pas, Tybalt » (Roméo, Tybalt, Mercutio, Chœur, Stéphano, Benvolio, Pâris, Grégorio)“.",
+    "question": "Наведи артист со вокален кредит на снимка на музичкото дело „Roméo et Juliette : Acte III. « Allons ! tu ne me connais pas, Tybalt » (Roméo, Tybalt, Mercutio, Chœur, Stéphano, Benvolio, Pâris, Grégorio)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5002,7 +5002,7 @@
   },
   {
     "id": "question:348ff94b5bc186fd363d",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5058,7 +5058,7 @@
   },
   {
     "id": "question:35159a41870501db03ea",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Zoran Čalić“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Zoran Čalić“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5226,7 +5226,7 @@
   },
   {
     "id": "question:3fa93e74318dd05940d7",
-    "question": "Според графот, наведи снимка на дело за кое „Francis Poulenc“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Francis Poulenc“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5362,7 +5362,7 @@
   },
   {
     "id": "question:444b8a67e42369722121",
-    "question": "Според графот, наведи снимка од конкретно издание на „One Love“.",
+    "question": "Наведи снимка од конкретно издание на „One Love“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5418,7 +5418,7 @@
   },
   {
     "id": "question:462ffd205c812b31221b",
-    "question": "Според графот, наведи снимка на дело за кое „Ilan Shemi“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Ilan Shemi“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5474,7 +5474,7 @@
   },
   {
     "id": "question:479a1e5a5bd7acc443fd",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Sonata for Violin & Basso Continuo in G major, RV 25: Grave“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Sonata for Violin & Basso Continuo in G major, RV 25: Grave“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5530,7 +5530,7 @@
   },
   {
     "id": "question:48fb7038f090cfbc83e0",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Dragan Marinković“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Dragan Marinković“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5706,7 +5706,7 @@
   },
   {
     "id": "question:4b210428da62cb0634f0",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Gallopin’ Guitar“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Gallopin’ Guitar“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5762,7 +5762,7 @@
   },
   {
     "id": "question:4ec19a87cab3c08922eb",
-    "question": "Според графот, наведи снимка од конкретно издание на „Junior Eurovision Song Contest: Yerevan 2022“.",
+    "question": "Наведи снимка од конкретно издание на „Junior Eurovision Song Contest: Yerevan 2022“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5818,7 +5818,7 @@
   },
   {
     "id": "question:4f4b413841b8e1a2fdeb",
-    "question": "Според графот, наведи снимка на дело за кое „Zez Confrey“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Zez Confrey“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5874,7 +5874,7 @@
   },
   {
     "id": "question:51cb050de7e339aff838",
-    "question": "Според графот, наведи снимка од конкретно издание на „Earth Matrix“.",
+    "question": "Наведи снимка од конкретно издание на „Earth Matrix“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -5950,7 +5950,7 @@
   },
   {
     "id": "question:51ebe8813898b5634b0a",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „John Erick Dowdle“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „John Erick Dowdle“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6126,7 +6126,7 @@
   },
   {
     "id": "question:56fd2e6da187cd86a606",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Het kinderhoekje: Serenade van de pop“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Het kinderhoekje: Serenade van de pop“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6182,7 +6182,7 @@
   },
   {
     "id": "question:57054b63105eb2870cb9",
-    "question": "Според графот, наведи снимка на дело за кое „Thomas Betrisey“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Thomas Betrisey“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6238,7 +6238,7 @@
   },
   {
     "id": "question:57e80f8f92531fc041d6",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Dino Mustafić“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Dino Mustafić“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6314,7 +6314,7 @@
   },
   {
     "id": "question:596697e603720c5ceff1",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Фадил Хаџиќ“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Фадил Хаџиќ“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6544,7 +6544,7 @@
   },
   {
     "id": "question:59ac129127ccd3917a10",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Нина Добрев“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Нина Добрев“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6700,7 +6700,7 @@
   },
   {
     "id": "question:62f74b00da6810b92cbb",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Frederick Wiseman“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Frederick Wiseman“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6766,7 +6766,7 @@
   },
   {
     "id": "question:647daf545be0293668f9",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Tanec“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Tanec“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6822,7 +6822,7 @@
   },
   {
     "id": "question:652033665222669e7cc2",
-    "question": "Според графот, наведи снимка на дело за кое „Mongo Santamaría“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Mongo Santamaría“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -6878,7 +6878,7 @@
   },
   {
     "id": "question:67fd1be0b0ac39f24443",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Gabriel Macht“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Gabriel Macht“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7104,7 +7104,7 @@
   },
   {
     "id": "question:6847b4c707933e3235f9",
-    "question": "Според графот, наведи снимка од конкретно издание на „Seduction (Chill Out Dreams), Vol. 3“.",
+    "question": "Наведи снимка од конкретно издание на „Seduction (Chill Out Dreams), Vol. 3“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7160,7 +7160,7 @@
   },
   {
     "id": "question:6c82e1e2f908b32e5cf7",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Saint-Saëns: Piano Concertos Nos. 2 & 5 \"The Egyptian\"“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Saint-Saëns: Piano Concertos Nos. 2 & 5 \"The Egyptian\"“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7246,7 +7246,7 @@
   },
   {
     "id": "question:70e549ceced53fe8d6c7",
-    "question": "Според графот, наведи снимка на дело за кое „Charles Gounod“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Charles Gounod“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7352,7 +7352,7 @@
   },
   {
     "id": "question:7beb2ebd0ac78ce1ba4f",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Valses nobles et sentimentales: Modéré“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Valses nobles et sentimentales: Modéré“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7408,7 +7408,7 @@
   },
   {
     "id": "question:7ca168b069568a2127d1",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Freaky Shamanic Rituals“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Freaky Shamanic Rituals“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7464,7 +7464,7 @@
   },
   {
     "id": "question:83f5f57d9ba73f4017a5",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7520,7 +7520,7 @@
   },
   {
     "id": "question:85c224728b0727ba3319",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Дом за бесење“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Дом за бесење“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7576,7 +7576,7 @@
   },
   {
     "id": "question:860a9ac74b4d7fce5a45",
-    "question": "Според графот, наведи снимка на дело за кое „Mikel Salas“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Mikel Salas“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7762,7 +7762,7 @@
   },
   {
     "id": "question:87c2daff95d371f3a094",
-    "question": "Според графот, наведи снимка од конкретно издание на „After Us Before Us“.",
+    "question": "Наведи снимка од конкретно издание на „After Us Before Us“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7828,7 +7828,7 @@
   },
   {
     "id": "question:8bffe9e855851d0d8319",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Andrew Fiscella“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Andrew Fiscella“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -7994,7 +7994,7 @@
   },
   {
     "id": "question:902040e549ce5f4ee70c",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Maggie Peren“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Maggie Peren“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8080,7 +8080,7 @@
   },
   {
     "id": "question:958e6727ef09cb6316cb",
-    "question": "Според графот, наведи артист со вокален кредит на снимка на музичкото дело „Roméo et Juliette : Acte III. « Quelle rage ! Vertudieu ! » (Chœur, Mercutio, Tybalt, Roméo)“.",
+    "question": "Наведи артист со вокален кредит на снимка на музичкото дело „Roméo et Juliette : Acte III. « Quelle rage ! Vertudieu ! » (Chœur, Mercutio, Tybalt, Roméo)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8166,7 +8166,7 @@
   },
   {
     "id": "question:9ab8681c4239c8e056bf",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Vicko Ruić“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Vicko Ruić“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8232,7 +8232,7 @@
   },
   {
     "id": "question:9da3b650165e6c2a8153",
-    "question": "Според графот, наведи снимка од конкретно издание на „New Age Style - Enigmatic 12“.",
+    "question": "Наведи снимка од конкретно издание на „New Age Style - Enigmatic 12“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8288,7 +8288,7 @@
   },
   {
     "id": "question:9ffb3cfe67e259c1944e",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Je li jasno“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Je li jasno“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8344,7 +8344,7 @@
   },
   {
     "id": "question:a18ccf97d0d221545f96",
-    "question": "Според графот, наведи член на актерска екипа на екранско дело режирано од „Milos Pusic“.",
+    "question": "Наведи член на актерска екипа на екранско дело режирано од „Milos Pusic“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8430,7 +8430,7 @@
   },
   {
     "id": "question:a89e25f60b9533f761bf",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Exist Prime“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Exist Prime“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8486,7 +8486,7 @@
   },
   {
     "id": "question:b128bde63818bcfd8ef9",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Concert Suite from “The Nutcracker”: V. Trepak (Russian Dance). Molto vivace“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Concert Suite from “The Nutcracker”: V. Trepak (Russian Dance). Molto vivace“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8542,7 +8542,7 @@
   },
   {
     "id": "question:cae80fbb1305d82c01fa",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Monuments“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Monuments“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8598,7 +8598,7 @@
   },
   {
     "id": "question:d4db5b4bf547123ee806",
-    "question": "Според графот, наведи снимка од конкретно издание на „Religion & Sex“.",
+    "question": "Наведи снимка од конкретно издание на „Religion & Sex“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8744,7 +8744,7 @@
   },
   {
     "id": "question:d8e1df18a5d611954ce4",
-    "question": "Според графот, наведи снимка од конкретно издание на „Heart Of Goa V3“.",
+    "question": "Наведи снимка од конкретно издание на „Heart Of Goa V3“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8814,7 +8814,7 @@
   },
   {
     "id": "question:dcc7a6cc1e73a647dbd9",
-    "question": "Според графот, наведи снимка на дело за кое „Vlado Kreslin“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Vlado Kreslin“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8870,7 +8870,7 @@
   },
   {
     "id": "question:e041a792804b749bb5c1",
-    "question": "Според графот, наведи автор на текстот на делото изведено во снимката „Bioactive (MeHylo Remix)“.",
+    "question": "Наведи автор на текстот на делото изведено во снимката „Bioactive (MeHylo Remix)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -8926,7 +8926,7 @@
   },
   {
     "id": "question:e5c73ecd1050a4193357",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Journalist“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Journalist“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9002,7 +9002,7 @@
   },
   {
     "id": "question:e5dcce07b89d75fbd1a1",
-    "question": "Според графот, наведи снимка од конкретно издание на „Goa Culture XV“.",
+    "question": "Наведи снимка од конкретно издание на „Goa Culture XV“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9058,7 +9058,7 @@
   },
   {
     "id": "question:e6198e636ffac5352c20",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Me in You“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Me in You“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9114,7 +9114,7 @@
   },
   {
     "id": "question:e6df89b54175a9bc5fb0",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Beautiful Afternoon: Chillout Your Mind“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Beautiful Afternoon: Chillout Your Mind“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9170,7 +9170,7 @@
   },
   {
     "id": "question:e707dc048108e50d6e17",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Discover Music from the Balkans - with ARC Music“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Discover Music from the Balkans - with ARC Music“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9226,7 +9226,7 @@
   },
   {
     "id": "question:e72d60785715a9ca2235",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Tribute to Мiзар 1985-1991 Mizar - Свјат Dreams“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Tribute to Мiзар 1985-1991 Mizar - Свјат Dreams“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9282,7 +9282,7 @@
   },
   {
     "id": "question:e77e8f5e4cf19fb8e392",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Агуш Агушев“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Агуш Агушев“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9378,7 +9378,7 @@
   },
   {
     "id": "question:e80066ee47e8e95de7ce",
-    "question": "Според графот, наведи снимка од конкретно издание на „Kafana na Balkanu“.",
+    "question": "Наведи снимка од конкретно издание на „Kafana na Balkanu“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9442,7 +9442,7 @@
   },
   {
     "id": "question:eaf1b6c2741b9602fdaf",
-    "question": "Според графот, наведи снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
+    "question": "Наведи снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9498,7 +9498,7 @@
   },
   {
     "id": "question:ec1bf94b516920cd4f09",
-    "question": "Според графот, наведи снимка на дело за кое „Ангел Здравковски“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Ангел Здравковски“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9634,7 +9634,7 @@
   },
   {
     "id": "question:ecc87a4080d81e231cff",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Rhapsody on a Theme of Paganini, op. 43: Variation 10 - Poco marcato“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Rhapsody on a Theme of Paganini, op. 43: Variation 10 - Poco marcato“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9690,7 +9690,7 @@
   },
   {
     "id": "question:ecf49fa342904210a756",
-    "question": "Според графот, наведи артист од артистичкиот кредит на конкретно издание на „Electric Gypsyland 2“.",
+    "question": "Наведи артист од артистичкиот кредит на конкретно издание на „Electric Gypsyland 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9746,7 +9746,7 @@
   },
   {
     "id": "question:edadc53bee3eceaeeac2",
-    "question": "Според графот, наведи автор на музиката на делото изведено во снимката „Bioactive (MeHylo Remix)“.",
+    "question": "Наведи автор на музиката на делото изведено во снимката „Bioactive (MeHylo Remix)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9802,7 +9802,7 @@
   },
   {
     "id": "question:ee6542ca7a12bee24bd8",
-    "question": "Според графот, наведи снимка на дело за кое „Werner Richard Heymann“ е автор на музиката.",
+    "question": "Наведи снимка на дело за кое „Werner Richard Heymann“ е автор на музиката.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -9868,7 +9868,7 @@
   },
   {
     "id": "question:ef647ef213cd87c51194",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Zoran Radmilović“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Zoran Radmilović“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -10064,7 +10064,7 @@
   },
   {
     "id": "question:f18488b2156368f7da9b",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „Illusion“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „Illusion“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -10140,7 +10140,7 @@
   },
   {
     "id": "question:f1af7adfaa4a9f31e201",
-    "question": "Според графот, наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Elias Koteas“.",
+    "question": "Наведи друг член на актерска екипа кој е кредитиран во исто екранско дело со „Elias Koteas“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -10356,7 +10356,7 @@
   },
   {
     "id": "question:f3747bf22575de00117b",
-    "question": "Според графот, наведи снимка од конкретно издание на „Audio Elastique“.",
+    "question": "Наведи снимка од конкретно издание на „Audio Elastique“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -10422,7 +10422,7 @@
   },
   {
     "id": "question:f43904ccfb86dbe1a74b",
-    "question": "Според графот, наведи снимка од конкретно издание на „The Tale of Elegos“.",
+    "question": "Наведи снимка од конкретно издание на „The Tale of Elegos“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -10478,7 +10478,7 @@
   },
   {
     "id": "question:fcd7d8bf5edf806fe08b",
-    "question": "Според графот, наведи друго екранско дело со ист автор на музиката како „To Live on Love“.",
+    "question": "Наведи друго екранско дело со ист автор на музиката како „To Live on Love“.",
     "reference": {
       "structure": "chain",
       "fact_count": 2,
@@ -10544,7 +10544,7 @@
   },
   {
     "id": "question:0338a1f786073172775e",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Драган Бјелогрлиќ“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Драган Бјелогрлиќ“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -10783,7 +10783,7 @@
   },
   {
     "id": "question:0fd6926631f05585fdde",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Flow Three“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Flow Three“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -10846,7 +10846,7 @@
   },
   {
     "id": "question:11e5ccafa1ca461f80c7",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Shadow Enuin: At The Earth's Edge“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Shadow Enuin: At The Earth's Edge“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -10909,7 +10909,7 @@
   },
   {
     "id": "question:12aa0cd2fdeb92a830ad",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Balkanbeats, Volume 2“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Balkanbeats, Volume 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -10972,7 +10972,7 @@
   },
   {
     "id": "question:13c5801aa8c9ec2b2d85",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Shantel“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Shantel“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11035,7 +11035,7 @@
   },
   {
     "id": "question:15923a5a8c201b6b3392",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Mirror“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Mirror“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11109,7 +11109,7 @@
   },
   {
     "id": "question:1b8eda0101b841c2228e",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Mirror“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Mirror“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11172,7 +11172,7 @@
   },
   {
     "id": "question:1eb0e099ee18767f71f7",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „A World Of Music From New Note“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „A World Of Music From New Note“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11246,7 +11246,7 @@
   },
   {
     "id": "question:1f2550e81cc3f8f5506e",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Goa Culture XV“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Goa Culture XV“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11309,7 +11309,7 @@
   },
   {
     "id": "question:21043c3c5623b0d6e457",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Chamber and Solo Works for Strings and Horn“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Chamber and Solo Works for Strings and Horn“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11387,7 +11387,7 @@
   },
   {
     "id": "question:2976ffb510fb3fb6eeda",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело режирано од „Danilo Šerbedžija“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело режирано од „Danilo Šerbedžija“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11494,7 +11494,7 @@
   },
   {
     "id": "question:2a4e74d4f7dc98aed1c3",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11568,7 +11568,7 @@
   },
   {
     "id": "question:2acac53a3cc5d98973b7",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Če bi midva se kdaj srečala“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Če bi midva se kdaj srečala“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11668,7 +11668,7 @@
   },
   {
     "id": "question:380cc17dc11a0d91610b",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Electric Gypsyland 2“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Electric Gypsyland 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11742,7 +11742,7 @@
   },
   {
     "id": "question:3bb2134a89c6319ec787",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „MagiKali“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „MagiKali“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11816,7 +11816,7 @@
   },
   {
     "id": "question:4b83a38703bb0b49a046",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11879,7 +11879,7 @@
   },
   {
     "id": "question:4dbba7af915e9393f2bc",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ilko Stefanovski“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ilko Stefanovski“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -11997,7 +11997,7 @@
   },
   {
     "id": "question:4ea715a92c67a7b65b7a",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Best of Our Sets, Vol 08“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Best of Our Sets, Vol 08“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12071,7 +12071,7 @@
   },
   {
     "id": "question:4f158ceef33aea841824",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Uncharted, Volume II“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Uncharted, Volume II“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12150,7 +12150,7 @@
   },
   {
     "id": "question:4ff3bde8ff25cbc0e120",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Urban City Vibes Vol 1 (Urban Funk, Soul and Lounge Music)“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Urban City Vibes Vol 1 (Urban Funk, Soul and Lounge Music)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12213,7 +12213,7 @@
   },
   {
     "id": "question:50210cb359f3c1ba14e9",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Татјана Венчеловски“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Татјана Венчеловски“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12452,7 +12452,7 @@
   },
   {
     "id": "question:51ef18a625e0bac6b865",
-    "question": "Според графот, наведи артист со инструментален кредит на снимка во конкретно издание на „Piano Concertos 2 & 3“.",
+    "question": "Наведи артист со инструментален кредит на снимка во конкретно издание на „Piano Concertos 2 & 3“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12540,7 +12540,7 @@
   },
   {
     "id": "question:5cad1063140344b42c55",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Flow Three“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Flow Three“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12603,7 +12603,7 @@
   },
   {
     "id": "question:5f578ce9cd4781985b2a",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Adnan Kurtov“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Adnan Kurtov“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12809,7 +12809,7 @@
   },
   {
     "id": "question:6194447f8c04cdcbafe3",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Daniel Fischer“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Daniel Fischer“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -12927,7 +12927,7 @@
   },
   {
     "id": "question:620cf261c8f75cba7467",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Nebojša Bakočević“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Nebojša Bakočević“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13166,7 +13166,7 @@
   },
   {
     "id": "question:622b90e3d6dce8f15480",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Edin Karamazov“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Edin Karamazov“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13342,7 +13342,7 @@
   },
   {
     "id": "question:6396e4a7b1aa24a8d3cf",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Sound of My Voice“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Sound of My Voice“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13430,7 +13430,7 @@
   },
   {
     "id": "question:65f2c196eebb44e3460c",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Children of the Wind“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Children of the Wind“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13493,7 +13493,7 @@
   },
   {
     "id": "question:6bdde1978d0ac3c34eaf",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Sian“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Sian“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13577,7 +13577,7 @@
   },
   {
     "id": "question:6c1b8b9d8ca43734290c",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jackie Sawiris“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jackie Sawiris“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13640,7 +13640,7 @@
   },
   {
     "id": "question:74434fdf39830b8c759c",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Leftover Tracks“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Leftover Tracks“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13813,7 +13813,7 @@
   },
   {
     "id": "question:77f4d314e9b2d158fd6d",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Sybreed“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Sybreed“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13876,7 +13876,7 @@
   },
   {
     "id": "question:79f08f8dde895f2a1d40",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „One 4 Charlie“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „One 4 Charlie“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -13984,7 +13984,7 @@
   },
   {
     "id": "question:7a2d50bcdb2ad915be1e",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Charles Gounod“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Charles Gounod“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14102,7 +14102,7 @@
   },
   {
     "id": "question:8232a05ee50659af5a94",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Goa-Head, Volume 25“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Goa-Head, Volume 25“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14165,7 +14165,7 @@
   },
   {
     "id": "question:8efd431df3edea787d19",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jana Oľhová“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jana Oľhová“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14283,7 +14283,7 @@
   },
   {
     "id": "question:90b7810cd61d7f9deca5",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело режирано од „Vicko Ruić“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело режирано од „Vicko Ruić“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14522,7 +14522,7 @@
   },
   {
     "id": "question:966d7a9b0ceae6e45bf1",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Y.S.E. in the Box, Vol. 4“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Y.S.E. in the Box, Vol. 4“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14596,7 +14596,7 @@
   },
   {
     "id": "question:9d5125a59e5975365dcb",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Undergrounded“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Undergrounded“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14681,7 +14681,7 @@
   },
   {
     "id": "question:9de107b3ad8ea9254692",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „DJ Bim“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „DJ Bim“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14776,7 +14776,7 @@
   },
   {
     "id": "question:9f00e02895afd6cecade",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Vlado Kreslin“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Vlado Kreslin“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14892,7 +14892,7 @@
   },
   {
     "id": "question:a4fd9c05ffd983202439",
-    "question": "Според графот, наведи артист со вокален кредит на снимка во конкретно издание на „Platinum Collection“.",
+    "question": "Наведи артист со вокален кредит на снимка во конкретно издание на „Platinum Collection“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -14955,7 +14955,7 @@
   },
   {
     "id": "question:a94b9a686028fe0bf708",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Longbow“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Longbow“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15051,7 +15051,7 @@
   },
   {
     "id": "question:a95dc4805f3529a9e5bc",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Brian W. Cook“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Brian W. Cook“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15114,7 +15114,7 @@
   },
   {
     "id": "question:aaaa9c613895580b6c95",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Contagion, Volume 1“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Contagion, Volume 1“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15199,7 +15199,7 @@
   },
   {
     "id": "question:acdceec43fe3dcc4e8f8",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Trippy Sharks, Part I“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Trippy Sharks, Part I“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15262,7 +15262,7 @@
   },
   {
     "id": "question:b4ee17afe31ab8b4643b",
-    "question": "Според графот, наведи артист со инструментален кредит на снимка во конкретно издание на „Chamber and Solo Works for Strings and Horn“.",
+    "question": "Наведи артист со инструментален кредит на снимка во конкретно издание на „Chamber and Solo Works for Strings and Horn“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15366,7 +15366,7 @@
   },
   {
     "id": "question:ba876411b33dd4a25b72",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Balkanbeats, Volume 2“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Balkanbeats, Volume 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15429,7 +15429,7 @@
   },
   {
     "id": "question:bd37a0692a88a096b79e",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „La Piovra“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „La Piovra“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15492,7 +15492,7 @@
   },
   {
     "id": "question:bdf46bad946734ac6f3e",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Selection 2011“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Selection 2011“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15566,7 +15566,7 @@
   },
   {
     "id": "question:cb7eb39edf1c549ba934",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Sonic Seducer: Cold Hands Seduction, Volume 90“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Sonic Seducer: Cold Hands Seduction, Volume 90“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15629,7 +15629,7 @@
   },
   {
     "id": "question:ce48a85f1c0fa44b7cdb",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „Crop Circles Students“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „Crop Circles Students“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15692,7 +15692,7 @@
   },
   {
     "id": "question:cf34fed7ed76198af6af",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Esma Queen of the Gypsies: Macedonian Songs“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Esma Queen of the Gypsies: Macedonian Songs“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15755,7 +15755,7 @@
   },
   {
     "id": "question:d0ca3a008c6c10f5196c",
-    "question": "Според графот, наведи артист со инструментален кредит на снимка во конкретно издание на „Images“.",
+    "question": "Наведи артист со инструментален кредит на снимка во конкретно издание на „Images“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15878,7 +15878,7 @@
   },
   {
     "id": "question:e8de93845fe860073604",
-    "question": "Според графот, наведи артист од артистичкиот кредит на снимка во конкретно издание на „World of Gypsies, Volume 2“.",
+    "question": "Наведи артист од артистичкиот кредит на снимка во конкретно издание на „World of Gypsies, Volume 2“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -15952,7 +15952,7 @@
   },
   {
     "id": "question:eb213da25f1d948f3944",
-    "question": "Според графот, наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Pavel Barták“.",
+    "question": "Наведи музичко издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Pavel Barták“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -16026,7 +16026,7 @@
   },
   {
     "id": "question:ed89bb3f19d580708caa",
-    "question": "Според графот, наведи продуцент на снимка од конкретно издание на „Dimensional Shifting“.",
+    "question": "Наведи продуцент на снимка од конкретно издание на „Dimensional Shifting“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -16133,7 +16133,7 @@
   },
   {
     "id": "question:f9840cd64f1fc3695c25",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание што го наведува „Jensson“ во својот артистички кредит.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание што го наведува „Jensson“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -16207,7 +16207,7 @@
   },
   {
     "id": "question:fe7ac41cf9e23596bac8",
-    "question": "Според графот, наведи музичко дело изведено во снимка од конкретно издание на „Selection 2011“.",
+    "question": "Наведи музичко дело изведено во снимка од конкретно издание на „Selection 2011“.",
     "reference": {
       "structure": "chain",
       "fact_count": 3,
@@ -16270,7 +16270,7 @@
   },
   {
     "id": "question:016e1e58e8d53d825dc7",
-    "question": "Според графот, наведи снимка од издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за „Очи широко затворени“.",
+    "question": "Наведи снимка од издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за „Очи широко затворени“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -16436,7 +16436,7 @@
   },
   {
     "id": "question:0534a2ed7969ea5dcc09",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Francis Poulenc“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Francis Poulenc“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -16626,7 +16626,7 @@
   },
   {
     "id": "question:0c4a31f42e9a6d4260c8",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Peter Sheppard Skærved“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Peter Sheppard Skærved“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -16714,7 +16714,7 @@
   },
   {
     "id": "question:1832e45be879ef5c936f",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Karol Šimon“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Karol Šimon“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -16868,7 +16868,7 @@
   },
   {
     "id": "question:1e0520b36178115d78a3",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Milan Kňažko“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Milan Kňažko“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -16950,7 +16950,7 @@
   },
   {
     "id": "question:1e29e9c27a55932b5893",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „Selection 2011“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „Selection 2011“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -17032,7 +17032,7 @@
   },
   {
     "id": "question:1e36d0769f2ba4323917",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Mikel Salas“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Mikel Salas“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -17180,7 +17180,7 @@
   },
   {
     "id": "question:1e7349e329b5d66c1357",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ilko Stefanovski“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ilko Stefanovski“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -17334,7 +17334,7 @@
   },
   {
     "id": "question:2c3a551f3788eabec43a",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Johannes Mössinger“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Johannes Mössinger“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -17590,7 +17590,7 @@
   },
   {
     "id": "question:387a826eb7ab2d91e8d3",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Ljupka Hadžigeorgieva“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Ljupka Hadžigeorgieva“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -18056,7 +18056,7 @@
   },
   {
     "id": "question:38d99dc456daee88f325",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Pavel Barták“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Pavel Barták“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -18138,7 +18138,7 @@
   },
   {
     "id": "question:3df5c859213ac2e4b74b",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Емил Рубен“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Емил Рубен“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -18364,7 +18364,7 @@
   },
   {
     "id": "question:3e69191289c6b14f3fc9",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Various Artists“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Various Artists“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -18596,7 +18596,7 @@
   },
   {
     "id": "question:3fe0a6c84f45252819cc",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Adnan Kurtov“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Adnan Kurtov“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -18762,7 +18762,7 @@
   },
   {
     "id": "question:45be88ccabbcb9ba575e",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Simeon Atanasov“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Simeon Atanasov“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -18850,7 +18850,7 @@
   },
   {
     "id": "question:486b8e5b7736d3319401",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Edin Karamazov“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Edin Karamazov“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -19016,7 +19016,7 @@
   },
   {
     "id": "question:495992e7cfbc2a1b8bee",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Кирил Џајковски“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Кирил Џајковски“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -19644,7 +19644,7 @@
   },
   {
     "id": "question:49a2381cb208cd1f7cd1",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „20 Years Universo Paralello: The Compilation“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -19726,7 +19726,7 @@
   },
   {
     "id": "question:505d2001243b708e57cf",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Ангел Здравковски“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Ангел Здравковски“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -19910,7 +19910,7 @@
   },
   {
     "id": "question:5af32e44e620135d2a8d",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „Piano Concertos 2 & 3“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „Piano Concertos 2 & 3“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -20010,7 +20010,7 @@
   },
   {
     "id": "question:6b0519fc4c1ad28ed2dd",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание на „From Another World: A Tribute to Bob Dylan“.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание на „From Another World: A Tribute to Bob Dylan“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -20080,7 +20080,7 @@
   },
   {
     "id": "question:6b1e9a9d6cf6a0a39c41",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Vlado Kreslin“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Vlado Kreslin“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -20480,7 +20480,7 @@
   },
   {
     "id": "question:6c87227a6c907544e847",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание на „Če bi midva se kdaj srečala“.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание на „Če bi midva se kdaj srečala“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -20556,7 +20556,7 @@
   },
   {
     "id": "question:78262beb4de6d4013bb4",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Jensson“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Jensson“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -20656,7 +20656,7 @@
   },
   {
     "id": "question:8053fc7e30dff1e149ee",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Kirsten Agresta Copely“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Kirsten Agresta Copely“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -20726,7 +20726,7 @@
   },
   {
     "id": "question:83e7cb398491ff6ad13c",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Egorythmia“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Egorythmia“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -20916,7 +20916,7 @@
   },
   {
     "id": "question:8613b68bd624da950deb",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Longbow“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Longbow“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21004,7 +21004,7 @@
   },
   {
     "id": "question:87e2b2338c92afe2d66d",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Longbow“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Longbow“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21122,7 +21122,7 @@
   },
   {
     "id": "question:8b1dff1b7ac3e84746b4",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Peter Zierer“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Peter Zierer“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21300,7 +21300,7 @@
   },
   {
     "id": "question:8c9e5771b37c33f67f89",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Кирил Џајковски“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Кирил Џајковски“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21376,7 +21376,7 @@
   },
   {
     "id": "question:8d226ac47288c2732e68",
-    "question": "Според графот, наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Werner Richard Heymann“.",
+    "question": "Наведи албум или друга група изданија чие конкретно издание содржи снимка на дело со музика од „Werner Richard Heymann“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21464,7 +21464,7 @@
   },
   {
     "id": "question:96cbc03c7add14d02802",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Кирил Џајковски“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Кирил Џајковски“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21576,7 +21576,7 @@
   },
   {
     "id": "question:9785b881df3ba9f8e76d",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Antonín Stříbrný“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Antonín Stříbrný“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21658,7 +21658,7 @@
   },
   {
     "id": "question:994687dad6faa398dc84",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Олег Кондратенко“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Олег Кондратенко“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21782,7 +21782,7 @@
   },
   {
     "id": "question:9cad88a08f3b08571134",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „Images“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „Images“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21924,7 +21924,7 @@
   },
   {
     "id": "question:9e69cbe863670380965e",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание на „Esma Queen of the Gypsies: Macedonian Songs“.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание на „Esma Queen of the Gypsies: Macedonian Songs“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -21994,7 +21994,7 @@
   },
   {
     "id": "question:a4dac352fb29e99c2217",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело режирано од „Danilo Šerbedžija“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело режирано од „Danilo Šerbedžija“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22112,7 +22112,7 @@
   },
   {
     "id": "question:a66296c3e0196d11e42b",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Peter Sheppard Skærved“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Peter Sheppard Skærved“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22200,7 +22200,7 @@
   },
   {
     "id": "question:a6a4560ad59759461aac",
-    "question": "Според графот, наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Peter Sheppard Skærved“ во својот артистички кредит.",
+    "question": "Наведи друг артист со инструментален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Peter Sheppard Skærved“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22288,7 +22288,7 @@
   },
   {
     "id": "question:a6e728d0325882383ef6",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jana Oľhová“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jana Oľhová“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22454,7 +22454,7 @@
   },
   {
     "id": "question:ad28b00823ad4b2e6320",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание на „Execution Of Fallacy“.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание на „Execution Of Fallacy“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22524,7 +22524,7 @@
   },
   {
     "id": "question:b14271c4793dea0ede5a",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Sybreed“ во својот артистички кредит.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание што го наведува „Sybreed“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22594,7 +22594,7 @@
   },
   {
     "id": "question:b5efe1021b29554aa79f",
-    "question": "Според графот, наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ilko Stefanovski“.",
+    "question": "Наведи албум или друга група изданија со конкретно издание во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ilko Stefanovski“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22760,7 +22760,7 @@
   },
   {
     "id": "question:b67bc2459dd166603863",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Paolo Fresu“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Paolo Fresu“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22878,7 +22878,7 @@
   },
   {
     "id": "question:b6b97581236e985cb79a",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Sybreed“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Sybreed“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -22948,7 +22948,7 @@
   },
   {
     "id": "question:c2342023c399681b9723",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Embryotomy“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Embryotomy“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23018,7 +23018,7 @@
   },
   {
     "id": "question:c4130fe7d179559054c3",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Disease“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Disease“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23106,7 +23106,7 @@
   },
   {
     "id": "question:cb81378c85bb3f21a1a4",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Сара Климоска“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Сара Климоска“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23260,7 +23260,7 @@
   },
   {
     "id": "question:cf4ca70edd09ad1a30a5",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Цане Николовски“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Цане Николовски“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23444,7 +23444,7 @@
   },
   {
     "id": "question:d1640b1cddc8a19c143d",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание на „Legends of Gypsy Music From Macedonia“.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание на „Legends of Gypsy Music From Macedonia“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23514,7 +23514,7 @@
   },
   {
     "id": "question:d447256618959c9ac339",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „Platinum Collection“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „Platinum Collection“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23584,7 +23584,7 @@
   },
   {
     "id": "question:d4e1a1fd1f5e02d4b448",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jackie Sawiris“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Jackie Sawiris“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23654,7 +23654,7 @@
   },
   {
     "id": "question:dc294deaee0383412f1a",
-    "question": "Според графот, наведи друг артист со вокален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Adnan Kurtov“ во својот артистички кредит.",
+    "question": "Наведи друг артист со вокален кредит на снимка во конкретно издание на албум или друга група изданија што го наведува „Adnan Kurtov“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23820,7 +23820,7 @@
   },
   {
     "id": "question:dfa459f901a1a04ecbd7",
-    "question": "Според графот, наведи автор на музиката на дело изведено во снимка од конкретно издание на „Goa-Head, Volume 25“.",
+    "question": "Наведи автор на музиката на дело изведено во снимка од конкретно издание на „Goa-Head, Volume 25“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -23890,7 +23890,7 @@
   },
   {
     "id": "question:dfffea87ae5f5bc6414b",
-    "question": "Според графот, наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Carly Lake“ во својот артистички кредит.",
+    "question": "Наведи друг артист од кредитот на снимка во конкретно издание на албум или друга група изданија што го наведува „Carly Lake“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -24008,7 +24008,7 @@
   },
   {
     "id": "question:e119cbc26dfa72b74bb0",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание на „Platinum Collection“.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание на „Platinum Collection“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -24078,7 +24078,7 @@
   },
   {
     "id": "question:ee27144987c51c9335e9",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Vlado Kreslin“ во својот артистички кредит.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание што го наведува „Vlado Kreslin“ во својот артистички кредит.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -24166,7 +24166,7 @@
   },
   {
     "id": "question:f1c64749c65a20ef3af1",
-    "question": "Според графот, наведи автор на текстот на дело изведено во снимка од конкретно издание на „Anthology of Macedonian Folk Song, Vol. 1“.",
+    "question": "Наведи автор на текстот на дело изведено во снимка од конкретно издание на „Anthology of Macedonian Folk Song, Vol. 1“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -24236,7 +24236,7 @@
   },
   {
     "id": "question:f3a17170c986a6caf47b",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ratka Radmanovic“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Ratka Radmanovic“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -24438,7 +24438,7 @@
   },
   {
     "id": "question:fb7a126f7077fc330464",
-    "question": "Според графот, наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Antonín Stříbrný“.",
+    "question": "Наведи конкретно издание на албум или друга група изданија во чиј артистички кредит е автор на музиката за екранско дело во кое е кредитиран „Antonín Stříbrný“.",
     "reference": {
       "structure": "chain",
       "fact_count": 4,
@@ -24520,7 +24520,7 @@
   },
   {
     "id": "question:1acc700896a83a70ac90",
-    "question": "Според графот, наведи заеднички режисер за „Македонскиот дел од пеколот“ и „Бановиќ Страхиња (филм од 1981)“.",
+    "question": "Наведи заеднички режисер за „Македонскиот дел од пеколот“ и „Бановиќ Страхиња (филм од 1981)“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24572,7 +24572,7 @@
   },
   {
     "id": "question:1dffbc0197ee4915c574",
-    "question": "Според графот, наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: I.“ и „Sonata for Violin and Continuo in A major, RV 29: II.“.",
+    "question": "Наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: I.“ и „Sonata for Violin and Continuo in A major, RV 29: II.“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24624,7 +24624,7 @@
   },
   {
     "id": "question:26b9b6077536de7cba35",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Македонскиот дел од пеколот“ и „Уна (филм)“.",
+    "question": "Наведи заеднички член на актерската екипа за „Македонскиот дел од пеколот“ и „Уна (филм)“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24676,7 +24676,7 @@
   },
   {
     "id": "question:31c66dcab410437b5c22",
-    "question": "Според графот, наведи заеднички режисер за „Red Boogie“ и „About the Art of Love or a Film With 14441 Frames“.",
+    "question": "Наведи заеднички режисер за „Red Boogie“ и „About the Art of Love or a Film With 14441 Frames“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24728,7 +24728,7 @@
   },
   {
     "id": "question:379d09068c02850e7488",
-    "question": "Според графот, наведи заеднички артист со инструментален кредит за „Violin Sonata No. 2 in G Major, Op. 13: II. Allegretto tranquillo“ и „Sonata for Violin and Piano no. 2 in G major, op. 13: I. Lento doloroso - Allegro vivace“.",
+    "question": "Наведи заеднички артист со инструментален кредит за „Violin Sonata No. 2 in G Major, Op. 13: II. Allegretto tranquillo“ и „Sonata for Violin and Piano no. 2 in G major, op. 13: I. Lento doloroso - Allegro vivace“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24790,7 +24790,7 @@
   },
   {
     "id": "question:5334e98b2563037049e1",
-    "question": "Според графот, наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: I.“ и „Sonata for Violin and Continuo in F major, RV 19: III.“.",
+    "question": "Наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: I.“ и „Sonata for Violin and Continuo in F major, RV 19: III.“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24842,7 +24842,7 @@
   },
   {
     "id": "question:583eca91e502c52e1424",
-    "question": "Според графот, наведи заеднички автор на музиката за „Roméo et Juliette : Acte III. « Allons ! tu ne me connais pas, Tybalt » (Roméo, Tybalt, Mercutio, Chœur, Stéphano, Benvolio, Pâris, Grégorio)“ и „Roméo et Juliette : Acte III. « Quelle rage ! Vertudieu ! » (Chœur, Mercutio, Tybalt, Roméo)“.",
+    "question": "Наведи заеднички автор на музиката за „Roméo et Juliette : Acte III. « Allons ! tu ne me connais pas, Tybalt » (Roméo, Tybalt, Mercutio, Chœur, Stéphano, Benvolio, Pâris, Grégorio)“ и „Roméo et Juliette : Acte III. « Quelle rage ! Vertudieu ! » (Chœur, Mercutio, Tybalt, Roméo)“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24894,7 +24894,7 @@
   },
   {
     "id": "question:588b92e79846b87cbb45",
-    "question": "Според графот, наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: III.“ и „Sonata for Violin and Continuo in C major, RV 2: II.“.",
+    "question": "Наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: III.“ и „Sonata for Violin and Continuo in C major, RV 2: II.“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -24946,7 +24946,7 @@
   },
   {
     "id": "question:5df6bc31e4219d5ede29",
-    "question": "Според графот, наведи заеднички артист со инструментален кредит за „Sonata for Violin & Basso Continuo in G major, RV 25: (Andante)“ и „Sonata for Violin & Basso Continuo in G major, RV 25: Grave“.",
+    "question": "Наведи заеднички артист со инструментален кредит за „Sonata for Violin & Basso Continuo in G major, RV 25: (Andante)“ и „Sonata for Violin & Basso Continuo in G major, RV 25: Grave“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25008,7 +25008,7 @@
   },
   {
     "id": "question:5eefedeee74aeb9ef132",
-    "question": "Според графот, наведи заеднички режисер за „Мирно лето“ и „Изгубљени син“.",
+    "question": "Наведи заеднички режисер за „Мирно лето“ и „Изгубљени син“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25060,7 +25060,7 @@
   },
   {
     "id": "question:5f3b819ba51b75a84517",
-    "question": "Според графот, наведи заеднички автор на музиката за „Бановиќ Страхиња (филм од 1981)“ и „Journalist“.",
+    "question": "Наведи заеднички автор на музиката за „Бановиќ Страхиња (филм од 1981)“ и „Journalist“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25112,7 +25112,7 @@
   },
   {
     "id": "question:602d4777616524990227",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Очи широко затворени“ и „The Elder Son“.",
+    "question": "Наведи заеднички член на актерската екипа за „Очи широко затворени“ и „The Elder Son“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25174,7 +25174,7 @@
   },
   {
     "id": "question:6daacd244ad8d747edb6",
-    "question": "Според графот, наведи заеднички автор на музиката за „Gravitation“ и „Illusion“.",
+    "question": "Наведи заеднички автор на музиката за „Gravitation“ и „Illusion“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25226,7 +25226,7 @@
   },
   {
     "id": "question:888a64024bc1a45f1893",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Poznajete li Pavla Pleša?“ и „Човек од светот“.",
+    "question": "Наведи заеднички член на актерската екипа за „Poznajete li Pavla Pleša?“ и „Човек од светот“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25288,7 +25288,7 @@
   },
   {
     "id": "question:8c829187bc573b9554da",
-    "question": "Според графот, наведи заеднички режисер за „Панкот не е мртов“ и „Година на мајмунот“.",
+    "question": "Наведи заеднички режисер за „Панкот не е мртов“ и „Година на мајмунот“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25340,7 +25340,7 @@
   },
   {
     "id": "question:9b52df566e4b5fa141bb",
-    "question": "Според графот, наведи заеднички автор на музиката за „Je li jasno“ и „Дом за бесење“.",
+    "question": "Наведи заеднички автор на музиката за „Je li jasno“ и „Дом за бесење“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25392,7 +25392,7 @@
   },
   {
     "id": "question:a6010cd42b39bd37f128",
-    "question": "Според графот, наведи заеднички режисер за „Nocturno“ и „Gravitation“.",
+    "question": "Наведи заеднички режисер за „Nocturno“ и „Gravitation“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25444,7 +25444,7 @@
   },
   {
     "id": "question:aea1a6a14154a57671c8",
-    "question": "Според графот, наведи заеднички режисер за „I Miss Sonja Henie“ и „About the Art of Love or a Film With 14441 Frames“.",
+    "question": "Наведи заеднички режисер за „I Miss Sonja Henie“ и „About the Art of Love or a Film With 14441 Frames“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25496,7 +25496,7 @@
   },
   {
     "id": "question:af0946d61cd515a6176a",
-    "question": "Според графот, наведи заеднички артист со инструментален кредит за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“ и „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
+    "question": "Наведи заеднички артист со инструментален кредит за „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“ и „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25558,7 +25558,7 @@
   },
   {
     "id": "question:b42fdacce60f3d2edbb4",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Македонскиот дел од пеколот“ и „Poznajete li Pavla Pleša?“.",
+    "question": "Наведи заеднички член на актерската екипа за „Македонскиот дел од пеколот“ и „Poznajete li Pavla Pleša?“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25610,7 +25610,7 @@
   },
   {
     "id": "question:c6ee4221bd29d36f02b8",
-    "question": "Според графот, наведи заеднички артист со инструментален кредит за „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“ и „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
+    "question": "Наведи заеднички артист со инструментален кредит за „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“ и „Concerto for Two Keyboards in C minor, BWV 1060: I. Allegro“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25672,7 +25672,7 @@
   },
   {
     "id": "question:d1394d39e67c23724c20",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Nocturno“ и „Човек од светот“.",
+    "question": "Наведи заеднички член на актерската екипа за „Nocturno“ и „Човек од светот“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25724,7 +25724,7 @@
   },
   {
     "id": "question:d4bb672de1950bd46244",
-    "question": "Според графот, наведи заеднички режисер за „Red Boogie“ и „I Miss Sonja Henie“.",
+    "question": "Наведи заеднички режисер за „Red Boogie“ и „I Miss Sonja Henie“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25776,7 +25776,7 @@
   },
   {
     "id": "question:dd9fe13ddf99832332b5",
-    "question": "Според графот, наведи заеднички артист со инструментален кредит за „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“ и „Sonata for Violin & Basso Continuo in G major, RV 25: (Andante)“.",
+    "question": "Наведи заеднички артист со инструментален кредит за „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“ и „Sonata for Violin & Basso Continuo in G major, RV 25: (Andante)“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25838,7 +25838,7 @@
   },
   {
     "id": "question:de6dc80748f9918c82fa",
-    "question": "Според графот, наведи заеднички режисер за „Half-Sister“ и „Spare Parts“.",
+    "question": "Наведи заеднички режисер за „Half-Sister“ и „Spare Parts“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25890,7 +25890,7 @@
   },
   {
     "id": "question:e49476c6e49e476cf1f2",
-    "question": "Според графот, наведи заеднички член на актерската екипа за „Dobro ustimani mrtvaci“ и „Je li jasno“.",
+    "question": "Наведи заеднички член на актерската екипа за „Dobro ustimani mrtvaci“ и „Je li jasno“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25942,7 +25942,7 @@
   },
   {
     "id": "question:e77499351747fb30fc11",
-    "question": "Според графот, наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: II.“ и „Sonata for Violin and Continuo in C major, RV 2: II.“.",
+    "question": "Наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: II.“ и „Sonata for Violin and Continuo in C major, RV 2: II.“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -25994,7 +25994,7 @@
   },
   {
     "id": "question:e80a058d17f915db47f0",
-    "question": "Според графот, наведи заеднички артист со инструментален кредит за „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“ и „Sonata for Violin & Basso Continuo in G major, RV 25: Grave“.",
+    "question": "Наведи заеднички артист со инструментален кредит за „Sonata for Violin & Basso Continuo in G major, RV 25: Allegro“ и „Sonata for Violin & Basso Continuo in G major, RV 25: Grave“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -26056,7 +26056,7 @@
   },
   {
     "id": "question:fded3cc04315a94cf8b0",
-    "question": "Според графот, наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: III.“ и „Sonata for Violin and Continuo in A major, RV 29: II.“.",
+    "question": "Наведи заеднички автор на музиката за „Sonata for Violin and Continuo in A major, RV 29: III.“ и „Sonata for Violin and Continuo in A major, RV 29: II.“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -26108,7 +26108,7 @@
   },
   {
     "id": "question:ffff6b12053ab619df97",
-    "question": "Според графот, наведи заеднички артист со инструментален кредит за „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“ и „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
+    "question": "Наведи заеднички артист со инструментален кредит за „Sonatina \"Gottes Zeit ist die allerbeste Zeit\" BWV 106 (arr. György Kurtag)“ и „Concerto for Two Keyboards in C minor, BWV 1060: II. Largo ovvero adagio“.",
     "reference": {
       "structure": "branching",
       "fact_count": 2,
@@ -26170,7 +26170,7 @@
   },
   {
     "id": "question:154a1acb5347ae2ffbf5",
-    "question": "Само според овој граф, наведи автор на аранжманот за „Mojlo Chindilo“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на аранжманот за „Mojlo Chindilo“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26209,7 +26209,7 @@
   },
   {
     "id": "question:270443913b814fe07642",
-    "question": "Само според овој граф, наведи автор на текстот за „Gymnopédies #1 - Universe“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на текстот за „Gymnopédies #1 - Universe“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26248,7 +26248,7 @@
   },
   {
     "id": "question:2ab9b39dc322fc9306d0",
-    "question": "Само според овој граф, наведи автор на музиката за „Од утро до вечер“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на музиката за „Од утро до вечер“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26287,7 +26287,7 @@
   },
   {
     "id": "question:49819ca80ef7c8f96935",
-    "question": "Само според овој граф, наведи артист со инструментален кредит за „Just Go“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со инструментален кредит за „Just Go“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26326,7 +26326,7 @@
   },
   {
     "id": "question:57f9e20177c6b2664e88",
-    "question": "Само според овој граф, наведи артист со вокален кредит за „Za Tebe, Zemljo Moja“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со вокален кредит за „Za Tebe, Zemljo Moja“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26365,7 +26365,7 @@
   },
   {
     "id": "question:5b689e4e1f1823c60bb0",
-    "question": "Само според овој граф, наведи автор на музиката за „Давид, Голијат и петел (филм)“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на музиката за „Давид, Голијат и петел (филм)“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26404,7 +26404,7 @@
   },
   {
     "id": "question:652c2fae02875442bcfe",
-    "question": "Само според овој граф, наведи артист со инструментален кредит за „Under Funeral Moon“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со инструментален кредит за „Under Funeral Moon“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26443,7 +26443,7 @@
   },
   {
     "id": "question:796d242098637a8e4abf",
-    "question": "Само според овој граф, наведи автор на музиката за „Concerto for Violin & Oboe in C minor, BWV 1060R: II. Adagio“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на музиката за „Concerto for Violin & Oboe in C minor, BWV 1060R: II. Adagio“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26482,7 +26482,7 @@
   },
   {
     "id": "question:835387fa064ff686453e",
-    "question": "Само според овој граф, наведи автор на текстот за „Konzert für Violine und Orchester D-Dur, op. 77: I. Allegro non troppo“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на текстот за „Konzert für Violine und Orchester D-Dur, op. 77: I. Allegro non troppo“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26521,7 +26521,7 @@
   },
   {
     "id": "question:83c32b29b165deb494b2",
-    "question": "Само според овој граф, наведи автор на аранжманот за „Vuj, Vuj“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на аранжманот за „Vuj, Vuj“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26560,7 +26560,7 @@
   },
   {
     "id": "question:a61cc433cebc85aaf7ab",
-    "question": "Само според овој граф, наведи артист со вокален кредит за „Supporters Of Euthanasia“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со вокален кредит за „Supporters Of Euthanasia“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26599,7 +26599,7 @@
   },
   {
     "id": "question:c26a3235a0be0e4bdab0",
-    "question": "Само според овој граф, наведи автор на музиката за „Панкот не е мртов“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на музиката за „Панкот не е мртов“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26638,7 +26638,7 @@
   },
   {
     "id": "question:d16588e07a305f62950b",
-    "question": "Само според овој граф, наведи автор на аранжманот за „Signals“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на аранжманот за „Signals“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26677,7 +26677,7 @@
   },
   {
     "id": "question:e4b3eb2b166d30cad127",
-    "question": "Само според овој граф, наведи автор на музиката за „THE WORLD REVOLVING“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на музиката за „THE WORLD REVOLVING“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,
@@ -26716,7 +26716,7 @@
   },
   {
     "id": "question:e734887632697a014d50",
-    "question": "Само според овој граф, наведи автор на музиката за „Bright Shining as the Sun“, или кажи дека нема доволно докази.",
+    "question": "Наведи автор на музиката за „Bright Shining as the Sun“.",
     "reference": {
       "structure": "chain",
       "fact_count": 0,

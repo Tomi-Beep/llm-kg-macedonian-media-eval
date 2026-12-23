@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=mk-kg-v2
+#SBATCH --job-name=mk-kg-v3
 #SBATCH --partition=openlab-queue
 #SBATCH --gres=gpu:standard:1
 #SBATCH --ntasks=1

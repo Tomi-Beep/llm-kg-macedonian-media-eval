@@ -16,6 +16,10 @@ with open(results_path, encoding="utf-8") as file:
 # Use the graph and references saved with this run.
 catalogue = run["graph_snapshot"]["nodes"]
 questions = {question["id"]: question for question in run["questions_snapshot"]}
+connections = set()
+for edge in run["graph_snapshot"]["edges"]:
+    connections.add((edge["from"], edge["relation"], "out"))
+    connections.add((edge["to"], edge["relation"], "in"))
 
 
 def normalized_name(name):
@@ -119,12 +123,15 @@ for result in run["results"]:
 
     empty_lookups = 0
     repeated_expansions = 0
+    opposite_direction_lookups = 0
+    checked_absence = False
+    remaining_pages = {}
     seen_requests = []
     navigation_actions = 0
     for event in result["trace"]:
         action = event["action"]
         outcome = event.get("result", {})
-        if "round" in event and (not isinstance(action, dict) or action.get("action") != "finish"):
+        if "round" in event and (not isinstance(action, dict) or action.get("action") not in ["finish", "stop"]):
             navigation_actions += 1
         if action == "expand":
             action = event
@@ -135,8 +142,18 @@ for result in run["results"]:
         if request in seen_requests:
             repeated_expansions += 1
         seen_requests.append(request)
+        entity, relation, direction, offset = request
+        key = (entity, relation, direction)
+        remaining_pages[key] = outcome.get("next_offset")
         if not outcome["edges"]:
             empty_lookups += 1
+            opposite = (entity, relation, "in" if direction == "out" else "out")
+            if key not in connections and opposite in connections:
+                opposite_direction_lookups += 1
+            if (not answerable and method != "question_only" and len(reference["query"]["steps"]) == 1
+                    and entity in reference["starts"] and [relation, direction] == reference["query"]["steps"][0]
+                    and offset == 0 and key not in connections):
+                checked_absence = True
 
     metrics = result["metrics"]
     metrics.update({
@@ -152,8 +169,16 @@ for result in run["results"]:
         "technical_failure": technical_failure,
         "invalid_plan": result.get("plan_valid") is False or result["stop_reason"] == "invalid_plan",
         "empty_plan": result.get("plan_valid") is True and result.get("planned_paths") == 0,
+        "nonempty_plan": result.get("plan_valid") is True and result.get("planned_paths", 0) > 0,
+        "plan_missing_start": result.get("plan_missing_start", False),
         "empty_lookups": empty_lookups,
         "repeated_expansions": repeated_expansions,
+        "opposite_direction_lookups": opposite_direction_lookups,
+        "unread_lookup_pages": sum(value is not None for value in remaining_pages.values()),
+        "retrieval_limit_reached": result.get("retrieval_limit_reached", False),
+        "false_abstention": answerable and valid_final and final["status"] == "insufficient_evidence" and not technical_failure,
+        "checked_absence": checked_absence,
+        "supported_abstention": checked_absence and answer_correct,
         "unavailable_citations": unavailable_citations,
         "navigation_actions": navigation_actions,
     })
@@ -167,6 +192,8 @@ summary = {}
 for result in run["results"]:
     reference = questions[result["question_id"]]["reference"]
     condition = result["method"] + " / " + str(result["budget"])
+    if run.get("diagnostic"):
+        condition += " / " + result["variant"]
     groups = [condition + " / all", condition + " / " + reference["structure"] + " / " + str(reference["fact_count"]) + " facts"]
     metrics = result["metrics"]
     for group in groups:
@@ -177,6 +204,9 @@ for result in run["results"]:
                 "unresolved_names": 0, "technical_failures": 0, "invalid_finals": 0,
                 "initial_candidates_complete": 0, "initial_start_correct": 0,
                 "invalid_plans": 0, "empty_plans": 0, "budget_exhausted": 0, "invalid_actions": 0,
+                "nonempty_plans": 0, "plans_missing_start": 0, "opposite_direction_lookups": 0,
+                "unread_lookup_pages": 0, "retrieval_limited_trials": 0, "false_abstentions": 0,
+                "checked_absences": 0, "supported_abstentions": 0,
                 "empty_lookups": 0, "repeated_expansions": 0, "unavailable_citations": 0, "navigation_actions": 0,
                 "model_calls": 0, "input_tokens": 0, "output_tokens": 0, "seconds": 0,
                 "executed_model_calls": 0, "executed_input_tokens": 0, "executed_output_tokens": 0, "executed_seconds": 0,
@@ -209,10 +239,16 @@ for result in run["results"]:
             row["invalid_plans"] += 1
         if metrics["empty_plan"]:
             row["empty_plans"] += 1
+        row["nonempty_plans"] += metrics["nonempty_plan"]
+        row["plans_missing_start"] += metrics["plan_missing_start"]
+        row["retrieval_limited_trials"] += metrics["retrieval_limit_reached"]
+        row["false_abstentions"] += metrics["false_abstention"]
+        row["checked_absences"] += metrics["checked_absence"]
+        row["supported_abstentions"] += metrics["supported_abstention"]
         if result["budget_exhausted"]:
             row["budget_exhausted"] += 1
         row["invalid_actions"] += result["invalid_actions"]
-        for key in ["empty_lookups", "repeated_expansions", "unavailable_citations", "navigation_actions",
+        for key in ["empty_lookups", "repeated_expansions", "opposite_direction_lookups", "unread_lookup_pages", "unavailable_citations", "navigation_actions",
                     "model_calls", "input_tokens", "output_tokens", "seconds",
                     "executed_model_calls", "executed_input_tokens", "executed_output_tokens", "executed_seconds"]:
             row[key] += metrics[key]
@@ -234,7 +270,7 @@ for group, row in summary.items():
 
 # Compare iterative and review on the same questions with equal logical call counts.
 paired = {}
-for budget in run["budgets"]:
+for budget in ([] if run.get("diagnostic") else run["budgets"]):
     row = {"questions": 0, "matched_calls": 0, "matched_answerable": 0, "iterative_correct": 0, "review_correct": 0,
            "iterative_answerable_correct": 0, "review_answerable_correct": 0,
            "iterative_supported": 0, "review_supported": 0, "shared_planned_evidence": 0, "shared_planned_draft": 0}
@@ -272,7 +308,7 @@ for budget in run["budgets"]:
     paired[str(budget)] = row
 
 report = {
-    "score_version": "graph-entity-proof-v2",
+    "score_version": "graph-entity-proof-v3",
     "protocol_version": run.get("protocol_version"),
     "source_run": results_path, "scored_at": scored_at.isoformat(),
     "data_status": run["data_status"], "summary": summary, "paired_call_comparison": paired, "results": [],
@@ -283,6 +319,7 @@ for result in run["results"]:
         "question_id": result["question_id"],
         "method": result["method"],
         "budget": result["budget"],
+        "variant": result.get("variant"),
         "metrics": result["metrics"],
     })
 with open(scores_path, "w" if len(sys.argv) == 3 else "x", encoding="utf-8") as file:

@@ -12,14 +12,14 @@ from ollama import Client, ResponseError
 source = sys.argv[1] if len(sys.argv) > 1 else "data/development-iteration.json"
 if source not in ["data/development-iteration.json", "data/development-check.json"]:
     raise SystemExit("Choose development-iteration or development-check; held-out testing is separate.")
-output = Path("results/cluster-parallel-" + Path(source).stem)
+output = Path("results/cluster-parallel-v3-" + Path(source).stem)
 output.mkdir(parents=True, exist_ok=True)
 settings = json.loads(subprocess.check_output([sys.executable, "run-benchmark.py", "--settings"], text=True))
 expected_conditions = set()
 for method in settings["methods"]:
     budgets = settings["budgets"] if method in ["iterative", "fixed_evidence_review"] else [0]
     for budget in budgets:
-        expected_conditions.add((method, budget))
+        expected_conditions.add((method, budget, "menu"))
 
 manifest = {"model_digest": None, "files": {}}
 names = ["run-benchmark.py", "run-cluster.py", "run-cluster.sbatch", "score-results.py",
@@ -90,7 +90,7 @@ def count_failures(run):
     return failures
 
 
-def run_questions(questions, folder, workers, questions_source, time_limit=None):
+def run_questions(questions, folder, workers, questions_source, time_limit=None, diagnostic=False):
     folder.mkdir(parents=True, exist_ok=True)
     pending = []
     paths = []
@@ -122,7 +122,8 @@ def run_questions(questions, folder, workers, questions_source, time_limit=None)
                 raise TimeoutError("Parallel comparison exceeded its time limit.")
             while pending and len(running) < workers:
                 question_path, result_path = pending.pop(0)
-                env = dict(os.environ, KG_PARALLEL_QUESTIONS=str(workers), KG_GPU_HARDWARE=hardware, PYTHONUNBUFFERED="1")
+                env = dict(os.environ, KG_PARALLEL_QUESTIONS=str(workers), KG_GPU_HARDWARE=hardware,
+                           PYTHONUNBUFFERED="1", KG_DIAGNOSTIC="1" if diagnostic else "0")
                 with result_path.with_suffix(".log").open("a", encoding="utf-8") as log:
                     process = subprocess.Popen(
                         [sys.executable, "-u", "run-benchmark.py", str(question_path), "development", str(result_path)],
@@ -158,9 +159,13 @@ def run_questions(questions, folder, workers, questions_source, time_limit=None)
         run = json.loads(path.read_text(encoding="utf-8"))
         if not run["completed"]:
             raise RuntimeError("Incomplete question output: " + str(path))
-        conditions = {(result["method"], result["budget"]) for result in run["results"]}
-        if (run["questions_snapshot"] != [question] or conditions != expected_conditions
-                or len(run["results"]) != len(expected_conditions)
+        expected = expected_conditions
+        if diagnostic:
+            expected = {("iterative", 16, "raw"), ("iterative", 16, "menu"),
+                        ("one_plan", 0, "raw"), ("one_plan", 0, "menu")}
+        conditions = {(result["method"], result["budget"], result["variant"]) for result in run["results"]}
+        if (run["questions_snapshot"] != [question] or conditions != expected
+                or len(run["results"]) != len(expected) or run["diagnostic"] != diagnostic
                 or any(result["question_id"] != question["id"] for result in run["results"])):
             raise ValueError("Question output does not match the assigned trials: " + str(path))
         if run["graph_sha256"] != manifest["files"]["data/media-knowledge-graph-expanded.json"] or run["model_digest"] != manifest["model_digest"]:
@@ -183,7 +188,7 @@ def run_questions(questions, folder, workers, questions_source, time_limit=None)
                 combined["cluster_hardware"] = None
     combined["question_runs"] = question_runs
     combined["questions_path"] = questions_source
-    combined["stage"] = "calibration" if time_limit is not None else "evaluation"
+    combined["stage"] = "diagnostic" if diagnostic else ("calibration" if time_limit is not None else "evaluation")
     combined["wall_seconds"] = seconds if new_questions == len(questions) else None
     combined_path = folder / "combined.json"
     temporary = combined_path.with_suffix(".tmp")
@@ -277,10 +282,36 @@ try:
             selected = workers
     report["selected_workers"] = selected
     save_report()
-    print("Selected", selected, "parallel questions. Starting", source, flush=True)
-    questions = json.loads(Path(source).read_text(encoding="utf-8"))
     # If the server stops, keep completed questions and try a smaller calibrated setting.
     evaluation_workers = [selected] + sorted([workers for workers in reliable if workers < selected], reverse=True)
+    if source == "data/development-iteration.json":
+        diagnostic_sample = []
+        for direction in ["in", "out"]:
+            matches = [q for q in development if q["reference"]["category"] == "1_hop"
+                       and q["reference"]["directions"] == [direction]]
+            diagnostic_sample.extend(matches[:2])
+        for category in ["2_hop", "3_hop", "4_hop", "branching", "missing_evidence"]:
+            matches = [q for q in development if q["reference"]["category"] == category]
+            diagnostic_sample.extend(matches[:4])
+        report["diagnostic_ids"] = [q["id"] for q in diagnostic_sample]
+        save_report()
+        for workers in evaluation_workers:
+            try:
+                start_server(workers)
+                result = run_questions(diagnostic_sample, output / "diagnostic", workers, source, diagnostic=True)
+            except (RuntimeError, ConnectionError, HTTPError, ResponseError, subprocess.SubprocessError) as error:
+                print("Diagnostic interrupted:", error, flush=True)
+            else:
+                diagnostic_scores = output / "diagnostic" / "scores.json"
+                subprocess.run([sys.executable, "score-results.py", result["output"], str(diagnostic_scores)], check=True)
+                report["diagnostic"] = dict(result, scores=str(diagnostic_scores), workers=workers)
+                save_report()
+                break
+        else:
+            raise SystemExit("Diagnostic interrupted. Completed questions are saved for resubmission.")
+
+    print("Selected", selected, "parallel questions. Starting", source, flush=True)
+    questions = json.loads(Path(source).read_text(encoding="utf-8"))
     for workers in evaluation_workers:
         try:
             start_server(workers)

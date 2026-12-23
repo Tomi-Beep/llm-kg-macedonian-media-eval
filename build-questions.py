@@ -47,6 +47,10 @@ def answers_for(formal, adjacency):
 
 
 for question in questions:
+    # Use the same question wording for answerable and missing-evidence cases.
+    wording = question['question'].removeprefix('Според графот, ').removeprefix('Само според овој граф, ')
+    wording = wording.removesuffix(', или кажи дека нема доволно докази.')
+    question['question'] = wording[0].upper() + wording[1:].rstrip('.') + '.'
     reference = question['reference']
     formal = reference['query']
     answers = answers_for(formal, connections)
@@ -65,6 +69,6 @@ for question in questions:
         reference['category'] = 'missing_evidence'
         reference['fact_count'] = 0
 
-with open('data/media-questions-expanded.json', 'w', encoding='utf-8') as file:
+with open('data/media-questions-expanded.json', 'w', encoding='utf-8', newline='\r\n') as file:
     json.dump(questions, file, ensure_ascii=False, indent=2)
 print('Rebuilt answers for', len(questions), 'fixed questions.')

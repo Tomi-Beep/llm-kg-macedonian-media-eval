@@ -1,6 +1,6 @@
 {
   "graph_sha256": "b47ac14405b6967d15a6a6bc65bd5cfa302bf38453926fbf98a68eedbc4f1a8f",
-  "corpus_sha256": "00438e14f72acd3525de7ac733cd0b03fbe00e4afca104bf4694dd749650ea4b",
+  "corpus_sha256": "afa3f3b179ce6bce44d7e2408b9bd04bef1b5db66522bf21b34c6dd31eb0f13b",
   "identity_rule": "original_id, replaced by wd:<ID> when exactly one Wikidata external ID exists",
   "group_rule": "All starting identities connected by development questions stay in the same stage.",
   "selection_rule": "Previously used start groups first; remaining groups ordered by SHA-256 of sorted identities, within category targets.",
@@ -16,7 +16,7 @@
   "additional_iteration_diagnostic_ids": [
     "search-check:missing-vocal:n11446"
   ],
-  "note": "The original 400 development and 1600 test questions remain unchanged. Iteration adds one existing diagnostic, making 2001 questions across the stages. All stages use the full graph; no model runs are performed here.",
+  "note": "The original question IDs, references and stage memberships are preserved with uniform question wording. Iteration adds one existing diagnostic, making 2001 questions across the stages. All stages use the full graph.",
   "stages": {
     "development_iteration": {
       "questions_path": "data/development-iteration.json",

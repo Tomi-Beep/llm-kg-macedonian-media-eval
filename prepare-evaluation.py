@@ -17,7 +17,7 @@ graph_path = Path("data/media-knowledge-graph-expanded.json")
 graph = json.loads(graph_path.read_text(encoding="utf-8"))
 negative = {
     "id": "search-check:missing-vocal:n11446",
-    "question": "Само според овој граф, наведи артист со вокален кредит за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“, или кажи дека нема доволно докази.",
+    "question": "Наведи артист со вокален кредит за „Rhapsody on a Theme of Paganini, op. 43: Variations 12-15“.",
     "reference": {
         "structure": "chain",
         "fact_count": 0,
@@ -58,7 +58,7 @@ for edge in graph["edges"]:
     if edge["from"] == "n11446" and edge["relation"] == "vocal_performance_by":
         raise ValueError("This missing-evidence question now has a vocal credit.")
 selected.append(negative)
-Path("data/search-check-questions.json").write_text(json.dumps(selected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+Path("data/search-check-questions.json").write_text(json.dumps(selected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
 print("Prepared four development questions for full-graph search.")
 
 # Use the same identity rule as build-questions.py.
@@ -135,7 +135,7 @@ iteration.append(negative)
 iteration.sort(key=lambda question: question["id"])
 
 for name, subset in [("development-iteration", iteration), ("development-check", check)]:
-    Path("data/" + name + ".json").write_text(json.dumps(subset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    Path("data/" + name + ".json").write_text(json.dumps(subset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     print(name, len(subset), dict(Counter(question["reference"]["category"] for question in subset)))
 
 manifest = {
@@ -146,7 +146,7 @@ manifest = {
     "selection_rule": "Previously used start groups first; remaining groups ordered by SHA-256 of sorted identities, within category targets.",
     "previously_run_corpus_ids": used_ids,
     "additional_iteration_diagnostic_ids": [negative["id"]],
-    "note": "The original 400 development and 1600 test questions remain unchanged. Iteration adds one existing diagnostic, making 2001 questions across the stages. All stages use the full graph; no model runs are performed here.",
+    "note": "The original question IDs, references and stage memberships are preserved with uniform question wording. Iteration adds one existing diagnostic, making 2001 questions across the stages. All stages use the full graph.",
     "stages": {},
 }
 for name, subset, path, split in [
@@ -159,4 +159,4 @@ for name, subset, path, split in [
         "question_ids": [question["id"] for question in subset],
         "categories": dict(Counter(question["reference"]["category"] for question in subset)),
     }
-Path("data/evaluation-splits.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+Path("data/evaluation-splits.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
